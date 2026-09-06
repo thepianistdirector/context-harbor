@@ -1,0 +1,251 @@
+{
+  "name": "Context Harbor",
+  "slug": "context-harbor",
+  "stage": "Planning only — no product implementation",
+  "waves": [
+    {
+      "id": "W1",
+      "title": "A context model people can inspect",
+      "outcome": "Define ownership, provenance and conflict before adding connectors.",
+      "taskIds": [
+        "W1-T1",
+        "W1-T2"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "A useful local archive",
+      "outcome": "Make selected context readable and correctable.",
+      "taskIds": [
+        "W2-T1",
+        "W2-T2"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "Two assistants, one scoped context",
+      "outcome": "Prove portability with permissions.",
+      "taskIds": [
+        "W3-T1",
+        "W3-T2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "Teams without context leakage",
+      "outcome": "Introduce collaboration and recovery.",
+      "taskIds": [
+        "W4-T1",
+        "W4-T2"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "An ecosystem of trustworthy adapters",
+      "outcome": "Make integrations auditable and maintainable.",
+      "taskIds": [
+        "W5-T1",
+        "W5-T2"
+      ]
+    },
+    {
+      "id": "W6",
+      "title": "Earn routine use",
+      "outcome": "Validate usefulness, privacy and operating burden.",
+      "taskIds": [
+        "W6-T1",
+        "W6-T2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "W1-T1",
+      "wave": "W1",
+      "title": "Specify facts, events and sharing projections",
+      "goal": "Design typed context records with source, time, scope, expiry and correction history.",
+      "acceptanceCriteria": [
+        "Examples distinguish a stated preference, sourced fact and uncertain inference.",
+        "A user-facing walkthrough shows what each of two assistants would receive and why."
+      ],
+      "dependencies": [],
+      "status": "PLANNED",
+      "body": "Design typed context records with source, time, scope, expiry and correction history.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W1-T2",
+      "wave": "W1",
+      "title": "Build conflict and deletion fixtures",
+      "goal": "Create synthetic cases covering outdated facts, disagreement, revocation and copied information.",
+      "acceptanceCriteria": [
+        "Each fixture has an expected visible result and an explicit unknown where certainty is impossible.",
+        "The deletion contract distinguishes local removal, future access and third-party copies."
+      ],
+      "dependencies": [
+        "W1-T1"
+      ],
+      "status": "PLANNED",
+      "body": "Create synthetic cases covering outdated facts, disagreement, revocation and copied information.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W2-T1",
+      "wave": "W2",
+      "title": "Import approved files with source lineage",
+      "goal": "Implement a bounded local file importer without automatic device-wide discovery.",
+      "acceptanceCriteria": [
+        "Every extracted record links to its original location and import time.",
+        "Unsupported or failed imports leave existing records intact and show a useful error."
+      ],
+      "dependencies": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement a bounded local file importer without automatic device-wide discovery.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W2-T2",
+      "wave": "W2",
+      "title": "Build inspect, correct and export flows",
+      "goal": "Let a person review, amend and export the archive in an open format.",
+      "acceptanceCriteria": [
+        "A correction preserves the distinction between original evidence and user amendment.",
+        "An exported archive reopens without losing lineage or sharing metadata."
+      ],
+      "dependencies": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Let a person review, amend and export the archive in an open format.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W3-T1",
+      "wave": "W3",
+      "title": "Serve context to two client integrations",
+      "goal": "Implement a provider-neutral projection API and two bounded reference integrations.",
+      "acceptanceCriteria": [
+        "Both clients receive equivalent permitted facts in a documented fixture.",
+        "A client cannot enumerate facts outside its scope."
+      ],
+      "dependencies": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement a provider-neutral projection API and two bounded reference integrations.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W3-T2",
+      "wave": "W3",
+      "title": "Enforce revocation and expiry",
+      "goal": "Apply time limits and explicit revocation to future context access.",
+      "acceptanceCriteria": [
+        "Expired and revoked grants fail even with cached client identifiers.",
+        "The UI explains that previously delivered data may remain with the recipient."
+      ],
+      "dependencies": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Apply time limits and explicit revocation to future context access.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W4-T1",
+      "wave": "W4",
+      "title": "Model team ownership and departure",
+      "goal": "Define shared context, personal context and what changes when someone leaves a team.",
+      "acceptanceCriteria": [
+        "Tests cover cross-team access, departed users and private corrections.",
+        "People can see which organization owns a record before contributing it."
+      ],
+      "dependencies": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Define shared context, personal context and what changes when someone leaves a team.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W4-T2",
+      "wave": "W4",
+      "title": "Resolve concurrent edits and stale sources",
+      "goal": "Implement deterministic conflict presentation and refresh behavior.",
+      "acceptanceCriteria": [
+        "Conflicting edits are visible rather than silently overwritten.",
+        "Refreshing a removed or changed source updates dependent context without inventing certainty."
+      ],
+      "dependencies": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement deterministic conflict presentation and refresh behavior.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W5-T1",
+      "wave": "W5",
+      "title": "Publish the adapter conformance kit",
+      "goal": "Provide sample adapters and fixtures for permissions, lineage and deletion semantics.",
+      "acceptanceCriteria": [
+        "A third-party adapter can run the kit independently.",
+        "Deliberately overbroad or provenance-free adapters fail the relevant checks."
+      ],
+      "dependencies": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Provide sample adapters and fixtures for permissions, lineage and deletion semantics.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W5-T2",
+      "wave": "W5",
+      "title": "Add encrypted backup and restore design",
+      "goal": "Implement a bounded recovery path with explicit key ownership and threat assumptions.",
+      "acceptanceCriteria": [
+        "A backup restores records and grants without exposing unrelated workspace context.",
+        "Loss of a recovery key and compromise of a client are documented limitations."
+      ],
+      "dependencies": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement a bounded recovery path with explicit key ownership and threat assumptions.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W6-T1",
+      "wave": "W6",
+      "title": "Run multi-tool user pilots",
+      "goal": "Observe users completing real, consented workflows across two assistants.",
+      "acceptanceCriteria": [
+        "Compare repeated explanation effort and correction burden against their prior workflow.",
+        "Publish anonymized failure themes and changes without claiming perfect memory."
+      ],
+      "dependencies": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Observe users completing real, consented workflows across two assistants.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W6-T2",
+      "wave": "W6",
+      "title": "Measure context quality and maintenance cost",
+      "goal": "Evaluate stale retrieval, irrelevant context, local resource use and connector failures.",
+      "acceptanceCriteria": [
+        "Results separate retrieval quality from model answer quality.",
+        "Set supported source and archive limits using measured performance."
+      ],
+      "dependencies": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Evaluate stale retrieval, irrelevant context, local resource use and connector failures.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    }
+  ]
+}
