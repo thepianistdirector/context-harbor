@@ -152,7 +152,7 @@ Exact functional commands, fixtures and paths must be ratified in the execution 
 
 ## W2-T2 — Build inspect, correct and export flows
 
-**Wave:** W2 · **Prerequisites:** W1-T1, W1-T2
+**Wave:** W2 · **Prerequisites:** W1-T1, W1-T2, W2-T1
 
 Let a person review, amend and export the archive in an open format.
 
@@ -248,7 +248,7 @@ Exact functional commands, fixtures and paths must be ratified in the execution 
 
 ## W3-T2 — Enforce revocation and expiry
 
-**Wave:** W3 · **Prerequisites:** W2-T1, W2-T2
+**Wave:** W3 · **Prerequisites:** W2-T1, W2-T2, W3-T1
 
 Apply time limits and explicit revocation to future context access.
 
@@ -344,7 +344,7 @@ Exact functional commands, fixtures and paths must be ratified in the execution 
 
 ## W4-T2 — Resolve concurrent edits and stale sources
 
-**Wave:** W4 · **Prerequisites:** W3-T1, W3-T2
+**Wave:** W4 · **Prerequisites:** W3-T1, W3-T2, W4-T1
 
 Implement deterministic conflict presentation and refresh behavior.
 
@@ -463,7 +463,7 @@ Implement a bounded recovery path with explicit key ownership and threat assumpt
 
 ### Testing procedure
 
-Walk the backup/key-recovery design through normal restore, wrong key, missing key and interrupted backup. If implemented, reopen a real disposable archive; keep a design rehearsal distinct from measured restoration.
+Back up and restore a real disposable archive, comparing records, grants and context boundaries. Repeat with a wrong key, missing key and interrupted backup; record actual recovery results and the limits of a compromised client.
 
 Record setup/fixtures, actions, expected and observed results, relevant logs or artifacts, and PASS / FAIL / NOT RUN for each criterion.
 
@@ -475,7 +475,7 @@ git status --short
 git diff --check a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd
 ```
 
-This task uses the saved reproducible manual protocol. Distinguish paper/synthetic exercises from actual participant or physical observations.
+Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.
 
 **Evidence artifact:** `docs/work/W5-T2/acceptance.md` plus the actual patch, fixtures and logs within the approved task scope.
 

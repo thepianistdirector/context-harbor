@@ -114,7 +114,8 @@
       ],
       "dependencies": [
         "W1-T1",
-        "W1-T2"
+        "W1-T2",
+        "W2-T1"
       ],
       "status": "PLANNED",
       "body": "Let a person review, amend and export the archive in an open format.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
@@ -146,7 +147,8 @@
       ],
       "dependencies": [
         "W2-T1",
-        "W2-T2"
+        "W2-T2",
+        "W3-T1"
       ],
       "status": "PLANNED",
       "body": "Apply time limits and explicit revocation to future context access.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
@@ -178,7 +180,8 @@
       ],
       "dependencies": [
         "W3-T1",
-        "W3-T2"
+        "W3-T2",
+        "W4-T1"
       ],
       "status": "PLANNED",
       "body": "Implement deterministic conflict presentation and refresh behavior.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."

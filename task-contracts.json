@@ -235,7 +235,8 @@
       },
       "dependsOnTaskKeys": [
         "W1-T1",
-        "W1-T2"
+        "W1-T2",
+        "W2-T1"
       ],
       "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
     },
@@ -355,7 +356,8 @@
       },
       "dependsOnTaskKeys": [
         "W2-T1",
-        "W2-T2"
+        "W2-T2",
+        "W3-T1"
       ],
       "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
     },
@@ -475,7 +477,8 @@
       },
       "dependsOnTaskKeys": [
         "W3-T1",
-        "W3-T2"
+        "W3-T2",
+        "W4-T1"
       ],
       "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
     },
@@ -582,15 +585,15 @@
         "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
       ],
       "testingWorkflow": {
-        "mode": "manual-protocol",
-        "procedure": "Walk the backup/key-recovery design through normal restore, wrong key, missing key and interrupted backup. If implemented, reopen a real disposable archive; keep a design rehearsal distinct from measured restoration.",
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Back up and restore a real disposable archive, comparing records, grants and context boundaries. Repeat with a wrong key, missing key and interrupted backup; record actual recovery results and the limits of a compromised client.",
         "baselineCommands": [
           "git rev-parse HEAD",
           "git status --short",
           "git diff --check a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
         ],
         "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
-        "runtimePrerequisite": null,
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
         "evidenceLocation": "docs/work/W5-T2/acceptance.md"
       },
       "dependsOnTaskKeys": [
