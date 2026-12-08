@@ -1,68 +1,56 @@
 # Context Harbor
 
-**Your context, under your control, portable across the AI tools you choose.**
+Context Harbor is an open-source, local-first context standard, TypeScript/Node CLI, and MCP/HTTP projection server being built to end AI memory lock-in: the goal is to let developers and power users own their sourced facts, preferences, and decisions in an inspectable local archive and connect any AI assistant (Claude Code, Codex, Cursor, ChatGPT, or local models) to scoped context in under 60 seconds — with full source lineage, conflict visibility, and instant revocation.
 
-You should not have to explain your work and your life from scratch every time you change AI tools.
+![Context Harbor: aspirational vision concept, not a product screenshot](assets/vision-concept.png)
 
-![Context Harbor: aspirational concept, not an implemented product](assets/vision-concept.png)
+## Status
 
-> This is a public planning repository. There is no product implementation or playable build yet. The image is an AI-generated vision reference, not a screenshot. All waves and tasks are proposed; no completed work, community approval or funding is implied.
+**Planning complete; v0.1 runtime build starting now (Q1 / W1).** This revision ships the 12-month Q1–Q4 roadmap, agent/maintainer guide, 12 scoped contributor quests, repository metadata validator, and GitHub Actions CI. The TypeScript/Node CLI and MCP/HTTP projection server are **not shipped yet**; they are being built milestone by milestone in upcoming PRs. See [`PROGRESS.md`](PROGRESS.md) for current landed work and [`ROADMAP.md`](ROADMAP.md) for the full 12-month vision and quarterly plan.
 
-## The mission
+## What Context Harbor Aims to Change (Roadmap Targets)
 
-Build a user-owned context system that people and teams can carry between assistants. Facts, preferences, decisions and project history should have sources, dates and clear sharing rules, so the next tool receives the context it needs and the person remains in control.
+- **Fast tool switching (Q2 target: under 60 seconds):** Carry one user-owned context layer across Claude, Codex, Cursor, ChatGPT, and local models instead of re-explaining your work in every vendor silo.
+- **Lineage over black-box magic (Q1 target):** Every record separates `stated_preference`, `sourced_fact`, and `uncertain_inference`, links to its source and timestamp, surfaces conflicts instead of hiding them behind a fake truth score, and preserves original evidence whenever you amend a fact.
+- **Sharp, honest permissions (Q1 target):** Grant each assistant only the scopes it needs, inspect what it can see, and cut off future access immediately on expiry or revocation — while stating plainly that revocation cannot erase data already delivered to a third-party provider.
+- **Explicit Year-1 boundaries:** No hosted multi-tenant SaaS cloud, no automatic whole-device scanning, and no opaque RAG/embeddings without verifiable source lineage.
 
-Import a few chosen sources, review what the system thinks it knows, correct a fact, and share a limited projection with an assistant. Switch assistants without starting over. Expire a grant or revoke future access from one place.
+## How to Run
 
-## Who this is for
+Requires **Node.js 22+**.
 
-People using several AI tools, teams with changing models, and developers building assistants that need reliable scoped context.
+```sh
+git clone https://github.com/thepianistdirector/context-harbor.git
+cd context-harbor
 
-## The first thing we want to prove
+# Run repository governance and quest validation (currently active check)
+node scripts/validate-repo.mjs
+```
 
-A local workspace that imports user-selected files, tracks sourced facts and conflicts, and serves the same scoped context to two different assistant clients. Revocation stops future access; it cannot erase information already delivered to another provider.
+Once the W1–W3 TypeScript runtime PRs land, you will also be able to run:
 
-Wrong or stale memory can be more harmful than no memory. Test conflicting sources, deletion and permission changes before expanding ingestion. The system must distinguish observed facts, user preferences and model inferences.
+```sh
+npm run typecheck
+npm test
+```
 
-## What this could become
+## How to Contribute
 
-A portable context layer across personal, team and organizational workflows, with interoperable adapters and local or self-hosted storage.
+Context Harbor welcomes both human contributors and agent-assisted PRs — via **Tanduna** or directly through **GitHub**:
 
-Memory libraries and personal data ownership systems already exist. The proposed product unites source lineage, conflict handling, selective sharing and portable day-to-day use in an experience a person can inspect and operate.
+1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json) (syncing quests to [Context Harbor on Tanduna](https://tanduna.com/projects/context-harbor) is pending MCP availability; see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
+2. **Claim on GitHub:** Search [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for your chosen `CH-Q*` ID before starting. Comment on the existing issue to claim it — or, if none exists yet, open a new issue titled with the `CH-Q*` ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+3. **Ready right now (`good first issue`, no prerequisites):**
+   - `CH-Q11` — Multi-assistant MCP/HTTP onboarding guides & config templates (Claude Code, Codex, Cursor)
+   - `CH-Q12` — Threat model & third-party copy boundary specification
 
-## Why build it together
-
-Connector authors, privacy researchers, information designers and everyday users can contribute importers, conflict fixtures, interface translations and client integrations. An open format prevents every assistant from becoming its own isolated memory silo.
-
-We are looking for founding maintainers and contributors who can make one small, reviewable part real. Bring a concrete use case, a difficult test case, an interface sketch or a focused patch. If you use a coding agent, give it one agreed task and review its result. Accepted work matters more than generated volume.
-
-## Build the first useful piece with us
-
-Start with [Context Harbor on Tanduna](https://tanduna.com/projects/context-harbor) and the [first task: Specify facts, events and sharing projections](https://tanduna.com/p/context-harbor/tasks/tsk_00fb08c30650afa4a36e29b72b695fd2). Bring a concrete use case, a difficult fixture or time to review a small contribution. An agent can help do the work; a maintainer still checks that the result meets the agreed task.
-
-1. Pick one task from the [six-wave roadmap](ROADMAP.md) and [twelve task contracts](TASKS.md), then agree its scope and prerequisites.
-2. Read its exact repository/base, preferred model and fallback, required skills, testing procedure and acceptance flow.
-3. Work on the accepted revision and return a focused patch or artifact with evidence another contributor can reproduce.
-
-The first milestone is **A context model people can inspect**: Define ownership, provenance and conflict before adding connectors.
-
-The complete [contribution guide](CONTRIBUTING.md) includes two public downloads: the [shared contribution skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md) and [Context Harbor validation skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/context-harbor-validation/SKILL.md). Both are pinned to exact Git commits. Every task selects GPT-6 Astra or Claude Fable 5.1 as preferred model and the other as fallback, with Medium or High effort stated explicitly.
-
-This repository currently contains the proposal, concept art, roadmap, task contracts and contribution skills. It does not yet contain a working product. Future implementation tasks remain dependent on earlier results and a maintainer-approved execution baseline. The written contract describes what contributors must satisfy; it does not claim every corresponding Tanduna enforcement feature is already live.
-
-## What we are not promising
-
-No silent whole-device ingestion, universal truth score, guaranteed forgetting by third parties or sale of private context. Hosting and model use may still cost money.
-
-There is no delivery date, token target, paid offer or crowdfunding campaign here. Community interest does not guarantee a finished product. The next milestone depends on contributors, maintainer capacity and evidence from the previous one.
-
-## Existing work we should learn from
+## Related Work
 
 - [Mem0](https://github.com/mem0ai/mem0)
 - [Solid](https://solidproject.org/about)
 
-These are related foundations and references, not partners or endorsements. We should reuse compatible components or contribute upstream when that is the better route. This proposal does not claim that its individual ingredients are unprecedented. Dependencies and their licenses will be evaluated before adoption.
+These are related open references, not partners or endorsements. Dependencies and licenses are evaluated before adoption.
 
-## License and contribution
+## License
 
-This repository is published under [GNU AGPL-3.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed contribution workflow and [the image note](assets/README.md) for concept provenance.
+Published under [GNU AGPL-3.0](LICENSE). See [`assets/README.md`](assets/README.md) for concept image provenance.

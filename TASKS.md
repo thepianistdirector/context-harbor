@@ -1,4 +1,6 @@
-# Context Harbor: task contracts
+# Context Harbor: task contracts (historical planning baseline)
+
+> **Superseded for active contributions:** This file preserves the pre-launch planning baseline (`a288bac`) and legacy Tanduna task links for historical reference. Active contributor quests are maintained in [`tanduna/quests.json`](tanduna/quests.json) and GitHub issues labeled `quest` (bound to current `main`, with no model restriction). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Twelve proposed work packages, with named waves and dependency order. None is completed by publishing this document. The linked Tanduna revision is the contribution authority; this repository records the maintainer's intended contract while Tanduna's structured requirement support is being updated.
 
