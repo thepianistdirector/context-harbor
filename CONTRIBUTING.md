@@ -5,8 +5,8 @@ Welcome! You can contribute to Context Harbor directly via a **GitHub pull reque
 ## 1. Pick and Claim a Scoped Quest
 
 - **Active repository quest catalog:** Browse [`tanduna/quests.json`](tanduna/quests.json) for current `CH-Q*` quests. Each quest lists its `status` (`open`, `reserved_maintainer` or `done`), `dependsOn`, `scopePaths`, `acceptanceCriteria`, and `testCommand`.
-  - **Start immediately:** Pick an `open` quest with `dependsOn: []` (marked `goodFirstIssue: true`, currently `CH-Q11` and `CH-Q12`).
-  - **Avoid duplication:** Quests marked `reserved_maintainer` are being built by the maintainer; `done` quests are merged (see [`PROGRESS.md`](PROGRESS.md)).
+  - **Start immediately:** Pick an `open` quest whose `dependsOn` quests are all `done` (currently `CH-Q02`, `CH-Q03`, and the `good first issue` quests `CH-Q11` and `CH-Q12`). Open quests with unfinished prerequisites are blocked until those merge.
+  - **Avoid duplication:** `done` quests are merged (see [`PROGRESS.md`](PROGRESS.md)); `reserved_maintainer` quests, when any exist, are being built by the maintainer (none are reserved now).
 - **How to claim on GitHub:** Search all [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for the `CH-Q*` ID before starting (external contributors cannot apply the `quest` label themselves, so searching all open issues prevents duplicates). Comment on the matching issue, or open a new issue naming the `CH-Q*` ID if none exists yet.
 - **Tanduna sync & archived contracts:** The roadmap is on [Context Harbor on Tanduna](https://tanduna.com/p/context-harbor); the `CH-Q*` tasks are not claimable there yet (tracked in [`BLOCKERS.md`](BLOCKERS.md)), so claim through GitHub issues until they appear. Earlier pre-launch design contracts (`W1-T1`–`W6-T2`, pinned to `a288bac`) remain archived for reference in [`TASKS.md`](TASKS.md), [`task-contracts.json`](task-contracts.json), and [`project-plan.json`](project-plan.json).
 

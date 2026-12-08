@@ -11,7 +11,7 @@ Current status of Context Harbor (`thepianistdirector/context-harbor`).
   - Bootstrapped strict TypeScript on Node.js 22 (`package.json`, `tsconfig.json`, built-in `node:test`).
   - Implemented `ContextRecord`, `Provenance`, `CorrectionEntry`, `SharingGrant`, `ContextProjection`, and runtime validators (`src/schema/types.ts`, `src/schema/validate.ts`) enforcing epistemic separation (`stated_preference`, `sourced_fact`, `uncertain_inference`), rejecting unexplained truth scores, and validating non-destructive correction chains.
   - Published two-assistant walkthrough spec (`docs/spec/context-model.md`) and `.github/workflows/review-bound.yml`.
-  - Unlocks `CH-Q02` and `CH-Q03` (`#3`).
+  - Unlocks `CH-Q02` and `CH-Q03`.
 
 ## Next Up (open to contributors)
 
