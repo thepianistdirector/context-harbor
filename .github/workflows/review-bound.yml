@@ -1,7 +1,12 @@
 name: review-bound
 
-# pull_request_target runs this file from the base branch, so a PR cannot edit
-# the code that writes its own status. It never checks out PR code.
+# pull_request_target runs this file from the base branch and never checks out
+# PR code, so a PR cannot change how this job evaluates verdicts.
+# Known limit: a branch pushed to this repo can add its own pull_request
+# workflow with statuses: write and post a forged `review-bound` status. Until
+# the status is posted by a GitHub App limited to main, the maintainer confirms
+# before merging that this workflow's own run on the head sha posted it:
+#   gh run list --workflow review-bound.yml --commit <head-sha>
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
@@ -86,7 +91,9 @@ jobs:
               per_page: 100,
             });
 
-            const approvedFamilies = new Set();
+            // Each family's latest record for this head counts, so a later
+            // CHANGES cancels an earlier APPROVE from the same family.
+            const latestByFamily = new Map();
             for (const c of comments) {
               if (!c.user || c.user.login !== owner) continue;
               const body = (c.body || "").trim();
@@ -100,23 +107,23 @@ jobs:
                 continue;
               }
               if (rec.head_sha !== headSha) continue;
-              if (rec.verdict !== "APPROVE") continue;
               if (typeof rec.round !== "number" || rec.round < 1) continue;
               if (rec.author_model !== authorModel) continue;
               const revFamily = familyOf(rec.reviewer_model);
               if (!revFamily || revFamily === authorFamily) continue;
-              approvedFamilies.add(revFamily);
+              latestByFamily.set(revFamily, rec.verdict);
             }
+            const approvedFamilies = [...latestByFamily].filter(([, v]) => v === "APPROVE");
 
-            if (approvedFamilies.size < 2) {
+            if (approvedFamilies.length < 2) {
               await postStatus(
                 "failure",
-                `Need 2 cross-family APPROVE records for ${headSha.slice(0, 7)} (found ${approvedFamilies.size}).`
+                `Need 2 cross-family APPROVE records for ${headSha.slice(0, 7)} (found ${approvedFamilies.length}).`
               );
               return;
             }
 
             await postStatus(
               "success",
-              `Bound to ${headSha.slice(0, 7)} with ${approvedFamilies.size} cross-family approvals.`
+              `Bound to ${headSha.slice(0, 7)} with ${approvedFamilies.length} cross-family approvals.`
             );
