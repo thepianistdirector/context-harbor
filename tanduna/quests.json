@@ -26,7 +26,7 @@
         "wave": 3,
         "name": "Bring in only the files you choose",
         "dates": "Dec 28 – Jan 8",
-        "done": "You can import the Markdown, JSON, text and AGENTS.md files you name, every record points to its exact source lines, and a bad file never damages what is already stored."
+        "done": "You can import the Markdown, JSON, text and AGENTS.md files you name, every record points to its exact source location, and a bad file never damages what is already stored."
       },
       {
         "wave": 4,
@@ -44,7 +44,7 @@
         "wave": 6,
         "name": "Two assistants, one context",
         "dates": "Feb 8 – Feb 19",
-        "done": "Two different assistants, one over MCP and one over local HTTP, receive the same permissioned context, and one revocation shuts both out at once."
+        "done": "Two different assistants, one over MCP and one over local HTTP, receive the same permissioned context, and revoking one cuts it off on every connection at once while the other keeps working."
       },
       {
         "wave": 7,
@@ -405,8 +405,8 @@
       "title": "Refuse archive formats this version does not understand",
       "objective": "People will keep their archive for years while the software changes. An older build must never silently misread or overwrite an archive written by a newer one, and format changes need a tested upgrade path.",
       "acceptanceCriteria": [
-        "Opening an archive with a newer `formatVersion` fails with the exact message above and leaves the file bytes unchanged.",
-        "A missing `formatVersion` fails with a clear error.",
+        "Opening an archive with `formatVersion` 99 fails with exactly `archive format 99 is newer than this build supports (1); upgrade Context Harbor` and leaves the file bytes unchanged.",
+        "A missing or non-integer `formatVersion` fails with exactly `archive format is missing or invalid`.",
         "A test-only migration from version 0 upgrades a version-0 archive, and the upgraded file reopens without migrating again."
       ],
       "scopePaths": [
@@ -430,9 +430,9 @@
       "title": "Stop two programs from writing the archive at the same time",
       "objective": "The command line, the MCP server and the HTTP server will all open the same archive. Without a lock, two writers can overwrite each other's changes and silently lose a correction or a revocation.",
       "acceptanceCriteria": [
-        "While one writer holds the lock, a second `putMany` throws `ArchiveLockedError` and the archive is unchanged.",
-        "A stale lock older than the timeout is replaced and the write succeeds.",
-        "After a `putMany` that throws, the lock file no longer exists."
+        "While one writer holds the lock, a second `putMany` throws `ArchiveLockedError`, the archive is unchanged, and the holder's lock file is still present with the same contents.",
+        "A lock left by a process that no longer exists on this host is replaced and the write succeeds; an old lock whose process is still alive is not replaced.",
+        "After a `putMany` that took the lock and then threw, the lock file no longer exists."
       ],
       "scopePaths": [
         "src/store/**",
@@ -684,13 +684,15 @@
       "title": "Add the `harbor import` command",
       "objective": "This puts importing in the user's hands: name the files, see what will happen, then import. It is the first command a new user runs.",
       "acceptanceCriteria": [
-        "`harbor import a.md b.txt` adds records and prints the counts.",
+        "`harbor import a.md b.txt c.json` adds records from all three and prints the counts.",
+        "`harbor import AGENTS.md` uses the agent-instruction parser: a fixture line with a fake `ghp_` token is skipped and its text never reaches the archive.",
         "`--dry-run` prints the plan and leaves the archive byte-identical.",
         "A rejected file makes the command exit 1, name the file, and leave the archive unchanged."
       ],
       "scopePaths": [
         "src/cli/commands/import.ts",
         "src/cli/commands/index.ts",
+        "fixtures/cli-import/**",
         "test/cli-import.test.ts"
       ],
       "testCommand": "npm run typecheck && npm test",
@@ -700,6 +702,10 @@
       "dependsOn": [
         "CH-Q24",
         "CH-Q18",
+        "CH-Q19",
+        "CH-Q20",
+        "CH-Q21",
+        "CH-Q22",
         "CH-Q23"
       ],
       "goodFirstIssue": false
@@ -766,9 +772,9 @@
       "title": "Forget a record, honestly",
       "objective": "Deleting must really remove the content from the user's disk, and the tool must say plainly what deletion cannot do: copies already sent to an AI provider stay with that provider.",
       "acceptanceCriteria": [
-        "After `forget`, the raw bytes of `archive.json` no longer contain the record's claim or original claim.",
-        "The record no longer appears in `harbor inspect`, and re-importing the same source line creates it again as a new record.",
-        "The printed notice contains all three statements."
+        "After `forget`, the forgotten record's claim, original claim and correction history are gone from `archive.json`, while another record from a different source with identical claim text is still stored unchanged.",
+        "The record no longer appears in `harbor inspect`, and `harbor import` of the same source file creates it again as a record.",
+        "The printed notice contains the three exact lines listed above."
       ],
       "scopePaths": [
         "src/cli/commands/forget.ts",
@@ -782,7 +788,9 @@
       "size": "S",
       "dependsOn": [
         "CH-Q24",
-        "CH-Q13"
+        "CH-Q13",
+        "CH-Q25",
+        "CH-Q26"
       ],
       "goodFirstIssue": false
     },
@@ -878,7 +886,7 @@
       "acceptanceCriteria": [
         "`harbor grant` prints the new grant ID and stores the grant.",
         "`harbor grants` lists each grant with its status: active, expired or revoked.",
-        "`harbor revoke` marks the grant revoked and prints both statements; an unknown ID exits 1."
+        "`harbor revoke` marks the grant revoked and prints the two exact lines above; an unknown ID exits 1."
       ],
       "scopePaths": [
         "src/cli/commands/grant.ts",
@@ -1092,11 +1100,11 @@
       "wave": 6,
       "status": "open",
       "title": "Prove both assistants see the same context",
-      "objective": "This is the heart of the 0.1 promise: two different assistants get the identical permissioned context, and one revocation stops both immediately.",
+      "objective": "This is the heart of the 0.1 promise: two different assistants get the identical permissioned context, and revoking one cuts it off on every connection immediately while the other keeps working.",
       "acceptanceCriteria": [
-        "The record IDs and claim bytes served over HTTP and MCP are identical for equal grants.",
-        "After revocation, the revoked client is refused on both connections without restarting either server.",
-        "The delivery log holds exactly one entry per successful read."
+        "The record IDs and claim bytes served over HTTP and MCP are identical for A and B before revocation.",
+        "After A is revoked, A is refused over both HTTP and MCP without restarting either server, while B still receives the same projection over both.",
+        "The delivery log holds exactly one entry per successful read and none for refused reads."
       ],
       "scopePaths": [
         "test/parity.test.ts",
@@ -1205,8 +1213,8 @@
       "title": "Spot records whose source file changed",
       "objective": "When a source file changes, the facts taken from it may be out of date. This flags them honestly, without guessing the new truth and without reading any file the user did not import.",
       "acceptanceCriteria": [
-        "After a fixture source file is edited, its records are reported `changed`; after it is deleted, `missing`.",
-        "Only `sourceRef` paths are read (asserted by a test).",
+        "After a named fixture file is edited, its records are reported `changed`; after it is deleted, `missing`.",
+        "A record whose `sourceRef` points to a file that was not named (for example from a restored bundle) is reported `not checked`, and a test proves that file is never opened; a named path that is a symbolic link is rejected without being followed.",
         "Stored claims are byte-identical before and after the check."
       ],
       "scopePaths": [

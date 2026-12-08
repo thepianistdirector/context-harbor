@@ -25,7 +25,7 @@ The typed context model, strict TypeScript workspace, CI, threat boundaries and 
 
 ## Next 3 months (2026-12-08 → 2027-03-07): from a typed model to version 0.1
 
-The goal of the quarter is the **v0.1 proof** *(owner: `2026-12-08-context-harbor-context-harbor-first-release-48c1d1`)*. By then a person can import files they choose, see and correct what was imported, and connect two different assistants to exactly the same permissioned context. Revoking access stops both at once.
+The goal of the quarter is the **v0.1 proof** *(owner: `2026-12-08-context-harbor-context-harbor-first-release-48c1d1`)*. By then a person can import files they choose, see and correct what was imported, and connect two different assistants to exactly the same permissioned context. Revoking one cuts it off on every connection at once, while the other keeps working.
 
 **Month 1 (Dec 8 → Jan 7): rules and a home on disk.** Wave 1 pins down the rules for conflicts, deletion and sharing in tests and open schemas, and writes the threat model and the first setup guides. Wave 2 gives the archive a safe home on disk: atomic writes, version checks, a write lock and stable fingerprints. Wave 3 starts the importers, which read only the files you name and change nothing when an import fails.
 
@@ -37,10 +37,10 @@ The goal of the quarter is the **v0.1 proof** *(owner: `2026-12-08-context-harbo
 |---|---|---|---|---|
 | 1 | Dec 8 – Dec 13 | Foundation-ready | The rules for conflicts, deletion and sharing are pinned down by tests, open schemas, a threat model and setup guides. | `CH-Q02`, `CH-Q03`, `CH-Q11`, `CH-Q12` |
 | 2 | Dec 14 – Dec 23 | A safe home on disk | Context can be saved to and read back from one folder on your machine, atomically, with stable IDs and content hashes. | `CH-Q13` – `CH-Q17` |
-| 3 | Dec 28 – Jan 8 | Bring in only the files you choose | You can import the Markdown, JSON, text and AGENTS.md files you name; every record points to its exact source lines; a bad file never damages what is stored. | `CH-Q18` – `CH-Q23` |
+| 3 | Dec 28 – Jan 8 | Bring in only the files you choose | You can import the Markdown, JSON, text and AGENTS.md files you name; every record points to its exact source location; a bad file never damages what is stored. | `CH-Q18` – `CH-Q23` |
 | 4 | Jan 11 – Jan 22 | See and fix what it knows | From the terminal you can list what is stored, see conflicts, correct a record without losing the original, and delete locally with an honest message. | `CH-Q24` – `CH-Q30` |
 | 5 | Jan 25 – Feb 5 | Decide who sees what | You can give each assistant its own grant, preview what it would receive, revoke it or let it expire, and every delivery is logged. | `CH-Q31` – `CH-Q35` |
-| 6 | Feb 8 – Feb 19 | Two assistants, one context | Two assistants, one over MCP and one over local HTTP, receive the same permissioned context, and one revocation shuts both out. | `CH-Q36` – `CH-Q41` |
+| 6 | Feb 8 – Feb 19 | Two assistants, one context | Two assistants, one over MCP and one over local HTTP, receive the same permissioned context; revoking one cuts it off on every connection while the other keeps working. | `CH-Q36` – `CH-Q41` |
 | 7 | Feb 22 – Mar 5 | Version 0.1 for strangers | A newcomer can install, follow a 60-second quickstart, export and restore an archive, check for stale sources and read measured latency. | `CH-Q42` – `CH-Q48` |
 
 All 40 quests of the quarter, with dependencies, allowed paths and acceptance criteria, are in [`tanduna/quests.json`](tanduna/quests.json) and claimable on [Tanduna](https://tanduna.com/p/context-harbor).
