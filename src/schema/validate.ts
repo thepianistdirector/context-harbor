@@ -30,21 +30,16 @@ function validateNonEmptyStringArray(
   value: unknown,
   path: string,
   issues: ValidationIssue[]
-): string[] | null {
+): void {
   if (!Array.isArray(value) || value.length === 0) {
     issues.push({ path, message: "Must be a non-empty array of non-empty strings." });
-    return null;
+    return;
   }
-  const result: string[] = [];
   for (let i = 0; i < value.length; i++) {
-    const item = value[i];
-    if (!isNonEmptyString(item)) {
+    if (!isNonEmptyString(value[i])) {
       issues.push({ path: `${path}[${i}]`, message: "Must be a non-empty string." });
-    } else {
-      result.push(item);
     }
   }
-  return result;
 }
 
 export function validateContextRecord(input: unknown): ValidationResult {

@@ -34,9 +34,8 @@ export interface CorrectionEntry {
   readonly preservesOriginalEvidence: true;
 }
 
-export interface ContextRecord {
+interface ContextRecordBase {
   readonly id: string;
-  readonly kind: RecordKind;
   readonly subject: string;
   readonly claim: string;
   readonly originalClaim: string;
@@ -44,10 +43,22 @@ export interface ContextRecord {
   readonly provenance: Provenance;
   readonly createdAt: string;
   readonly expiresAt?: string;
-  readonly uncertaintyNote?: string;
   readonly corrections: readonly CorrectionEntry[];
   readonly deletedLocallyAt?: string;
 }
+
+/** An uncertain inference must always say why it is uncertain. */
+export interface UncertainInferenceRecord extends ContextRecordBase {
+  readonly kind: "uncertain_inference";
+  readonly uncertaintyNote: string;
+}
+
+export interface StatedOrSourcedRecord extends ContextRecordBase {
+  readonly kind: "stated_preference" | "sourced_fact";
+  readonly uncertaintyNote?: string;
+}
+
+export type ContextRecord = UncertainInferenceRecord | StatedOrSourcedRecord;
 
 export interface SharingGrant {
   readonly grantId: string;

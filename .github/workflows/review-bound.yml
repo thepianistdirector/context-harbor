@@ -1,7 +1,9 @@
 name: review-bound
 
+# pull_request_target runs this file from the base branch, so a PR cannot edit
+# the code that writes its own status. It never checks out PR code.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, edited]
   issue_comment:
     types: [created, edited, deleted]
@@ -13,8 +15,10 @@ permissions:
   statuses: write
 
 jobs:
-  review-bound:
-    if: github.event_name == 'pull_request' || github.event.issue.pull_request
+  # The job name differs from the `review-bound` commit status it writes, so
+  # branch protection can require the status alone.
+  evaluate:
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     steps:
       - name: Check cross-family review-bound verdicts
@@ -22,7 +26,7 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const prNumber = context.eventName === "pull_request"
+            const prNumber = context.eventName === "pull_request_target"
               ? context.payload.pull_request.number
               : context.payload.issue.number;
 
@@ -44,17 +48,10 @@ jobs:
                 context: "review-bound",
                 description: description.slice(0, 140),
               });
-              if (state !== "success") {
-                core.setFailed(description);
-              }
             }
 
             const builtByMatch = (pr.body || "").match(/^Built-by:\s*([A-Za-z0-9._-]+)\s*$/m);
             if (!builtByMatch) {
-              if (pr.head.repo && pr.head.repo.full_name !== `${owner}/${repo}`) {
-                await postStatus("success", "External contributor PR; manual maintainer review applies.");
-                return;
-              }
               await postStatus("failure", "Missing 'Built-by: <model-slug>' line in PR body.");
               return;
             }
@@ -74,7 +71,9 @@ jobs:
               return;
             }
 
-            const authorFamily = allowlist[authorModel];
+            const familyOf = (slug) =>
+              typeof slug === "string" && Object.hasOwn(allowlist, slug) ? allowlist[slug] : undefined;
+            const authorFamily = familyOf(authorModel);
             if (!authorFamily) {
               await postStatus("failure", `Author model '${authorModel}' not in base .github/review-models.json.`);
               return;
@@ -104,7 +103,7 @@ jobs:
               if (rec.verdict !== "APPROVE") continue;
               if (typeof rec.round !== "number" || rec.round < 1) continue;
               if (rec.author_model !== authorModel) continue;
-              const revFamily = allowlist[rec.reviewer_model];
+              const revFamily = familyOf(rec.reviewer_model);
               if (!revFamily || revFamily === authorFamily) continue;
               approvedFamilies.add(revFamily);
             }
