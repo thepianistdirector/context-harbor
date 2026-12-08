@@ -8,7 +8,7 @@ Welcome! You can contribute to Context Harbor directly via a **GitHub pull reque
   - **Start immediately:** Pick an `open` quest with `dependsOn: []` (marked `goodFirstIssue: true`, currently `CH-Q11` and `CH-Q12`).
   - **Avoid duplication:** Quests marked `reserved_maintainer` are being built by the maintainer; `done` quests are merged (see [`PROGRESS.md`](PROGRESS.md)).
 - **How to claim on GitHub:** Search all [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for the `CH-Q*` ID before starting (external contributors cannot apply the `quest` label themselves, so searching all open issues prevents duplicates). Comment on the matching issue, or open a new issue naming the `CH-Q*` ID if none exists yet.
-- **Tanduna sync & archived contracts:** Publishing `tanduna/quests.json` directly to `tanduna.com` is pending Tanduna MCP availability (tracked in [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts (`W1-T1`–`W6-T2`, pinned to `a288bac`) remain archived for reference in [`TASKS.md`](TASKS.md), [`task-contracts.json`](task-contracts.json), and [`project-plan.json`](project-plan.json).
+- **Tanduna sync & archived contracts:** The roadmap is on [Context Harbor on Tanduna](https://tanduna.com/p/context-harbor); the `CH-Q*` tasks there are drafts awaiting the owner's web publication step (tracked in [`BLOCKERS.md`](BLOCKERS.md)), so until they are published claim through GitHub issues. Earlier pre-launch design contracts (`W1-T1`–`W6-T2`, pinned to `a288bac`) remain archived for reference in [`TASKS.md`](TASKS.md), [`task-contracts.json`](task-contracts.json), and [`project-plan.json`](project-plan.json).
 
 ## 2. Read the Project Rules
 

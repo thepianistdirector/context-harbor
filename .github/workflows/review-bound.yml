@@ -4,14 +4,20 @@ name: review-bound
 # PR code, so a PR cannot change how this job evaluates verdicts.
 # Known limit: a branch pushed to this repo can add its own pull_request
 # workflow with statuses: write and post a forged `review-bound` status. Until
-# the status is posted by a GitHub App limited to main, the maintainer confirms
-# before merging that this workflow's own run on the head sha posted it:
-#   gh run list --workflow review-bound.yml --commit <head-sha>
+# the status is posted by a GitHub App limited to main, the maintainer does not
+# trust the status alone: before merging they read the verdict records on the
+# PR and confirm two cross-family APPROVE records for the current head sha.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
   issue_comment:
     types: [created, edited, deleted]
+
+# One evaluation per PR at a time, so an older run cannot overwrite a newer
+# verdict; a queued run reads the PR and its comments only once it starts.
+concurrency:
+  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
