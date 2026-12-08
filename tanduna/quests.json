@@ -779,7 +779,7 @@
       "acceptanceCriteria": [
         "After `forget`, the forgotten record's claim, original claim and correction history are gone from `archive.json`, while another record from a different source with identical claim text is still stored unchanged.",
         "The record no longer appears in `harbor inspect`, and `harbor import` of the same source file creates it again as a record.",
-        "The printed notice contains exactly these three lines: `Removed from this computer.`, `Future assistant reads will not include it.` and `Copies already delivered to assistants cannot be recalled by Context Harbor.`"
+        "The printed notice contains exactly these three lines: `Removed from this archive.`, `Future assistant reads will not include it.` and `Copies already delivered to assistants cannot be recalled by Context Harbor.`"
       ],
       "scopePaths": [
         "src/cli/commands/forget.ts",
