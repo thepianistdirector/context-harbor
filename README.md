@@ -2,13 +2,13 @@
 
 **Your AI context, on your computer, shared only on your terms.** Context Harbor is being built to keep the preferences, facts and decisions your AI assistants need in an archive on your own machine that you can read. Every item will say where it came from, and you will choose exactly what each assistant may see: Claude Code, Codex, Cursor or a local model. The goal: connect a new assistant in under a minute, and cut any of them off at once. It is open source (AGPL-3.0): a TypeScript/Node command-line tool, a local MCP/HTTP server and an open format.
 
-![A small harbor at dusk: a lit warehouse holds the user's crates of context, and each boat receives only the crates its pier gate allows (illustration)](docs/assets/cover.png)
+![A small harbor at dusk: a lit warehouse holds the user's crates of context, and each boat receives only the crates its pier gate allows (illustration)](docs/assets/tanduna/cover.jpg)
 
 ## Status
 
 **What works today:** the typed context model on strict TypeScript/Node 22. It has three kinds of record (stated preference, sourced fact, uncertain inference), mandatory provenance, correction history that keeps the original, sharing grants, runtime validators and CI.
 
-**What does not exist yet:** the `harbor` command, the importers, and the MCP and HTTP servers. The next three months are planned as 7 waves and 40 quests that end in **version 0.1**: import the files you choose, correct what was learned, and connect two different assistants to the same permissioned context, and revoke either one instantly. See [`ROADMAP.md`](ROADMAP.md) for the waves, the 12-month plan and where the project is heading over 3 and 5 years, and [`PROGRESS.md`](PROGRESS.md) for what has landed.
+**What does not exist yet:** the `harbor` command, the importers, and the MCP and HTTP servers. The next three months (December 8 to March 1) are planned as 6 two-week waves and 58 quests that end in **version 0.1**: import the files you choose, correct what was learned, and connect two different assistants to the same permissioned context, and revoke either one instantly. See [`ROADMAP.md`](ROADMAP.md) for the waves, the 12-month plan and where the project is heading over 3 and 5 years, and [`PROGRESS.md`](PROGRESS.md) for what has landed.
 
 ## What Context Harbor changes
 
@@ -35,7 +35,7 @@ npm test
 
 Context Harbor welcomes human contributors and agent-assisted pull requests, through **Tanduna** or directly on **GitHub**:
 
-1. **Pick a quest.** All 40 quests of the quarter are published and claimable on [Tanduna](https://tanduna.com/p/context-harbor), and the source of truth is [`tanduna/quests.json`](tanduna/quests.json). Each quest has a goal, concrete steps, allowed paths, required commands and acceptance criteria. Start with a quest whose dependencies are merged.
+1. **Pick a quest.** Quests are claimable on [Tanduna](https://tanduna.com/p/context-harbor) once their plan is published, and the source of truth is [`tanduna/quests.json`](tanduna/quests.json). Each quest has a goal, concrete steps, allowed paths, required commands and acceptance criteria. Start with a quest whose dependencies are merged.
 2. **Claim it.** Claim it on Tanduna, or comment on (or open) a GitHub issue titled with the quest ID. Then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md): failing test first, synthetic data only, one focused pull request.
 3. **Ready right now:**
    - `CH-Q02`: conflict, staleness, revocation and deletion fixtures with a projection evaluator.
@@ -54,4 +54,4 @@ These are related open references, not partners or endorsements. Dependencies an
 
 ## License
 
-Published under [GNU AGPL-3.0](LICENSE). Image prompts and provenance: [`docs/assets/IMAGES.md`](docs/assets/IMAGES.md) and [`assets/README.md`](assets/README.md).
+Published under [GNU AGPL-3.0](LICENSE). Image prompts and provenance: [`docs/assets/tanduna/IMAGES.md`](docs/assets/tanduna/IMAGES.md) and [`assets/README.md`](assets/README.md).

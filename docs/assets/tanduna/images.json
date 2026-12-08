@@ -1,0 +1,19 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "A small harbor at dusk. A lit stone warehouse holds the user's crates of context; each boat receives only the crates its pier gate lets through; golden threads link every crate to its source document; one gate is locked.",
+    "cover": true
+  },
+  {
+    "file": "scoped-sharing.jpg",
+    "altText": "A cabinet of record cards in three shapes. One beam passes through a square stencil to a monitor showing only square cards, another passes through a diamond stencil to a tablet showing only diamonds, and a third is stopped by a closed gate before a dark device."
+  },
+  {
+    "file": "lineage-inspector.jpg",
+    "altText": "An illustrative app window. A selected record card is linked by golden lines to three source documents; below it, an amended card is layered over its faded original; on the right is a list of records tagged with coloured shapes."
+  },
+  {
+    "file": "revocation.jpg",
+    "altText": "At night, a brass lever on the quay has been pulled and a pier gate is shut; a boat that already took some crates sails away with them, while the rest of the harbor stays lit."
+  }
+]

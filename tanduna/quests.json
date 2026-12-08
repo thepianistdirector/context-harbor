@@ -8,49 +8,43 @@
   ],
   "quarter": {
     "start": "2026-12-08",
-    "end": "2027-03-07",
+    "end": "2027-03-01",
     "waves": [
       {
         "wave": 1,
-        "name": "Foundation-ready",
-        "dates": "Dec 8 – Dec 13",
-        "done": "The rules for conflicts, deletion and sharing are pinned down by tests, open schemas, a threat model and setup guides."
+        "name": "A safe home on disk",
+        "dates": "Dec 8–21",
+        "done": "Your context is saved in one folder on your own computer, safely, with stable IDs, a documented format and a way to check it is intact."
       },
       {
         "wave": 2,
-        "name": "A safe home on disk",
-        "dates": "Dec 14 – Dec 23",
-        "done": "Context can be saved to and read back from one folder on your own machine, atomically, with stable IDs and content hashes."
+        "name": "Bring in only the files you choose",
+        "dates": "Dec 22–Jan 4",
+        "done": "You can import the Markdown, JSON, text and agent-instruction files you name; every record points to its exact source, and a bad file never damages what is stored."
       },
       {
         "wave": 3,
-        "name": "Bring in only the files you choose",
-        "dates": "Dec 28 – Jan 8",
-        "done": "You can import the Markdown, JSON, text and AGENTS.md files you name, every record points to its exact source location, and a bad file never damages what is already stored."
+        "name": "See and fix what it knows",
+        "dates": "Jan 5–18",
+        "done": "From the terminal you can see what is stored, compare conflicting sources, correct a record without losing the original and delete honestly."
       },
       {
         "wave": 4,
-        "name": "See and fix what it knows",
-        "dates": "Jan 11 – Jan 22",
-        "done": "From the terminal you can list what is stored, see conflicts side by side, correct a record without losing the original, and delete locally with an honest message."
+        "name": "Decide who sees what",
+        "dates": "Jan 19–Feb 1",
+        "done": "You can give each assistant its own grant, preview and explain exactly what it would receive, let it expire or revoke it, and see every delivery."
       },
       {
         "wave": 5,
-        "name": "Decide who sees what",
-        "dates": "Jan 25 – Feb 5",
-        "done": "You can give each assistant its own grant, preview exactly what it would receive, revoke it or let it expire, and every delivery is logged."
+        "name": "Two assistants, one context",
+        "dates": "Feb 2–15",
+        "done": "Two different assistants, one over MCP and one over local HTTP, receive the same permitted context, and revoking one cuts it off everywhere while the other keeps working."
       },
       {
         "wave": 6,
-        "name": "Two assistants, one context",
-        "dates": "Feb 8 – Feb 19",
-        "done": "Two different assistants, one over MCP and one over local HTTP, receive the same permissioned context, and revoking one cuts it off on every connection at once while the other keeps working."
-      },
-      {
-        "wave": 7,
         "name": "Version 0.1 for strangers",
-        "dates": "Feb 22 – Mar 5",
-        "done": "A newcomer can install the package, follow a 60-second quickstart, export and restore an archive, check for stale sources and read measured latency."
+        "dates": "Feb 16–Mar 1",
+        "done": "A newcomer can install version 0.1, connect an assistant in about a minute, export and restore an archive, check for stale sources and trust community importers."
       }
     ]
   },
@@ -309,26 +303,33 @@
     {
       "id": "CH-Q10",
       "milestone": "W5",
-      "status": "deferred",
-      "title": "Build the Adapter Conformance Kit test harness for third-party adapters",
-      "objective": "Create a standalone conformance runner that third-party importer and client adapters can invoke in CI to verify provenance preservation, scope non-enumeration, and revocation compliance.",
+      "wave": 6,
+      "status": "open",
+      "title": "Start the Adapter Conformance Kit with importer checks",
+      "objective": "You can trust a community importer before you run it, because it passes the same automated checks as the built-in ones. This is the first piece of the Adapter Conformance Kit.",
       "acceptanceCriteria": [
-        "Conformance harness can be invoked against any adapter implementing the Context Harbor adapter interface.",
-        "A compliant sample adapter passes every conformance check.",
-        "Deliberately faulty fixtures (provenance-free importer and overbroad client adapter) fail the corresponding checks with clear diagnostics."
+        "Every built-in importer passes every check.",
+        "A test importer that drops provenance fails the provenance check by name, and one that reads a file it was not given fails the bounded-reading check.",
+        "The report is JSON listing each check with pass or fail and a reason."
       ],
       "scopePaths": [
         "src/conformance/**",
+        "docs/conformance.md",
         "test/conformance.test.ts"
       ],
       "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Executable Adapter Conformance Kit with passing compliant fixture and failing non-compliant fixtures.",
-      "difficulty": "advanced",
+      "expectedDeliverable": "Importer conformance checks with tests and docs.",
+      "difficulty": "intermediate",
+      "size": "M",
       "dependsOn": [
-        "CH-Q45"
+        "CH-Q18",
+        "CH-Q19",
+        "CH-Q20",
+        "CH-Q21",
+        "CH-Q22",
+        "CH-Q53"
       ],
-      "goodFirstIssue": false,
-      "deferredNote": "Planned for Q3 (adapter ecosystem); not part of the first-quarter waves."
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q11",
@@ -375,10 +376,10 @@
     {
       "id": "CH-Q13",
       "milestone": "W2",
-      "wave": 2,
+      "wave": 1,
       "status": "open",
       "title": "Store context records in a local archive folder, safely",
-      "objective": "Every later feature needs one place on the user's own disk where their context lives. Writes must be atomic, so a crash or a full disk never leaves a half-written archive and nothing the user already stored is lost.",
+      "objective": "Your context lives in one folder on your own computer, and a crash or a full disk can never leave it half-written or lose what you already stored. Every later feature builds on this store.",
       "acceptanceCriteria": [
         "Writing records and reopening the archive in a new `openArchive` call returns deep-equal records.",
         "A `putMany` call containing one invalid record throws, and the SHA-256 of `archive.json` is identical before and after the call.",
@@ -400,10 +401,10 @@
     {
       "id": "CH-Q14",
       "milestone": "W2",
-      "wave": 2,
+      "wave": 1,
       "status": "open",
       "title": "Refuse archive formats this version does not understand",
-      "objective": "People will keep their archive for years while the software changes. An older build must never silently misread or overwrite an archive written by a newer one, and format changes need a tested upgrade path.",
+      "objective": "An archive you keep for years stays safe when you update Context Harbor. People will keep their archive for years while the software changes. An older build must never silently misread or overwrite an archive written by a newer one, and format changes need a tested upgrade path.",
       "acceptanceCriteria": [
         "Opening an archive with `formatVersion` 99 fails with exactly `archive format 99 is newer than this build supports (1); upgrade Context Harbor` and leaves the file bytes unchanged.",
         "A missing or non-integer `formatVersion` fails with exactly `archive format is missing or invalid`.",
@@ -425,10 +426,10 @@
     {
       "id": "CH-Q15",
       "milestone": "W2",
-      "wave": 2,
+      "wave": 1,
       "status": "open",
       "title": "Stop two programs from writing the archive at the same time",
-      "objective": "The command line, the MCP server and the HTTP server will all open the same archive. Without a lock, two writers can overwrite each other's changes and silently lose a correction or a revocation.",
+      "objective": "A correction or revocation you make is never lost because two programs wrote at the same time. The command line, the MCP server and the HTTP server will all open the same archive. Without a lock, two writers can overwrite each other's changes and silently lose a correction or a revocation.",
       "acceptanceCriteria": [
         "While one writer holds the lock, a second `putMany` throws `ArchiveLockedError`, the archive is unchanged, and the holder's lock file is still present with the same contents.",
         "A lock whose hostname matches this machine and whose process no longer exists is replaced and the write succeeds; a same-host lock whose process is still alive is not replaced, however old it is.",
@@ -451,7 +452,7 @@
     {
       "id": "CH-Q16",
       "milestone": "W2",
-      "wave": 2,
+      "wave": 1,
       "status": "open",
       "title": "Give every record a stable ID and content fingerprint",
       "objective": "Importing the same file twice must not create duplicates, and every record must prove which exact bytes it came from. Stable IDs and SHA-256 fingerprints make both possible, and they are what lets a user check that nothing was altered.",
@@ -475,10 +476,10 @@
     {
       "id": "CH-Q17",
       "milestone": "W2",
-      "wave": 2,
+      "wave": 1,
       "status": "open",
       "title": "Generate realistic synthetic archives for tests and benchmarks",
-      "objective": "Contributors need large, realistic archives without anyone's private data. A seeded generator gives every test and benchmark the same reproducible synthetic context, so results can be compared across machines.",
+      "objective": "Context Harbor can be tested at real-life scale without anyone's private data. Contributors need large, realistic archives without anyone's private data. A seeded generator gives every test and benchmark the same reproducible synthetic context, so results can be compared across machines.",
       "acceptanceCriteria": [
         "The same seed and count produce byte-identical JSON; different seeds produce different output.",
         "Every generated record passes the existing record validator, and 1,000 generated records include all three kinds and at least five scopes.",
@@ -499,7 +500,7 @@
     {
       "id": "CH-Q18",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Import only the files you name, all or nothing",
       "objective": "People must stay in control of what enters their archive: Context Harbor never scans the disk on its own. An import either fully succeeds or changes nothing, so a broken file can never corrupt the context they already trust.",
@@ -527,10 +528,10 @@
     {
       "id": "CH-Q19",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Import Markdown notes with exact line references",
-      "objective": "Most people keep decisions and conventions in Markdown. Turning headings and bullets into records that point back to exact line ranges lets anyone check where an assistant's knowledge came from.",
+      "objective": "The decisions and conventions you already wrote in Markdown become context, each item pointing to its exact lines. Most people keep decisions and conventions in Markdown. Turning headings and bullets into records that point back to exact line ranges lets anyone check where an assistant's knowledge came from.",
       "acceptanceCriteria": [
         "For the fixture file, every record's locator matches the real line range in the file.",
         "Content inside fenced code blocks never becomes a record.",
@@ -553,10 +554,10 @@
     {
       "id": "CH-Q20",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Import a simple, documented JSON format",
-      "objective": "Other tools and scripts need an easy way to hand context to Context Harbor. A small documented JSON format becomes the first doorway for third-party exporters.",
+      "objective": "Your own scripts and tools can hand context to Context Harbor in one simple file. A small documented JSON format becomes the first doorway for third-party exporters.",
       "acceptanceCriteria": [
         "A valid sample imports with `/items/N` locators.",
         "An unknown top-level key, a wrong `contextHarborImport` version or an `uncertain_inference` without a note is rejected with a message naming the item.",
@@ -579,7 +580,7 @@
     {
       "id": "CH-Q21",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Import plain-text preference lists",
       "objective": "The fastest way to tell every assistant how you like to work is a short text file with one preference per line. This makes that file a first-class source with line-level lineage.",
@@ -604,10 +605,10 @@
     {
       "id": "CH-Q22",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Import repository agent instructions without leaking secrets",
-      "objective": "Many projects already describe their conventions for AI agents in `AGENTS.md` or `CLAUDE.md`. Importing them lets every assistant follow the same rules. Lines that look like credentials must never enter the archive.",
+      "objective": "The instructions you already wrote for coding agents become portable context, without leaking secrets. Many projects already describe their conventions for AI agents in `AGENTS.md` or `CLAUDE.md`. Importing them lets every assistant follow the same rules. Lines that look like credentials must never enter the archive.",
       "acceptanceCriteria": [
         "Bullets in a synthetic `AGENTS.md` become `stated_preference` records scoped `repo:<dir>`.",
         "A fixture line containing a fake `ghp_` token is skipped, its line number is reported, and the token text appears nowhere in the archive or in the returned report.",
@@ -630,7 +631,7 @@
     {
       "id": "CH-Q23",
       "milestone": "W2",
-      "wave": 3,
+      "wave": 2,
       "status": "open",
       "title": "Preview an import before anything is written",
       "objective": "People should see what an import will add before trusting it. A dry run shows new, unchanged and rejected items and leaves the archive untouched.",
@@ -655,10 +656,10 @@
     {
       "id": "CH-Q24",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Create the `harbor` command-line tool",
-      "objective": "The command line is how people will first use Context Harbor. This sets up the `harbor` command, its help, exit codes and a command registry, so each later command is a small, separate contribution.",
+      "objective": "You get one `harbor` command to use Context Harbor from your terminal. The command line is how people will first use Context Harbor. This sets up the `harbor` command, its help, exit codes and a command registry, so each later command is a small, separate contribution.",
       "acceptanceCriteria": [
         "`harbor --help` lists every registered command with its summary and exits 0.",
         "An unknown command exits 1 and prints help to stderr.",
@@ -674,16 +675,18 @@
       "expectedDeliverable": "harbor CLI skeleton with registry, help, exit codes and tests.",
       "difficulty": "intermediate",
       "size": "M",
-      "dependsOn": [],
+      "dependsOn": [
+        "CH-Q51"
+      ],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q25",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Add the `harbor import` command",
-      "objective": "This puts importing in the user's hands: name the files, see what will happen, then import. It is the first command a new user runs.",
+      "objective": "You import only the files you name, and you see what will happen before anything is written. It is the first command a new user runs.",
       "acceptanceCriteria": [
         "`harbor import a.md b.txt c.json` adds records from all three and prints the counts.",
         "The same credential fixture imported under both names, `AGENTS.md` and `CLAUDE.md`, uses the agent-instruction parser: the line with a fake `ghp_` token is skipped and its text never reaches the archive in either case.",
@@ -707,14 +710,15 @@
         "CH-Q20",
         "CH-Q21",
         "CH-Q22",
-        "CH-Q23"
+        "CH-Q23",
+        "CH-Q53"
       ],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q26",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Add the `harbor inspect` command",
       "objective": "People must be able to see exactly what Context Harbor knows about them and where each item came from. Without that, nothing else can be trusted.",
@@ -741,7 +745,7 @@
     {
       "id": "CH-Q27",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Correct a record without losing the original",
       "objective": "When an assistant learned something wrong, people need to fix it. The original evidence must stay visible so the history can always be audited.",
@@ -768,7 +772,7 @@
     {
       "id": "CH-Q28",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Forget a record, honestly",
       "objective": "Deleting must really remove the content from the user's disk, and the tool must say plainly what deletion cannot do: copies already sent to an AI provider stay with that provider.",
@@ -798,7 +802,7 @@
     {
       "id": "CH-Q29",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Show conflicts and sources in plain text",
       "objective": "When two sources disagree, the user decides, not the tool. A clear text view of each disagreement, with where every claim came from, makes that decision quick.",
@@ -824,10 +828,10 @@
     {
       "id": "CH-Q30",
       "milestone": "W2",
-      "wave": 4,
+      "wave": 3,
       "status": "open",
       "title": "Add the `harbor conflicts` command",
-      "objective": "This lets people find every place their sources disagree before an assistant acts on a contradiction.",
+      "objective": "You can list every place your sources disagree before an assistant acts on a contradiction. The command shows both claims and where each came from, and never picks a winner for you.",
       "acceptanceCriteria": [
         "With two conflicting fixture records, the output lists both claims and their sources.",
         "`--json` prints the conflict groups as JSON.",
@@ -853,7 +857,7 @@
     {
       "id": "CH-Q31",
       "milestone": "W3",
-      "wave": 5,
+      "wave": 4,
       "status": "open",
       "title": "Keep sharing grants in the archive",
       "objective": "Each assistant should see only what the user allows. Grants say which scopes and kinds of record a client may read and until when, and revoking one must stick.",
@@ -873,14 +877,15 @@
       "difficulty": "intermediate",
       "size": "M",
       "dependsOn": [
-        "CH-Q13"
+        "CH-Q13",
+        "CH-Q15"
       ],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q32",
       "milestone": "W3",
-      "wave": 5,
+      "wave": 4,
       "status": "open",
       "title": "Add `harbor grant`, `harbor grants` and `harbor revoke`",
       "objective": "People give and take away access from the terminal in one line, for example to give a coding agent only their `work` scope.",
@@ -909,7 +914,7 @@
     {
       "id": "CH-Q33",
       "milestone": "W3",
-      "wave": 5,
+      "wave": 4,
       "status": "open",
       "title": "Preview exactly what an assistant would receive",
       "objective": "Before connecting an assistant, people should see the exact records it will get. No guessing, no surprises.",
@@ -937,7 +942,7 @@
     {
       "id": "CH-Q34",
       "milestone": "W3",
-      "wave": 5,
+      "wave": 4,
       "status": "open",
       "title": "Make time testable for expiry",
       "objective": "Grants that expire must expire exactly when promised. An injectable clock makes every expiry rule testable without waiting, and settles the edge cases.",
@@ -963,7 +968,7 @@
     {
       "id": "CH-Q35",
       "milestone": "W3",
-      "wave": 5,
+      "wave": 4,
       "status": "open",
       "title": "Log every delivery to an assistant",
       "objective": "People should be able to answer \"what did this assistant receive, and when?\" The log records which records went out, never the text itself.",
@@ -989,10 +994,10 @@
     {
       "id": "CH-Q36",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "One projection service behind every connection",
-      "objective": "Both the HTTP and MCP connections must apply the same rules, so this builds them once. A refused client learns nothing: unknown, revoked and expired access all look the same.",
+      "objective": "Every assistant gets exactly the same rules, whichever way it connects, and a refused assistant learns nothing about your data. Both the HTTP and MCP connections call this one service, so unknown, revoked and expired access all look the same.",
       "acceptanceCriteria": [
         "Refusals for an unknown, a revoked and an expired grant are byte-identical when serialized.",
         "Out-of-scope records never appear in a served projection.",
@@ -1018,7 +1023,7 @@
     {
       "id": "CH-Q37",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "Give each assistant its own access token",
       "objective": "Each assistant gets its own secret token, so one can be cut off without touching the others. Context Harbor stores only a fingerprint of each token, never the token itself.",
@@ -1044,10 +1049,10 @@
     {
       "id": "CH-Q38",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "Serve context over local HTTP, to this computer only",
-      "objective": "Any tool that can make a web request can read the context its grant allows, and nothing leaves the machine. This is the second of the two connections the 0.1 release must prove.",
+      "objective": "Any tool on your computer that can make a web request can read exactly the context you granted it, and nothing leaves the machine. This is the second of the two connections the 0.1 release must prove.",
       "acceptanceCriteria": [
         "Tests start the server on port 0 and read the projection with a valid token.",
         "Missing, unknown and revoked tokens get byte-identical 401 responses.",
@@ -1071,10 +1076,10 @@
     {
       "id": "CH-Q39",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "Serve context to assistants over MCP",
-      "objective": "MCP is the plug-in standard that Claude Code, Codex, Cursor and others use to call local tools. Serving context over MCP is how those assistants read the user's context directly.",
+      "objective": "Claude Code, Codex, Cursor and other assistants can read your granted context directly. MCP is the plug-in standard they use to call local tools, so this is the main way assistants will connect.",
       "acceptanceCriteria": [
         "An in-memory stream test completes `initialize`, `tools/list` and `tools/call`, and receives the projection.",
         "A revoked or unknown token yields the same tool error text.",
@@ -1098,10 +1103,10 @@
     {
       "id": "CH-Q40",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "Prove both assistants see the same context",
-      "objective": "This is the heart of the 0.1 promise: two different assistants get the identical permissioned context, and revoking one cuts it off on every connection immediately while the other keeps working.",
+      "objective": "You can trust that two different assistants see exactly the same permitted context and that cutting one off really works. This is the heart of the 0.1 promise: revoking one assistant stops it on every connection immediately while the other keeps working.",
       "acceptanceCriteria": [
         "The record IDs and claim bytes served over HTTP and MCP are identical for A and B before revocation.",
         "After A is revoked, A is refused over both HTTP and MCP without restarting either server, while B still receives the same projection over both.",
@@ -1124,7 +1129,7 @@
     {
       "id": "CH-Q41",
       "milestone": "W3",
-      "wave": 6,
+      "wave": 5,
       "status": "open",
       "title": "Add `harbor serve` and `harbor token`",
       "objective": "Connecting an assistant becomes two commands: issue a token, start the server. These are the commands the setup guides will tell people to copy.",
@@ -1153,7 +1158,7 @@
     {
       "id": "CH-Q42",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Export the whole archive as an open, verifiable bundle",
       "objective": "People must be able to leave with all their data in an open format at any time. A deterministic bundle with fingerprints proves nothing was lost or changed.",
@@ -1175,14 +1180,15 @@
       "dependsOn": [
         "CH-Q13",
         "CH-Q31",
-        "CH-Q24"
+        "CH-Q24",
+        "CH-Q34"
       ],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q43",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Restore a bundle into a clean workspace",
       "objective": "Moving to a new machine, or recovering from a disaster, must give back exactly what was exported, and a tampered bundle must be refused.",
@@ -1209,7 +1215,7 @@
     {
       "id": "CH-Q44",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Spot records whose source file changed",
       "objective": "When a source file changes, the facts taken from it may be out of date. This flags them honestly, without guessing the new truth and without reading any file the user did not import.",
@@ -1238,10 +1244,10 @@
     {
       "id": "CH-Q45",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Test the whole 0.1 journey end to end",
-      "objective": "One test walks the full user journey through the real built command. It is the proof that version 0.1 delivers what the project promises.",
+      "objective": "You can rely on the whole 0.1 journey working as promised, because one test walks it through the real built command. It is the proof that version 0.1 delivers what the project says it does.",
       "acceptanceCriteria": [
         "The test passes on a clean checkout with `npm test`.",
         "Every step asserts its observable result: counts, record IDs, refusal bodies and the delivery log.",
@@ -1268,12 +1274,12 @@
     {
       "id": "CH-Q46",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Write the 60-second quickstart",
       "objective": "A newcomer should connect their first assistant in about a minute. A quickstart that only uses commands proven by the end-to-end test keeps that promise honest.",
       "acceptanceCriteria": [
-        "Every shell command in the quickstart appears in the end-to-end test.",
+        "Every `harbor` command in the quickstart is run by `test/e2e-v01.test.ts`, except `harbor connect`, whose output matches the golden files of `CH-Q62`; the only other step is installing the package.",
         "The document explains in one sentence what revocation can and cannot do.",
         "`node scripts/validate-repo.mjs` passes."
       ],
@@ -1285,17 +1291,18 @@
       "difficulty": "beginner",
       "size": "S",
       "dependsOn": [
-        "CH-Q45"
+        "CH-Q45",
+        "CH-Q62"
       ],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q47",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Measure how fast context is served",
-      "objective": "The 12-month goal is answers in under 50 milliseconds. Measuring now, with a reproducible synthetic archive, shows where the project stands and catches slowdowns early.",
+      "objective": "You will know how fast your assistants get their context, measured rather than guessed. The 12-month goal is answers in under 50 milliseconds. Measuring now, with a reproducible synthetic archive, shows where the project stands and catches slowdowns early.",
       "acceptanceCriteria": [
         "`node bench/projection.bench.mjs --records 1000` prints JSON with `p50Ms` and `p95Ms`.",
         "The same seed gives the same archive on every run.",
@@ -1318,7 +1325,7 @@
     {
       "id": "CH-Q48",
       "milestone": "W3",
-      "wave": 7,
+      "wave": 6,
       "status": "open",
       "title": "Package version 0.1.0 for release",
       "objective": "Installing must give people exactly the tool and nothing else: no tests, fixtures or anyone's data. This prepares the package and the change log for the first public release.",
@@ -1337,7 +1344,465 @@
       "difficulty": "intermediate",
       "size": "S",
       "dependsOn": [
-        "CH-Q45"
+        "CH-Q45",
+        "CH-Q10",
+        "CH-Q42",
+        "CH-Q43",
+        "CH-Q44",
+        "CH-Q46",
+        "CH-Q47",
+        "CH-Q65"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q49",
+      "milestone": "W2",
+      "wave": 1,
+      "status": "open",
+      "title": "Check an archive for damage without changing it",
+      "objective": "You can check at any time that your archive is intact, and learn exactly which record is damaged if it is not. A damaged file is reported plainly, never 'repaired' by guessing.",
+      "acceptanceCriteria": [
+        "A valid fixture archive returns `ok: true` and an empty `issues` list.",
+        "A record missing its provenance returns `ok: false` with an issue naming that record's ID and the missing field path; a duplicated ID is reported as its own issue.",
+        "A truncated `archive.json` returns `ok: false` with one file-level issue and does not throw.",
+        "The SHA-256 of `archive.json` is identical before and after every check."
+      ],
+      "scopePaths": [
+        "src/store/verify.ts",
+        "src/index.ts",
+        "test/store-verify.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Read-only archive integrity check with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q13",
+        "CH-Q14"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q50",
+      "milestone": "W2",
+      "wave": 1,
+      "status": "open",
+      "title": "Document the archive folder format",
+      "objective": "You can read and understand your own archive without Context Harbor installed, because its format is written down. An open, documented format is what makes the archive yours rather than ours.",
+      "acceptanceCriteria": [
+        "Every one of the five files is listed with its writer, its contents and whether it may contain claim text or secrets.",
+        "The document states that `tokens.json` stores only fingerprints of tokens and that `deliveries.jsonl` never stores claim text.",
+        "`node scripts/validate-repo.mjs` passes."
+      ],
+      "scopePaths": [
+        "docs/spec/archive-format.md"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/spec/archive-format.md.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q13",
+        "CH-Q14",
+        "CH-Q15"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q51",
+      "milestone": "W2",
+      "wave": 1,
+      "status": "open",
+      "title": "Put the archive in the right place on every operating system",
+      "objective": "Your archive lands in the normal place for app data on macOS, Linux and Windows, and you can move it with one setting. People should never have to guess where their context is kept.",
+      "acceptanceCriteria": [
+        "Table-driven tests cover Linux with and without `XDG_DATA_HOME`, macOS, Windows and the `CONTEXT_HARBOR_HOME` override.",
+        "A relative `CONTEXT_HARBOR_HOME` is rejected with exactly `CONTEXT_HARBOR_HOME must be an absolute path`.",
+        "The tests pass with injected values only, and the module imports nothing from `node:fs`."
+      ],
+      "scopePaths": [
+        "src/store/location.ts",
+        "test/location.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Per-platform default archive location with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q52",
+      "milestone": "W2",
+      "wave": 1,
+      "status": "open",
+      "title": "Explain validation errors in plain words",
+      "objective": "When a record is rejected, you see a sentence that says what is wrong and where, not a raw error object. Clear messages are how people fix their own files without asking for help.",
+      "acceptanceCriteria": [
+        "A fixture with three issues produces exactly the lines in the golden file.",
+        "No produced line contains the claim text of the fixture records.",
+        "An empty issue list returns an empty array."
+      ],
+      "scopePaths": [
+        "src/schema/messages.ts",
+        "fixtures/messages/**",
+        "test/messages.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Plain-language validation messages with golden tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q53",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Import Cursor rule files",
+      "objective": "The rules you already wrote for Cursor come along to every other assistant, each pointing to its exact lines. Switching tools should not mean rewriting your conventions.",
+      "acceptanceCriteria": [
+        "For the fixture files, every record's locator matches the real line range and its subject equals the file's `description`.",
+        "A file without front matter imports its body with the file name as the subject.",
+        "A fixture line containing a fake API key never becomes a record."
+      ],
+      "scopePaths": [
+        "src/importer/cursor-rules.ts",
+        "fixtures/import/cursor-rules/**",
+        "test/import-cursor-rules.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Cursor rule-file importer with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18",
+        "CH-Q22"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q54",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Test the importers against tricky files",
+      "objective": "Odd but real files, such as Windows line endings, a byte-order mark or invalid characters, import correctly or fail cleanly instead of damaging your archive. This is a safety net for every importer at once.",
+      "acceptanceCriteria": [
+        "Every importer and file pair matches `expected.json`.",
+        "After every failing case, the SHA-256 of `archive.json` is unchanged.",
+        "No fixture contains real personal data."
+      ],
+      "scopePaths": [
+        "fixtures/import-edge/**",
+        "test/import-edge.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Edge-case fixture pack and test for all importers.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q19",
+        "CH-Q20",
+        "CH-Q21",
+        "CH-Q22",
+        "CH-Q53"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q55",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Guide: how to write a new importer",
+      "objective": "Contributors can add support for a new kind of file without breaking the rules that keep your context honest. More importers mean more of your existing notes can come along.",
+      "acceptanceCriteria": [
+        "Every required provenance field is listed by name.",
+        "The checklist includes: a failed import leaves the archive unchanged, only named files are read, and directories and symbolic links are rejected.",
+        "`node scripts/validate-repo.mjs` passes."
+      ],
+      "scopePaths": [
+        "docs/contributing/importers.md"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/contributing/importers.md.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18",
+        "CH-Q21"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q56",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "See every change to a record with `harbor history`",
+      "objective": "You can see the full story of any record: what was first imported, every correction, when it was made and why. That history is what makes the archive auditable.",
+      "acceptanceCriteria": [
+        "After two corrections, the output shows the original and two entries in chronological order.",
+        "`--json` output deep-equals the stored `originalClaim` and correction list.",
+        "An unknown ID exits 1 with a clear message."
+      ],
+      "scopePaths": [
+        "src/cli/commands/history.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-history.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor history command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q27"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q57",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "See your archive at a glance with `harbor status`",
+      "objective": "One command tells you where your archive is and what it holds, so you always know what Context Harbor keeps for you.",
+      "acceptanceCriteria": [
+        "The counts match the fixture archive.",
+        "An empty archive prints zero counts and exits 0.",
+        "The output contains no claim text from the fixture records."
+      ],
+      "scopePaths": [
+        "src/cli/commands/status.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-status.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor status command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q58",
+      "milestone": "W3",
+      "wave": 4,
+      "status": "open",
+      "title": "See what each assistant received with `harbor deliveries`",
+      "objective": "You can answer \"what did this assistant receive, and when?\" from your terminal. This is the user-facing side of the delivery log.",
+      "acceptanceCriteria": [
+        "`--grant` shows only that grant's deliveries.",
+        "An empty log prints `No deliveries yet` and exits 0.",
+        "The output contains no claim text."
+      ],
+      "scopePaths": [
+        "src/cli/commands/deliveries.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-deliveries.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor deliveries command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q35",
+        "CH-Q31",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q59",
+      "milestone": "W3",
+      "wave": 4,
+      "status": "open",
+      "title": "Explain why a record is hidden from an assistant",
+      "objective": "When an assistant does not see something you expected, one command tells you why. Sharing rules are only trustworthy if people can understand them.",
+      "acceptanceCriteria": [
+        "Each reason is produced by its own fixture case, and a record the grant can see returns `visible`.",
+        "`explainVisibility` agrees with the projection evaluator on every fixture record: `visible` exactly when the evaluator includes the record.",
+        "An unknown record ID exits 1."
+      ],
+      "scopePaths": [
+        "src/projection/explain.ts",
+        "src/cli/commands/preview.ts",
+        "test/cli-preview-explain.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Visibility explanations for harbor preview with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q33",
+        "CH-Q34",
+        "CH-Q28"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q60",
+      "milestone": "W3",
+      "wave": 4,
+      "status": "open",
+      "title": "Set grant expiry in plain terms like `7d`",
+      "objective": "You can give an assistant access for a week or a month without typing a timestamp. Short-lived access should be the easy choice.",
+      "acceptanceCriteria": [
+        "`--expires 7d` with a fixed clock stores exactly the expected ISO timestamp.",
+        "An invalid value exits 1 with a message listing the accepted forms.",
+        "An ISO timestamp is stored unchanged."
+      ],
+      "scopePaths": [
+        "src/cli/duration.ts",
+        "src/cli/commands/grant.ts",
+        "test/cli-duration.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Duration parsing for grant expiry with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q32",
+        "CH-Q34"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q61",
+      "milestone": "W3",
+      "wave": 4,
+      "status": "open",
+      "title": "Prove at scale that an assistant never sees outside its grant",
+      "objective": "You can trust that an assistant never sees anything outside what you granted, checked across hundreds of random archives rather than a few examples.",
+      "acceptanceCriteria": [
+        "All 200 seeded cases pass.",
+        "A deliberately broken evaluator, injected only inside the test, is caught by the check.",
+        "The test finishes in under 10 seconds in CI."
+      ],
+      "scopePaths": [
+        "test/property-nonenum.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Seeded property test for non-enumeration.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q02",
+        "CH-Q17"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q62",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Print ready-to-paste assistant setup with `harbor connect`",
+      "objective": "Connecting Claude Code, Codex or Cursor becomes copy and paste: Context Harbor prints the exact configuration to add. This is a large part of the under-60-second promise.",
+      "acceptanceCriteria": [
+        "The output for each client matches its golden file in `fixtures/connect/`.",
+        "No output contains a token or a token fingerprint.",
+        "An unknown client exits 1 and lists the supported ones."
+      ],
+      "scopePaths": [
+        "src/cli/commands/connect.ts",
+        "src/cli/connect-templates/**",
+        "src/cli/commands/index.ts",
+        "fixtures/connect/**",
+        "test/cli-connect.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor connect command with golden tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q41",
+        "CH-Q11"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q63",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Add a health check that reveals nothing",
+      "objective": "Tools can check that your local context server is running without learning anything about your context.",
+      "acceptanceCriteria": [
+        "`/v1/health` returns exactly `{\"ok\":true}` with an empty archive and with a full one.",
+        "Unknown paths get byte-identical 404 responses.",
+        "A health request with `Host: evil.example` is rejected."
+      ],
+      "scopePaths": [
+        "src/server/http/**",
+        "test/http-health.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Non-revealing health endpoint with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q38"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q64",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Keep the MCP server standing on bad input",
+      "objective": "A buggy or hostile assistant cannot crash your context server or trick it into printing anything extra.",
+      "acceptanceCriteria": [
+        "Every malformed input gets a JSON-RPC error or, for notifications, no reply, and the server never exits.",
+        "A valid `tools/call` sent after the fuzzing still returns the projection.",
+        "Nothing but JSON-RPC messages is written to stdout, and a line over 1 MiB is rejected with an error."
+      ],
+      "scopePaths": [
+        "src/server/mcp/**",
+        "test/mcp-fuzz.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Seeded MCP fuzz test and fixes.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q39"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q65",
+      "milestone": "W5",
+      "wave": 6,
+      "status": "open",
+      "title": "Write the troubleshooting guide for version 0.1",
+      "objective": "When something goes wrong, you find the fix on one page instead of opening an issue.",
+      "acceptanceCriteria": [
+        "All six situations are covered.",
+        "Every quoted message appears verbatim in `src/`.",
+        "`node scripts/validate-repo.mjs` passes."
+      ],
+      "scopePaths": [
+        "docs/troubleshooting.md"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/troubleshooting.md.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q14",
+        "CH-Q15",
+        "CH-Q18",
+        "CH-Q41",
+        "CH-Q44"
       ],
       "goodFirstIssue": false
     }

@@ -15,9 +15,10 @@ Current status of Context Harbor (`thepianistdirector/context-harbor`).
 
 ## 2026-12-08 — Quarter planned and published
 
-- The next three months (2026-12-08 → 2027-03-07) are planned as 7 waves and 40 quests ending in version 0.1 (see [`ROADMAP.md`](ROADMAP.md)). All of them are published on Tanduna and listed in [`tanduna/quests.json`](tanduna/quests.json).
-- The old quests `CH-Q04`–`CH-Q09` were split into smaller quests sized for one agent run (`superseded`), and `CH-Q10` is deferred to Q3.
-- Project images (cover plus three illustrations) were generated with Codex and saved in `docs/assets/`; see [`docs/assets/IMAGES.md`](docs/assets/IMAGES.md).
+- The next three months (2026-12-08 → 2027-03-01) are planned as 6 two-week waves and 58 quests ending in version 0.1 (see [`ROADMAP.md`](ROADMAP.md), [`tanduna/quests.json`](tanduna/quests.json) and [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)). `CH-Q02`, `CH-Q03`, `CH-Q11` and `CH-Q12` are published on Tanduna; the other 54 are in a submitted quarter plan awaiting Tanduna's review.
+- The Tanduna roadmap page is generated from [`tanduna/roadmap.json`](tanduna/roadmap.json).
+- The old quests `CH-Q04`–`CH-Q09` were split into smaller quests sized for one agent run (`superseded`). `CH-Q10` is back in wave 6 as the first piece of the Adapter Conformance Kit.
+- Project images (cover plus three illustrations) were generated with Codex and saved in `docs/assets/tanduna/` with [`images.json`](docs/assets/tanduna/images.json); see [`IMAGES.md`](docs/assets/tanduna/IMAGES.md).
 
 ## Next Up (open to contributors)
 
