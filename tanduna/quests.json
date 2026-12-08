@@ -120,7 +120,7 @@
     {
       "id": "CH-Q06",
       "milestone": "W2",
-      "status": "open",
+      "status": "reserved_maintainer",
       "title": "Build open-format archive export and clean-workspace reopen round-trip",
       "objective": "Implement archive export to a portable, human-inspectable open JSON bundle and reopen into a clean workspace without losing provenance, correction history, conflicts, or sharing metadata.",
       "acceptanceCriteria": [
