@@ -56,7 +56,7 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
     );
 
     const allowedDifficulties = new Set(["beginner", "intermediate", "advanced"]);
-    const allowedStatuses = new Set(["open", "reserved_maintainer", "done"]);
+    const allowedStatuses = new Set(["open", "reserved_maintainer", "done", "superseded", "deferred"]);
     const ids = new Set();
     for (const q of data.quests ?? []) {
       check(typeof q.id === "string" && q.id.trim().length > 0, "Quest missing non-empty id");
@@ -100,6 +100,15 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
     for (const q of data.quests ?? []) {
       for (const dep of q.dependsOn ?? []) {
         check(ids.has(dep), `Quest ${q.id} dependsOn unknown quest id '${dep}'`);
+      }
+      if (q.status === "superseded") {
+        check(
+          Array.isArray(q.supersededBy) && q.supersededBy.length > 0,
+          `Quest ${q.id} is superseded but names no supersededBy quests`
+        );
+        for (const id of q.supersededBy ?? []) {
+          check(ids.has(id), `Quest ${q.id} supersededBy unknown quest id '${id}'`);
+        }
       }
     }
   } catch (err) {
