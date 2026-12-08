@@ -17,7 +17,7 @@ These decisions govern direction, ambition, stack, and infrastructure for `conte
 - **Runtime:** Node.js 22+ (`>=22.0.0`), TypeScript (strict mode), ES modules.
 - **Testing:** Built-in `node:test` + `node:assert/strict`. Keep dependencies minimal; prefer standard Node libraries over heavy frameworks.
 - **Repository governance check:** `node scripts/validate-repo.mjs`
-- **Build & tests (once `package.json` lands in W1-T1):**
+- **Build & tests:**
   - `npm run typecheck`
   - `npm test`
 

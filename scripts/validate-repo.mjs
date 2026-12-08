@@ -56,7 +56,7 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
     );
 
     const allowedDifficulties = new Set(["beginner", "intermediate", "advanced"]);
-    const allowedStatuses = new Set(["open", "reserved_maintainer"]);
+    const allowedStatuses = new Set(["open", "reserved_maintainer", "done"]);
     const ids = new Set();
     for (const q of data.quests ?? []) {
       check(typeof q.id === "string" && q.id.trim().length > 0, "Quest missing non-empty id");

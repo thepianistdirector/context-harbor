@@ -2,8 +2,10 @@
 
 Items requiring owner (Lucas) action or external platform availability. Removed once resolved.
 
-## 2026-12-08 — Tanduna MCP access not yet wired for publishing quests to tanduna.com
-Task/PR: Roadmap issue #1 (`tanduna/quests.json`)   Branch: `task/T1`
-Blocked on: Lucas's root thread enabling/announcing `tanduna.*` MCP tools so this project and its quests can be published directly to `tanduna.com`.
-Options: Keep quests versioned in `tanduna/quests.json` and mirrored as GitHub `quest` issues until MCP is ready (zero cost, reversible) / Wait to publish quests anywhere (delays contributor onboarding).   Recommendation: Keep building and mirror quests to GitHub issues now; publish to `tanduna.com` as soon as the root thread signals `tanduna.*` MCP is live.
-Evidence: Current session tool declarations include `godot`, `lux-harness`, and `t3-code`, with no `tanduna.*` MCP server mounted yet.
+## 2026-12-08 — Tanduna task drafts need web publication
+Blocked on: Tanduna's MCP creates tasks only as unpublished maintainer drafts; the web publication flow must review and approve each before collaborators can claim it.
+Recommendation: Lucas (project owner on Tanduna) approves the `CH-Q*` drafts on https://tanduna.com/p/context-harbor. Until then GitHub issues and `tanduna/quests.json` are the claimable source.
+
+## 2026-12-08 — `review-bound` status can be forged by a same-repo workflow
+Blocked on: a GitHub App token kept in a `main`-only environment, required as the status source in branch protection (repo settings are owner-only).
+Recommendation: until then, maintainers confirm before merging that `gh run list --workflow review-bound.yml --commit <sha>` shows this workflow posted the status (see `AGENTS.md`).

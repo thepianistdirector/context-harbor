@@ -7,7 +7,7 @@
     {
       "id": "CH-Q01",
       "milestone": "W1",
-      "status": "reserved_maintainer",
+      "status": "done",
       "title": "Specify typed context records, provenance, and two-assistant walkthrough",
       "objective": "Define the core TypeScript types and specification for stated preferences, sourced facts, uncertain inferences, provenance, scope, expiry, correction history, and sharing grants, plus a walkthrough showing what two different assistants receive and why.",
       "acceptanceCriteria": [
@@ -32,7 +32,7 @@
     {
       "id": "CH-Q02",
       "milestone": "W1",
-      "status": "reserved_maintainer",
+      "status": "open",
       "title": "Build conflict, staleness, revocation, and deletion fixtures with evaluator",
       "objective": "Create synthetic fixtures covering outdated facts, conflicting claims, revoked/expired grants, and third-party copies, plus a deterministic projection evaluator that surfaces conflicts and explicit unknowns.",
       "acceptanceCriteria": [
@@ -75,7 +75,7 @@
     {
       "id": "CH-Q04",
       "milestone": "W2",
-      "status": "reserved_maintainer",
+      "status": "open",
       "title": "Implement bounded local archive store and explicit-path file importer",
       "objective": "Build an atomic local JSON archive store and an explicit-path file importer (Markdown, JSON, plain text) that attaches file path, SHA-256 content hash, and import timestamp without whole-device scanning.",
       "acceptanceCriteria": [
@@ -98,7 +98,7 @@
     {
       "id": "CH-Q05",
       "milestone": "W2",
-      "status": "reserved_maintainer",
+      "status": "open",
       "title": "Implement inspect, non-destructive correction, and grant management CLI flows",
       "objective": "Add library and CLI commands to list/inspect stored context records, append user corrections without overwriting original evidence, and create or revoke assistant sharing grants.",
       "acceptanceCriteria": [
@@ -120,7 +120,7 @@
     {
       "id": "CH-Q06",
       "milestone": "W2",
-      "status": "reserved_maintainer",
+      "status": "open",
       "title": "Build open-format archive export and clean-workspace reopen round-trip",
       "objective": "Implement archive export to a portable, human-inspectable open JSON bundle and reopen into a clean workspace without losing provenance, correction history, conflicts, or sharing metadata.",
       "acceptanceCriteria": [
@@ -163,7 +163,7 @@
     {
       "id": "CH-Q08",
       "milestone": "W3",
-      "status": "reserved_maintainer",
+      "status": "open",
       "title": "Implement local HTTP + MCP stdio projection servers with two-client parity and revocation",
       "objective": "Serve the same scoped context archive over a localhost-only HTTP API (127.0.0.1) and a JSON-RPC MCP stdio server with two bounded reference clients, proving equivalent permitted facts, non-enumeration outside scope, and immediate expiry/revocation refusal with third-party copy notices.",
       "acceptanceCriteria": [
