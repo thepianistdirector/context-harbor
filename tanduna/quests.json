@@ -431,7 +431,8 @@
       "objective": "The command line, the MCP server and the HTTP server will all open the same archive. Without a lock, two writers can overwrite each other's changes and silently lose a correction or a revocation.",
       "acceptanceCriteria": [
         "While one writer holds the lock, a second `putMany` throws `ArchiveLockedError`, the archive is unchanged, and the holder's lock file is still present with the same contents.",
-        "A lock left by a process that no longer exists on this host is replaced and the write succeeds; an old lock whose process is still alive is not replaced.",
+        "A lock whose hostname matches this machine and whose process no longer exists is replaced and the write succeeds; a same-host lock whose process is still alive is not replaced, however old it is.",
+        "A lock naming a different hostname is never replaced, even if its PID does not exist locally: the write throws `ArchiveLockedError` and the lock file stays byte-for-byte identical.",
         "After a `putMany` that took the lock and then threw, the lock file no longer exists."
       ],
       "scopePaths": [
@@ -685,7 +686,7 @@
       "objective": "This puts importing in the user's hands: name the files, see what will happen, then import. It is the first command a new user runs.",
       "acceptanceCriteria": [
         "`harbor import a.md b.txt c.json` adds records from all three and prints the counts.",
-        "`harbor import AGENTS.md` uses the agent-instruction parser: a fixture line with a fake `ghp_` token is skipped and its text never reaches the archive.",
+        "The same credential fixture imported under both names, `AGENTS.md` and `CLAUDE.md`, uses the agent-instruction parser: the line with a fake `ghp_` token is skipped and its text never reaches the archive in either case.",
         "`--dry-run` prints the plan and leaves the archive byte-identical.",
         "A rejected file makes the command exit 1, name the file, and leave the archive unchanged."
       ],
@@ -774,7 +775,7 @@
       "acceptanceCriteria": [
         "After `forget`, the forgotten record's claim, original claim and correction history are gone from `archive.json`, while another record from a different source with identical claim text is still stored unchanged.",
         "The record no longer appears in `harbor inspect`, and `harbor import` of the same source file creates it again as a record.",
-        "The printed notice contains the three exact lines listed above."
+        "The printed notice contains exactly these three lines: `Removed from this computer.`, `Future assistant reads will not include it.` and `Copies already delivered to assistants cannot be recalled by Context Harbor.`"
       ],
       "scopePaths": [
         "src/cli/commands/forget.ts",
@@ -886,7 +887,7 @@
       "acceptanceCriteria": [
         "`harbor grant` prints the new grant ID and stores the grant.",
         "`harbor grants` lists each grant with its status: active, expired or revoked.",
-        "`harbor revoke` marks the grant revoked and prints the two exact lines above; an unknown ID exits 1."
+        "`harbor revoke` marks the grant revoked and prints exactly `Future reads by this assistant are blocked.` and `Copies it already received stay with its provider and cannot be recalled.`; an unknown ID exits 1."
       ],
       "scopePaths": [
         "src/cli/commands/grant.ts",
@@ -1213,7 +1214,8 @@
       "title": "Spot records whose source file changed",
       "objective": "When a source file changes, the facts taken from it may be out of date. This flags them honestly, without guessing the new truth and without reading any file the user did not import.",
       "acceptanceCriteria": [
-        "After a named fixture file is edited, its records are reported `changed`; after it is deleted, `missing`.",
+        "`harbor check <file>` on a named fixture file reports its records `fresh`; after the file is edited they are reported `changed`, and after it is deleted, `missing`.",
+        "A named path that is a directory is rejected without listing or reading anything inside it.",
         "A record whose `sourceRef` points to a file that was not named (for example from a restored bundle) is reported `not checked`, and a test proves that file is never opened; a named path that is a symbolic link is rejected without being followed.",
         "Stored claims are byte-identical before and after the check."
       ],
