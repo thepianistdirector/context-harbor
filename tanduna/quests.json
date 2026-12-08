@@ -7,6 +7,7 @@
     {
       "id": "CH-Q01",
       "milestone": "W1",
+      "status": "reserved_maintainer",
       "title": "Specify typed context records, provenance, and two-assistant walkthrough",
       "objective": "Define the core TypeScript types and specification for stated preferences, sourced facts, uncertain inferences, provenance, scope, expiry, correction history, and sharing grants, plus a walkthrough showing what two different assistants receive and why.",
       "acceptanceCriteria": [
@@ -26,11 +27,12 @@
       "expectedDeliverable": "Strict TypeScript schema module, validator tests, and docs/spec/context-model.md walkthrough.",
       "difficulty": "beginner",
       "dependsOn": [],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q02",
       "milestone": "W1",
+      "status": "reserved_maintainer",
       "title": "Build conflict, staleness, revocation, and deletion fixtures with evaluator",
       "objective": "Create synthetic fixtures covering outdated facts, conflicting claims, revoked/expired grants, and third-party copies, plus a deterministic projection evaluator that surfaces conflicts and explicit unknowns.",
       "acceptanceCriteria": [
@@ -47,11 +49,12 @@
       "expectedDeliverable": "JSON fixture suite under fixtures/conflicts-and-deletion/ and passing projection evaluator tests.",
       "difficulty": "beginner",
       "dependsOn": ["CH-Q01"],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q03",
       "milestone": "W1",
+      "status": "open",
       "title": "Publish JSON Schema definitions for context records, grants, and exports",
       "objective": "Publish draft 2020-12 JSON Schema files mirroring the TypeScript record, grant, and archive export contracts so external tools in any language can validate Context Harbor data.",
       "acceptanceCriteria": [
@@ -67,11 +70,12 @@
       "expectedDeliverable": "Validated JSON Schema files under schemas/ and automated schema conformance tests.",
       "difficulty": "beginner",
       "dependsOn": ["CH-Q01"],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q04",
       "milestone": "W2",
+      "status": "reserved_maintainer",
       "title": "Implement bounded local archive store and explicit-path file importer",
       "objective": "Build an atomic local JSON archive store and an explicit-path file importer (Markdown, JSON, plain text) that attaches file path, SHA-256 content hash, and import timestamp without whole-device scanning.",
       "acceptanceCriteria": [
@@ -94,6 +98,7 @@
     {
       "id": "CH-Q05",
       "milestone": "W2",
+      "status": "reserved_maintainer",
       "title": "Implement inspect, non-destructive correction, and grant management CLI flows",
       "objective": "Add library and CLI commands to list/inspect stored context records, append user corrections without overwriting original evidence, and create or revoke assistant sharing grants.",
       "acceptanceCriteria": [
@@ -115,6 +120,7 @@
     {
       "id": "CH-Q06",
       "milestone": "W2",
+      "status": "open",
       "title": "Build open-format archive export and clean-workspace reopen round-trip",
       "objective": "Implement archive export to a portable, human-inspectable open JSON bundle and reopen into a clean workspace without losing provenance, correction history, conflicts, or sharing metadata.",
       "acceptanceCriteria": [
@@ -131,11 +137,12 @@
       "expectedDeliverable": "`harbor export` and `harbor reopen` commands with lossless round-trip and corruption tests.",
       "difficulty": "beginner",
       "dependsOn": ["CH-Q04"],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q07",
       "milestone": "W2",
+      "status": "open",
       "title": "Add human-readable conflict and lineage summary formatter for the CLI",
       "objective": "Format conflicting claims, stale records, and source lineage cleanly for terminal inspection so developers can audit what an assistant will see before granting access.",
       "acceptanceCriteria": [
@@ -151,74 +158,35 @@
       "expectedDeliverable": "Deterministic CLI conflict/projection formatter module and unit tests.",
       "difficulty": "beginner",
       "dependsOn": ["CH-Q02"],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
       "id": "CH-Q08",
       "milestone": "W3",
-      "title": "Implement local HTTP projection API with strict scope isolation",
-      "objective": "Expose a localhost-only HTTP projection server that serves scoped context projections to authorized clients without allowing enumeration outside a grant's scope.",
+      "status": "reserved_maintainer",
+      "title": "Implement local HTTP + MCP stdio projection servers with two-client parity and revocation",
+      "objective": "Serve the same scoped context archive over a localhost-only HTTP API (127.0.0.1) and a JSON-RPC MCP stdio server with two bounded reference clients, proving equivalent permitted facts, non-enumeration outside scope, and immediate expiry/revocation refusal with third-party copy notices.",
       "acceptanceCriteria": [
-        "Server binds strictly to 127.0.0.1 and serves scoped projections keyed by grant token/ID.",
-        "Out-of-scope records, counts, and IDs are never exposed in responses or error messages.",
-        "Reference HTTP client retrieves the exact expected projection for a documented synthetic archive fixture."
+        "Given the same archive and grant, the MCP stdio client and local HTTP client receive equivalent permitted facts.",
+        "Out-of-scope records, counts, and IDs are never exposed over either transport.",
+        "Expired and revoked grants fail immediately even with cached client IDs, and responses explicitly state that revocation blocks future access only."
       ],
       "scopePaths": [
-        "src/server/http.ts",
-        "src/clients/http-client.ts",
-        "test/http-projection.test.ts"
+        "src/server/**",
+        "src/clients/**",
+        "src/cli.ts",
+        "test/two-clients.test.ts"
       ],
       "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Local HTTP projection server, reference HTTP client, and scope-isolation integration tests.",
-      "difficulty": "intermediate",
-      "dependsOn": ["CH-Q05", "CH-Q06"],
+      "expectedDeliverable": "Local HTTP and MCP stdio servers, two reference clients, and dual-transport parity + revocation tests.",
+      "difficulty": "advanced",
+      "dependsOn": ["CH-Q05"],
       "goodFirstIssue": false
     },
     {
       "id": "CH-Q09",
-      "milestone": "W3",
-      "title": "Implement local MCP stdio server for portable assistant context access",
-      "objective": "Implement a Model Context Protocol (MCP) JSON-RPC stdio server backed by the same projection engine so MCP-compatible assistants (Claude Code, Codex, Cursor, etc.) receive equivalent scoped context.",
-      "acceptanceCriteria": [
-        "MCP server implements initialize, tools/list, and tools/call for scoped context queries over stdio.",
-        "Given the same archive and grant, the MCP client and HTTP client receive equivalent permitted facts.",
-        "Requests with missing, unknown, or out-of-scope parameters cannot enumerate hidden records."
-      ],
-      "scopePaths": [
-        "src/server/mcp.ts",
-        "src/clients/mcp-client.ts",
-        "test/mcp-projection.test.ts"
-      ],
-      "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Local MCP stdio server, reference MCP client, and two-client parity integration tests.",
-      "difficulty": "advanced",
-      "dependsOn": ["CH-Q08"],
-      "goodFirstIssue": false
-    },
-    {
-      "id": "CH-Q10",
-      "milestone": "W3",
-      "title": "Enforce immediate grant revocation, expiry, and third-party copy notices",
-      "objective": "Verify that expired and revoked grants fail immediately across both HTTP and MCP clients even when clients replay cached identifiers, and surface clear notices that previously delivered data may remain with the recipient.",
-      "acceptanceCriteria": [
-        "Expired and revoked grants are rejected immediately across both HTTP and MCP transports even with cached client/grant IDs.",
-        "Revocation CLI and API responses explicitly state that revocation blocks future access only and cannot erase previously delivered third-party copies.",
-        "Integration tests cover active -> revoked and active -> expired transitions for both client transports."
-      ],
-      "scopePaths": [
-        "src/projection/grants.ts",
-        "src/server/**",
-        "test/revocation.test.ts"
-      ],
-      "testCommand": "npm run typecheck && npm test",
-      "expectedDeliverable": "Grant lifecycle enforcement tests and explicit third-party-copy notices in CLI and server outputs.",
-      "difficulty": "intermediate",
-      "dependsOn": ["CH-Q08", "CH-Q09"],
-      "goodFirstIssue": false
-    },
-    {
-      "id": "CH-Q11",
       "milestone": "W4",
+      "status": "open",
       "title": "Detect source-file staleness and drift without inventing certainty",
       "objective": "Add a freshness checker (`harbor check-stale`) that compares stored record SHA-256 hashes against current local source files and flags modified or missing sources explicitly as stale/unknown rather than silently overwriting facts.",
       "acceptanceCriteria": [
@@ -235,11 +203,12 @@
       "expectedDeliverable": "Freshness/staleness detector module, `harbor check-stale` CLI subcommand, and unit tests.",
       "difficulty": "beginner",
       "dependsOn": ["CH-Q04"],
-      "goodFirstIssue": true
+      "goodFirstIssue": false
     },
     {
-      "id": "CH-Q12",
+      "id": "CH-Q10",
       "milestone": "W5",
+      "status": "open",
       "title": "Build the Adapter Conformance Kit test harness for third-party adapters",
       "objective": "Create a standalone conformance runner that third-party importer and client adapters can invoke in CI to verify provenance preservation, scope non-enumeration, and revocation compliance.",
       "acceptanceCriteria": [
@@ -254,8 +223,48 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Executable Adapter Conformance Kit with passing compliant fixture and failing non-compliant fixtures.",
       "difficulty": "advanced",
-      "dependsOn": ["CH-Q04", "CH-Q08", "CH-Q10"],
+      "dependsOn": ["CH-Q04", "CH-Q08"],
       "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q11",
+      "milestone": "W3",
+      "status": "open",
+      "title": "Author multi-assistant MCP/HTTP onboarding guides and config templates",
+      "objective": "Create clear, reproducible setup guides and example local-only configuration snippets for wiring Context Harbor into Claude Code, Codex, and Cursor once the v0.1 CLI/MCP server ships, supporting the Q2 under-60-second onboarding goal.",
+      "acceptanceCriteria": [
+        "docs/integrations/ contains setup guides and valid JSON/TOML config templates for Claude Code, Codex, and Cursor pointing only at localhost/stdio transports.",
+        "Guides document how to scope a grant per assistant and how to verify revocation stops future reads.",
+        "No credentials, private paths, or claims that unshipped CLI flags already exist without marking them as v0.1 target interfaces."
+      ],
+      "scopePaths": [
+        "docs/integrations/**"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "Reviewed onboarding guides and example config templates under docs/integrations/.",
+      "difficulty": "beginner",
+      "dependsOn": [],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q12",
+      "milestone": "W5",
+      "status": "open",
+      "title": "Author threat model and third-party copy boundary specification",
+      "objective": "Document Context Harbor's local-first security boundaries, honest deletion/revocation limits, non-enumeration guarantees, and key-ownership assumptions for encrypted backup and team sharing.",
+      "acceptanceCriteria": [
+        "docs/security/threat-model.md explicitly separates local removal, future access denial, and third-party copies already delivered to external model providers.",
+        "Enumerates concrete failure modes (overbroad scope grant, cached client ID replay, malformed import, compromised local client, lost recovery key) with expected mitigations or honest non-goals.",
+        "Maps each threat to testable verification criteria for future W3–W5 PRs."
+      ],
+      "scopePaths": [
+        "docs/security/**"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "Concrete threat model and verification matrix at docs/security/threat-model.md.",
+      "difficulty": "beginner",
+      "dependsOn": [],
+      "goodFirstIssue": true
     }
   ]
 }

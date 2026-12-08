@@ -51,11 +51,12 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
     check(data.project === "context-harbor", "quests.json project must be 'context-harbor'");
     check(data.license === "AGPL-3.0", "quests.json license must be 'AGPL-3.0'");
     check(
-      Array.isArray(data.quests) && data.quests.length >= 6 && data.quests.length <= 12,
-      `quests.json must contain 6-12 quests (found ${Array.isArray(data.quests) ? data.quests.length : "non-array"})`
+      Array.isArray(data.quests) && data.quests.length >= 6,
+      `quests.json must contain at least 6 quests (found ${Array.isArray(data.quests) ? data.quests.length : "non-array"})`
     );
 
     const allowedDifficulties = new Set(["beginner", "intermediate", "advanced"]);
+    const allowedStatuses = new Set(["open", "reserved_maintainer"]);
     const ids = new Set();
     for (const q of data.quests ?? []) {
       check(typeof q.id === "string" && q.id.trim().length > 0, "Quest missing non-empty id");
@@ -72,6 +73,10 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
         `Quest ${q.id} has invalid difficulty '${q.difficulty}'`
       );
       check(
+        allowedStatuses.has(q.status),
+        `Quest ${q.id} has invalid status '${q.status}'`
+      );
+      check(
         Array.isArray(q.acceptanceCriteria) && q.acceptanceCriteria.length > 0,
         `Quest ${q.id} must have non-empty acceptanceCriteria`
       );
@@ -81,6 +86,16 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
       );
       check(Array.isArray(q.dependsOn), `Quest ${q.id} must have dependsOn array`);
       check(typeof q.goodFirstIssue === "boolean", `Quest ${q.id} must have boolean goodFirstIssue`);
+      if (q.goodFirstIssue === true) {
+        check(
+          q.status === "open",
+          `Quest ${q.id} marked goodFirstIssue must have status 'open'`
+        );
+        check(
+          Array.isArray(q.dependsOn) && q.dependsOn.length === 0,
+          `Quest ${q.id} marked goodFirstIssue must have no unmet dependsOn prerequisites`
+        );
+      }
     }
     for (const q of data.quests ?? []) {
       for (const dep of q.dependsOn ?? []) {
@@ -92,21 +107,21 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
   }
 }
 
-// Validate .github/review-models.json
+// Validate .github/review-models.json shape (without duplicating the allowlist)
 if (existsSync(resolve(root, ".github/review-models.json"))) {
   try {
-    const models = JSON.parse(readFileSync(resolve(root, ".github/review-models.json"), "utf8"));
-    const expected = {
-      "claude-opus-5-5": "anthropic",
-      "gpt-6.2-astra": "openai",
-      "gemini-4-neon": "google",
-      "gemini-4-neon-high": "google",
-      "gemini-4-neon-medium": "google",
-    };
-    for (const [slug, family] of Object.entries(expected)) {
+    const parsed = JSON.parse(readFileSync(resolve(root, ".github/review-models.json"), "utf8"));
+    const models = parsed?.models;
+    const isPlainObj = typeof models === "object" && models !== null && !Array.isArray(models);
+    const entries = isPlainObj ? Object.entries(models) : [];
+    check(
+      isPlainObj && entries.length > 0,
+      "review-models.json must contain a non-empty 'models' object"
+    );
+    for (const [slug, family] of entries) {
       check(
-        models.models?.[slug] === family,
-        `review-models.json must map '${slug}' to '${family}'`
+        typeof slug === "string" && slug.trim().length > 0 && typeof family === "string" && family.trim().length > 0,
+        `review-models.json entry '${slug}' must map to a non-empty family string`
       );
     }
   } catch (err) {

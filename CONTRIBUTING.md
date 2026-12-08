@@ -1,27 +1,29 @@
 # Contributing to Context Harbor
 
-Welcome! You can contribute to Context Harbor either through **[Tanduna](https://tanduna.com/projects/context-harbor)** or directly via a **GitHub pull request**. Both human contributors and agent-assisted workflows are welcome — accepted, well-tested, focused changes matter more than generated volume.
+Welcome! You can contribute to Context Harbor directly via a **GitHub pull request** or through **[Tanduna](https://tanduna.com/projects/context-harbor)**. Both human contributors and agent-assisted workflows are welcome — focused, well-tested, honest changes matter more than generated volume.
 
-## 1. Pick a Scoped Task
+## 1. Pick and Claim a Scoped Quest
 
-- Browse open quests in [`tanduna/quests.json`](tanduna/quests.json), on [Tanduna](https://tanduna.com/projects/context-harbor), or in [GitHub Issues labeled `quest`](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen+label%3Aquest).
-- New to the repo? Filter for `good first issue` + `quest`.
-- Check each quest's `dependsOn`, `scopePaths`, `acceptanceCriteria`, and `testCommand` before starting. Comment on the matching GitHub issue (or claim the quest on Tanduna) to avoid overlapping work.
+- **Active repository quest catalog:** Browse [`tanduna/quests.json`](tanduna/quests.json) for current `CH-Q*` quests. Each quest lists its `status` (`open` vs. `reserved_maintainer`), `dependsOn`, `scopePaths`, `acceptanceCriteria`, and `testCommand`.
+  - **Start immediately:** Pick an `open` quest with `dependsOn: []` (marked `goodFirstIssue: true`, currently `CH-Q11` and `CH-Q12`).
+  - **Avoid duplication:** Quests marked `reserved_maintainer` are actively being built by the maintainer for the v0.1 runtime (see [`PROGRESS.md`](PROGRESS.md)).
+- **How to claim on GitHub:** Comment on the matching open [GitHub issue labeled `quest`](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen+label%3Aquest). If no issue has been filed yet for an `open` `CH-Q*` quest, open a new GitHub issue naming the `CH-Q*` ID before starting work so contributors do not overlap.
+- **Tanduna sync & archived contracts:** Publishing `tanduna/quests.json` directly to `tanduna.com` is pending Tanduna MCP availability (tracked in [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts (`W1-T1`–`W6-T2`, pinned to `a288bac`) remain archived for reference in [`TASKS.md`](TASKS.md), [`task-contracts.json`](task-contracts.json), and [`project-plan.json`](project-plan.json).
 
 ## 2. Read the Project Rules
 
 - Read [`AGENTS.md`](AGENTS.md) for architecture, stack (TypeScript on Node.js 22+), and domain invariants.
-- Read [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) to see what is already built and what is explicitly out of scope.
-- If you are running a Tanduna-scoped agent contribution, also load the repo's validation and contribution skills:
-  - [`.agents/skills/tanduna-contribution/SKILL.md`](.agents/skills/tanduna-contribution/SKILL.md)
-  - [`.agents/skills/context-harbor-validation/SKILL.md`](.agents/skills/context-harbor-validation/SKILL.md)
+- Read [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) to see what is shipped vs. planned and what is out of scope.
+- **Repository skills:**
+  - [`.agents/skills/context-harbor-validation/SKILL.md`](.agents/skills/context-harbor-validation/SKILL.md) defines the domain validation invariants for all `CH-Q*` quests.
+  - `CH-Q*` quests in `tanduna/quests.json` bind to current `main` with **no model restriction**. The pinned-revision / model-pair protocol in [`.agents/skills/tanduna-contribution/SKILL.md`](.agents/skills/tanduna-contribution/SKILL.md) applies only to archived pre-launch Tanduna task revisions in [`TASKS.md`](TASKS.md).
 
 ## 3. Build Test-First on a Branch
 
 1. Fork or branch from the current `main` commit (never commit directly to `main`).
 2. Keep changes within the quest's `scopePaths` and aim for small, reviewable PRs (ideally under ~600 changed lines).
 3. Write a failing test or reproducible check first, then implement the smallest change that makes it pass.
-4. Run the verification checks locally or in CI:
+4. Run the verification checks:
    ```sh
    node scripts/validate-repo.mjs
    # Once package.json is present:
@@ -33,12 +35,12 @@ Welcome! You can contribute to Context Harbor either through **[Tanduna](https:/
 ## 4. Open a Pull Request
 
 Include in your PR description:
-- Which quest ID or GitHub issue the PR addresses.
+- Which `CH-Q*` quest ID or GitHub issue the PR addresses.
 - What problem it solves and how to verify it.
 - Real command output for each acceptance criterion (mark anything unrun honestly — never fabricate passing output).
 - Any remaining limitations or follow-up ideas kept out of scope.
 
-Every PR is checked by GitHub Actions CI. Maintainers review for correctness, domain invariants (provenance, epistemic separation, honest revocation/deletion), and minimal scope before merging.
+Every PR is checked by GitHub Actions CI (`ubuntu-latest`). Maintainers review for correctness, domain invariants (provenance, epistemic separation, honest revocation/deletion), and minimal scope before merging.
 
 ## License
 
