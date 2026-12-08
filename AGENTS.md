@@ -17,7 +17,7 @@ These decisions govern direction, ambition, stack, and infrastructure for `conte
 - **Runtime:** Node.js 22+ (`>=22.0.0`), TypeScript (strict mode), ES modules.
 - **Testing:** Built-in `node:test` + `node:assert/strict`. Keep dependencies minimal; prefer standard Node libraries over heavy frameworks.
 - **Repository governance check:** `node scripts/validate-repo.mjs`
-- **Build & tests (once `package.json` lands in W1-T1):**
+- **Build & tests:**
   - `npm run typecheck`
   - `npm test`
 
@@ -38,5 +38,5 @@ Every change touching schemas, storage, importers, projections, or servers must 
 - Write a failing acceptance test first (red before the change, green after).
 - Keep `PROGRESS.md` current when milestones move; record owner-only blockers in `BLOCKERS.md`.
 - Never commit secrets, personal data, or unconsented user files; use synthetic fixtures.
-- Cross-family PR review is tracked via `.github/review-models.json` (and the `review-bound` workflow once the allowlist is on `main`).
+- Cross-family PR review is tracked via `.github/review-models.json` and the `review-bound` workflow. A same-repo branch could post a forged `review-bound` status from its own workflow, so before merging the maintainer reads the `<!-- review-bound v1 -->` verdict comments on the PR and confirms two cross-family APPROVE records for the current head sha; the status alone is not proof.
 - License is GNU AGPL-3.0 (`LICENSE`). Do not relicense or alter the license text.

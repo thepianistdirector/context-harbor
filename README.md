@@ -6,7 +6,7 @@ Context Harbor is an open-source, local-first context standard, TypeScript/Node 
 
 ## Status
 
-**Planning complete; v0.1 runtime build starting now (Q1 / W1).** This revision ships the 12-month Q1–Q4 roadmap, agent/maintainer guide, 12 scoped contributor quests, repository metadata validator, and GitHub Actions CI. The TypeScript/Node CLI and MCP/HTTP projection server are **not shipped yet**; they are being built milestone by milestone in upcoming PRs. See [`PROGRESS.md`](PROGRESS.md) for current landed work and [`ROADMAP.md`](ROADMAP.md) for the full 12-month vision and quarterly plan.
+**Foundation landed (Q1 / W1).** The 12-month Q1–Q4 roadmap, 12 scoped contributor quests, CI, and the foundation every other quest builds on are merged: a strict TypeScript/Node 22 workspace and the typed context model (`CH-Q01`: three epistemic record kinds, mandatory provenance, non-destructive correction chains, sharing grants, runtime validators and tests). The CLI and the MCP/HTTP projection server are **not shipped yet**; they are open quests (`CH-Q02` onward). See [`PROGRESS.md`](PROGRESS.md) for current landed work and [`ROADMAP.md`](ROADMAP.md) for the full 12-month vision and quarterly plan.
 
 ## What Context Harbor Aims to Change (Roadmap Targets)
 
@@ -23,13 +23,8 @@ Requires **Node.js 22+**.
 git clone https://github.com/thepianistdirector/context-harbor.git
 cd context-harbor
 
-# Run repository governance and quest validation (currently active check)
-node scripts/validate-repo.mjs
-```
-
-Once the W1–W3 TypeScript runtime PRs land, you will also be able to run:
-
-```sh
+npm install
+node scripts/validate-repo.mjs   # repository and quest validation
 npm run typecheck
 npm test
 ```
@@ -38,11 +33,13 @@ npm test
 
 Context Harbor welcomes both human contributors and agent-assisted PRs — via **Tanduna** or directly through **GitHub**:
 
-1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json) (syncing quests to [Context Harbor on Tanduna](https://tanduna.com/projects/context-harbor) is pending MCP availability; see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
+1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json). The [project roadmap is on Tanduna](https://tanduna.com/p/context-harbor); its quests are not claimable there yet (see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
 2. **Claim on GitHub:** Search [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for your chosen `CH-Q*` ID before starting. Comment on the existing issue to claim it — or, if none exists yet, open a new issue titled with the `CH-Q*` ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
-3. **Ready right now (`good first issue`, no prerequisites):**
-   - `CH-Q11` — Multi-assistant MCP/HTTP onboarding guides & config templates (Claude Code, Codex, Cursor)
-   - `CH-Q12` — Threat model & third-party copy boundary specification
+3. **Ready right now:**
+   - `CH-Q02` — Conflict, staleness, revocation and deletion fixtures with a deterministic projection evaluator (the next step on the critical path)
+   - `CH-Q03` — JSON Schema definitions for records, grants and exports
+   - `CH-Q11` (`good first issue`) — Multi-assistant MCP/HTTP onboarding guides & config templates
+   - `CH-Q12` (`good first issue`) — Threat model & third-party copy boundary specification
 
 ## Related Work
 

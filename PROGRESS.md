@@ -2,24 +2,17 @@
 
 Current status of Context Harbor (`thepianistdirector/context-harbor`).
 
-## 2026-12-08 — Tanduna Launch Readiness & Ambitious 12-Month Direction Locked
+## 2026-12-08 — W1-T1 Context Schema & TypeScript Workspace
 
-- **Direction & ambition approved by owner (Lucas):**
-  - Bold 12-month vision (`2026-12-08-context-harbor-context-harbor-north-star-e30264`, `2026-12-08-context-harbor-context-harbor-ambition-direct-72710d`): End AI memory lock-in with a sovereign local-first standard, TypeScript/Node CLI, and MCP/HTTP server enabling under-60-second multi-assistant onboarding, full provenance, Adapter Conformance Kit, team ownership without leakage, and Context Harbor Standard v1.0.
-  - First users/contributors (`2026-12-08-context-harbor-context-harbor-first-users-e4ad4b`): Developers and power users switching across multiple AI assistants and coding agents daily.
-  - v0.1 proof & stack (`2026-12-08-context-harbor-context-harbor-first-release-48c1d1`): TypeScript/Node 22+ (CLI + local MCP/HTTP) proving selective file import with lineage, correction/revocation, and serving the same scoped projection to two distinct clients.
-  - Year-1 out of scope (`2026-12-08-context-harbor-context-harbor-out-of-scope-f82519`): No hosted multi-tenant SaaS cloud, no automatic whole-device scanning, no opaque RAG/embeddings without verifiable lineage.
-  - CI (`2026-12-08-context-harbor-context-harbor-ci-github-hoste-813aac`): Public repo runs GitHub Actions on free hosted `ubuntu-latest` runners.
-- **Contributor readiness (T1 — in progress):**
-  - Updated `ROADMAP.md` (full Q1–Q4 ambitious arc + W1–W6 milestones), `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `PROGRESS.md`, and `BLOCKERS.md`.
-  - Authored 12 scoped quests in `tanduna/quests.json` laddering from Q1 v0.1 foundations up to Q2 freshness/auditability and Q3 Adapter Conformance Kit.
-  - Verified `LICENSE` is GNU AGPL-3.0 and detected by GitHub as `AGPL-3.0`.
-  - Added repository validator (`scripts/validate-repo.mjs`), `.github/review-models.json`, and GitHub Actions CI workflow on `ubuntu-latest` (`review-bound` workflow follows in T2 once the base allowlist is on `main`).
+- **Merged PR #2 (`0454b2a`) — Tanduna launch readiness:**
+  - Locked owner direction, ambitious 12-month Q1–Q4 roadmap (`ROADMAP.md`), agent guide (`AGENTS.md`), contributor onboarding (`README.md`, `CONTRIBUTING.md`), 12 scoped quests (`tanduna/quests.json`), repository validator (`scripts/validate-repo.mjs`), `.github/review-models.json`, and free GitHub-hosted `ubuntu-latest` CI.
+  - Published open quests to GitHub issues (`#3`–`#8`), including immediately pickable `good first issue` quests `CH-Q11` (`#7`) and `CH-Q12` (`#8`).
+- **Merged PR #9 — T2 (W1-T1 / `CH-Q01`, now `done`) — TypeScript workspace & typed context model:**
+  - Bootstrapped strict TypeScript on Node.js 22 (`package.json`, `tsconfig.json`, built-in `node:test`).
+  - Implemented `ContextRecord`, `Provenance`, `CorrectionEntry`, `SharingGrant`, `ContextProjection`, and runtime validators (`src/schema/types.ts`, `src/schema/validate.ts`) enforcing epistemic separation (`stated_preference`, `sourced_fact`, `uncertain_inference`), rejecting unexplained truth scores, and validating non-destructive correction chains.
+  - Published two-assistant walkthrough spec (`docs/spec/context-model.md`) and `.github/workflows/review-bound.yml`.
+  - Unlocks `CH-Q02` and `CH-Q03`.
 
-## Next Up (v0.1 Autonomous Build)
+## Next Up (open to contributors)
 
-- **T2 (W1-T1):** TypeScript/Node 22 workspace bootstrap + typed context schema, provenance, correction history, validator, and two-assistant walkthrough.
-- **T3 (W1-T2):** Conflict, staleness, expiry, revocation, and third-party copy fixtures + deterministic projection evaluator.
-- **T4 (W2-T1):** Atomic local archive store + bounded explicit-path file importer with source lineage.
-- **T5 (W2-T2):** Inspect, correct, revoke, and open-format export/reopen flows.
-- **T6 (W3-T1 + W3-T2):** Local HTTP projection API + MCP stdio server + two reference clients + revocation/expiry enforcement.
+The maintainer has paused building after the foundation; every remaining quest is open in [`tanduna/quests.json`](tanduna/quests.json) and on GitHub issues. Critical path to the v0.1 two-assistant proof: `CH-Q02` (evaluator) → `CH-Q04` (archive + importer) → `CH-Q05`/`CH-Q06` (CLI flows, export/reopen) → `CH-Q08` (HTTP + MCP servers). Unreviewed maintainer drafts of these exist on branches `task/T3`, `task/T4`, `task/T5` and `task/T6` and may be used as a starting point; they are not merged or reviewed.
