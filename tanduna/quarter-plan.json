@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "quarter": "Q1 · Dec 2026–Feb 2027",
+  "start": "2026-12-08",
+  "end": "2027-03-01",
+  "note": "Target grouping for Tanduna's re-plan. Quests marked published are already live in an earlier plan and are not duplicated; quests marked submitted are in the quarter plan awaiting its review. Order within a wave is the suggested working order.",
+  "waves": [
+    {
+      "wave": 1,
+      "name": "Wave 1 · Dec 8–21: A safe home on disk",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "outcome": "Your context is saved in one folder on your own computer, safely, with stable IDs, a documented format and a way to check it is intact.",
+      "quests": [
+        {
+          "id": "CH-Q02",
+          "taskId": "tsk_7ded0b8577fd03d3ca1a407c88badea9",
+          "tanduna": "published",
+          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
+        },
+        {
+          "id": "CH-Q03",
+          "taskId": "tsk_1fd7e9588074fd4f6c5884cafd05ca1a",
+          "tanduna": "published",
+          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
+        },
+        {
+          "id": "CH-Q11",
+          "taskId": "tsk_445ae28829618face2bb99c4b187dad0",
+          "tanduna": "published",
+          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
+        },
+        {
+          "id": "CH-Q12",
+          "taskId": "tsk_7095a6095916c1f100013e0f356a5beb",
+          "tanduna": "published",
+          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
+        },
+        {
+          "id": "CH-Q13",
+          "taskId": "tsk_ca15678d6007fdde867b974b34e431ab",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q14",
+          "taskId": "tsk_be42f1cb1a04ab1cb7dd437fa57a1b9a",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q15",
+          "taskId": "tsk_479537d385ec84f3123f14765e5b200c",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q16",
+          "taskId": "tsk_5c92c23630465173e32e5a8f383003b6",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q17",
+          "taskId": "tsk_56a53140a66dc9545f36b3aef6d8649f",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q49",
+          "taskId": "tsk_c9064af1044991b8ca5ec4d0b7afe0b9",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q50",
+          "taskId": "tsk_c0d8a3b7b301db929f04552cb4242732",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q51",
+          "taskId": "tsk_d4c4ec38690e8686882aa8d0f06bfabe",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q52",
+          "taskId": "tsk_aa5113a27c7d5cd2cbdbbdec0d59899a",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "Wave 2 · Dec 22–Jan 4: Bring in only the files you choose",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "outcome": "You can import the Markdown, JSON, text and agent-instruction files you name; every record points to its exact source, and a bad file never damages what is stored.",
+      "quests": [
+        {
+          "id": "CH-Q18",
+          "taskId": "tsk_90c16bdd83d1d36700d9111c730320d9",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q19",
+          "taskId": "tsk_d7859e5e516744beeabc430bc7efdc1d",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q20",
+          "taskId": "tsk_9fe9eb2eb23ac1cf2edccf993f63d583",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q21",
+          "taskId": "tsk_3cf7381180ba96607390846b11c94bfc",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q22",
+          "taskId": "tsk_3e98201611011023fb4ae3821b3a225b",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q23",
+          "taskId": "tsk_84a85aac5097519d41002b6878e8adf0",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q53",
+          "taskId": "tsk_8d48ddce8d857da5e1c86fc298173e50",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q54",
+          "taskId": "tsk_3ffded46f06edd84dd0857647fb70166",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q55",
+          "taskId": "tsk_0ee5d3a9b4b69fcc44db370628bde9e7",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "Wave 3 · Jan 5–18: See and fix what it knows",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "outcome": "From the terminal you can see what is stored, compare conflicting sources, correct a record without losing the original and delete honestly.",
+      "quests": [
+        {
+          "id": "CH-Q24",
+          "taskId": "tsk_aa8de62d1400bbadc7130347e6518163",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q25",
+          "taskId": "tsk_665406da8ebe9069cd86bfadb56a1756",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q26",
+          "taskId": "tsk_1cc44b6dd40df5d0fc1e23feb8d75dde",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q27",
+          "taskId": "tsk_2b9e9b1b1077a9e547ff140ee3a71509",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q28",
+          "taskId": "tsk_8dcc0f3031cf8d10a74f0db5d72119b1",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q29",
+          "taskId": "tsk_ee9292e9848f00f8514fa15d53aeacf0",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q30",
+          "taskId": "tsk_7ccb0dec421e74807a2a5259cdaa31ed",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q56",
+          "taskId": "tsk_1a6712bcafa13d0b8ed1dd341162f534",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q57",
+          "taskId": "tsk_8b4e38db1b224784352d1e8dfcd4198d",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "Wave 4 · Jan 19–Feb 1: Decide who sees what",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "outcome": "You can give each assistant its own grant, preview and explain exactly what it would receive, let it expire or revoke it, and see every delivery.",
+      "quests": [
+        {
+          "id": "CH-Q31",
+          "taskId": "tsk_66c6cff98ee5e803c32cc9cbbe3352d3",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q32",
+          "taskId": "tsk_85c1a43e7bac67223b1d287e3ac87b2a",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q33",
+          "taskId": "tsk_c69ac458ca4e5b1bd56c477a2d2035a3",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q34",
+          "taskId": "tsk_15d4bdf77f18e64b3749b87820ac4759",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q35",
+          "taskId": "tsk_d9f99ffaced56854f458ef78720b82e8",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q58",
+          "taskId": "tsk_c43fa372f8a53d59a94ff910cdc397be",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q59",
+          "taskId": "tsk_073162a0cbe966273846be3d502d53e8",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q60",
+          "taskId": "tsk_39e8a0d98bd1c502a957c5c0cbe6ce65",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q61",
+          "taskId": "tsk_4ff9823ce440fc9cfad3283171a626f6",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "name": "Wave 5 · Feb 2–15: Two assistants, one context",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "outcome": "Two different assistants, one over MCP and one over local HTTP, receive the same permitted context, and revoking one cuts it off everywhere while the other keeps working.",
+      "quests": [
+        {
+          "id": "CH-Q36",
+          "taskId": "tsk_da2858295aa7d52d5a2377e8cebb14fe",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q37",
+          "taskId": "tsk_404f3aaccd8f6b59e6860c716c5ee946",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q38",
+          "taskId": "tsk_9fbd351eae3dd14eb443b4f160ebfa27",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q39",
+          "taskId": "tsk_52c575994c1242dccb9fc32d65e6e5e2",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q40",
+          "taskId": "tsk_8eecf874b4ea08cd79580b5955e1532c",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q41",
+          "taskId": "tsk_88329dc8ddf712bfb572f50e3820bece",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q62",
+          "taskId": "tsk_1d18a22a3cd9eca0d6657475d2c31d35",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q63",
+          "taskId": "tsk_ed0a4032b12b0e50da10608ef1415785",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q64",
+          "taskId": "tsk_f4f5af07458c194948d174733c0b6786",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "name": "Wave 6 · Feb 16–Mar 1: Version 0.1 for strangers",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "outcome": "A newcomer can install version 0.1, connect an assistant in about a minute, export and restore an archive, check for stale sources and trust community importers.",
+      "quests": [
+        {
+          "id": "CH-Q10",
+          "taskId": "tsk_ca42123516de3ab837e0f00bef4c6e15",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q42",
+          "taskId": "tsk_6fb981ec9d386f7eb7e6442884b40549",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q43",
+          "taskId": "tsk_91d43cdfa26bc577c1e2c293a18fbe35",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q44",
+          "taskId": "tsk_eb9b3030bf92c145a8556397aabb2521",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q45",
+          "taskId": "tsk_7779f16106b8f84947a7b5d099ebd0c7",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q46",
+          "taskId": "tsk_79f0c093dec730b5e15124dd90f8090f",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q47",
+          "taskId": "tsk_82fff1482e4c01f16b6cbb547d4c6c54",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q48",
+          "taskId": "tsk_95b0144bf9704c4287d118cf63c4ddac",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        },
+        {
+          "id": "CH-Q65",
+          "taskId": "tsk_cdd6b6f7bd5e12ac70da222a23ccfabb",
+          "tanduna": "submitted",
+          "publicationId": "tpub_72589100e98e3aa6ca31fcd3d322a9c8"
+        }
+      ]
+    }
+  ]
+}

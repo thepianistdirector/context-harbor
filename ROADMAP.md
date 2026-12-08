@@ -23,42 +23,43 @@ The typed context model, strict TypeScript workspace, CI, threat boundaries and 
 
 ---
 
-## Next 3 months (2026-12-08 → 2027-03-07): from a typed model to version 0.1
+## Next 3 months (2026-12-08 → 2027-03-01): from a typed model to version 0.1
 
 The goal of the quarter is the **v0.1 proof** *(owner: `2026-12-08-context-harbor-context-harbor-first-release-48c1d1`)*. By then a person can import files they choose, see and correct what was imported, and connect two different assistants to exactly the same permissioned context. Revoking one cuts it off on every connection at once, while the other keeps working.
 
-**Month 1 (Dec 8 → Jan 7): rules and a home on disk.** Wave 1 pins down the rules for conflicts, deletion and sharing in tests and open schemas, and writes the threat model and the first setup guides. Wave 2 gives the archive a safe home on disk: atomic writes, version checks, a write lock and stable fingerprints. Wave 3 starts the importers, which read only the files you name and change nothing when an import fails.
+The quarter runs in six two-week waves. Each wave ends with something a person can do that they could not do before.
 
-**Month 2 (Jan 8 → Feb 7): you are in control.** Wave 3 finishes the importers: Markdown, JSON, plain text and repository agent instructions. Wave 4 ships the `harbor` command, so you can see what is stored, compare conflicting sources, correct a record without losing the original, and forget a record honestly. Wave 5 adds sharing grants: one grant per assistant, a preview of exactly what it would receive, expiry, revocation and a log of every delivery.
+**December: a safe home and careful imports.** Wave 1 gives your context a safe home in one folder on your own computer: atomic writes, a refusal to open formats it does not understand, a write lock, stable fingerprints, a damage check, a documented folder format, the right location on every operating system and validation errors in plain words. It also pins down the rules for conflicts, deletion and sharing in tests, open schemas, a threat model and the first setup guides. Wave 2 brings in only the files you name: Markdown notes with exact line references, a documented JSON format, plain-text preference lists, repository agent instructions with secrets refused, and Cursor rule files. A preview shows what an import would do, tricky files are tested on purpose, and a guide explains how to write a new importer.
 
-**Month 3 (Feb 8 → Mar 7): two assistants, one context, then version 0.1.** Wave 6 serves context to assistants over MCP and over local HTTP from a single projection service, with per-assistant tokens and a test proving that both connections serve identical context. Wave 7 makes it ready for strangers: open export and verified restore, a check for stale sources, an end-to-end test of the whole journey, a 60-second quickstart, a latency benchmark and the 0.1.0 package.
+**January: you are in control.** Wave 3 ships the `harbor` command: import, inspect, correct a record without losing the original, forget a record honestly, compare conflicting sources, and see a record's full history and the archive at a glance. Wave 4 decides who sees what: one grant per assistant, a preview of exactly what it would receive with an explanation for every hidden record, expiry in plain terms like `7d`, revocation, a log of every delivery you can read with `harbor deliveries`, and a seeded test across hundreds of random archives proving that an assistant never sees outside its grant.
+
+**February: two assistants, one context, then version 0.1.** Wave 5 serves context over MCP and over local HTTP from one projection service, with a token per assistant, a health check that reveals nothing, a fuzz test that keeps the server standing on bad input, ready-to-paste setup from `harbor connect`, and a test proving that both connections serve identical context and that revoking one assistant cuts it off everywhere. Wave 6 makes it ready for strangers: open export and verified restore, a check for stale sources, the first piece of the Adapter Conformance Kit, an end-to-end test of the whole journey, a 60-second quickstart, a troubleshooting guide, a latency benchmark and the 0.1.0 package.
 
 | Wave | Dates | Name | What is true when it is done | Quests |
 |---|---|---|---|---|
-| 1 | Dec 8 – Dec 13 | Foundation-ready | The rules for conflicts, deletion and sharing are pinned down by tests, open schemas, a threat model and setup guides. | `CH-Q02`, `CH-Q03`, `CH-Q11`, `CH-Q12` |
-| 2 | Dec 14 – Dec 23 | A safe home on disk | Context can be saved to and read back from one folder on your machine, atomically, with stable IDs and content hashes. | `CH-Q13` – `CH-Q17` |
-| 3 | Dec 28 – Jan 8 | Bring in only the files you choose | You can import the Markdown, JSON, text and AGENTS.md files you name; every record points to its exact source location; a bad file never damages what is stored. | `CH-Q18` – `CH-Q23` |
-| 4 | Jan 11 – Jan 22 | See and fix what it knows | From the terminal you can list what is stored, see conflicts, correct a record without losing the original, and delete locally with an honest message. | `CH-Q24` – `CH-Q30` |
-| 5 | Jan 25 – Feb 5 | Decide who sees what | You can give each assistant its own grant, preview what it would receive, revoke it or let it expire, and every delivery is logged. | `CH-Q31` – `CH-Q35` |
-| 6 | Feb 8 – Feb 19 | Two assistants, one context | Two assistants, one over MCP and one over local HTTP, receive the same permissioned context; revoking one cuts it off on every connection while the other keeps working. | `CH-Q36` – `CH-Q41` |
-| 7 | Feb 22 – Mar 5 | Version 0.1 for strangers | A newcomer can install, follow a 60-second quickstart, export and restore an archive, check for stale sources and read measured latency. | `CH-Q42` – `CH-Q48` |
+| 1 | Dec 8 – Dec 21 | A safe home on disk | Your context is saved in one folder on your own computer, safely, with stable IDs, a documented format and a way to check it is intact; the rules for conflicts and deletion are pinned down by tests and open schemas. | `CH-Q02`, `CH-Q03`, `CH-Q11`, `CH-Q12`, `CH-Q13` – `CH-Q17`, `CH-Q49` – `CH-Q52` |
+| 2 | Dec 22 – Jan 4 | Bring in only the files you choose | You can import the Markdown, JSON, text and agent-instruction files you name; every record points to its exact source, and a bad file never damages what is stored. | `CH-Q18` – `CH-Q23`, `CH-Q53` – `CH-Q55` |
+| 3 | Jan 5 – Jan 18 | See and fix what it knows | From the terminal you can see what is stored, compare conflicting sources, correct a record without losing the original and delete honestly. | `CH-Q24` – `CH-Q30`, `CH-Q56`, `CH-Q57` |
+| 4 | Jan 19 – Feb 1 | Decide who sees what | You can give each assistant its own grant, preview and explain exactly what it would receive, let it expire or revoke it, and see every delivery. | `CH-Q31` – `CH-Q35`, `CH-Q58` – `CH-Q61` |
+| 5 | Feb 2 – Feb 15 | Two assistants, one context | Two different assistants, one over MCP and one over local HTTP, receive the same permitted context, and revoking one cuts it off everywhere while the other keeps working. | `CH-Q36` – `CH-Q41`, `CH-Q62` – `CH-Q64` |
+| 6 | Feb 16 – Mar 1 | Version 0.1 for strangers | A newcomer can install version 0.1, connect an assistant in about a minute, export and restore an archive, check for stale sources and trust community importers. | `CH-Q10`, `CH-Q42` – `CH-Q48`, `CH-Q65` |
 
-All 40 quests of the quarter, with dependencies, allowed paths and acceptance criteria, are in [`tanduna/quests.json`](tanduna/quests.json) and claimable on [Tanduna](https://tanduna.com/p/context-harbor).
+The quarter holds 58 quests. `CH-Q02`, `CH-Q03`, `CH-Q11` and `CH-Q12` are already claimable on [Tanduna](https://tanduna.com/p/context-harbor); the other 54 are in a quarter plan awaiting Tanduna's review. Dependencies, allowed paths and acceptance criteria are in [`tanduna/quests.json`](tanduna/quests.json), and the wave grouping with Tanduna task IDs is in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json). The roadmap shown on Tanduna is generated from [`tanduna/roadmap.json`](tanduna/roadmap.json), which this document mirrors.
 
 ---
 
 ## 12 months: quarter by quarter
 
-### Q1 (Dec → Mar): version 0.1, two assistants and one context
-The model, archive, importers, the `harbor` command and both servers ship (waves 1–7 above). **At the end of Q1 you can** import only the files you choose, see where every item came from, correct mistakes without losing evidence, and connect two different assistants to the same scoped context, then revoke one and watch it be refused. Today no tool lets you do that across vendors.
+### Q1 (Dec → Feb): version 0.1, two assistants and one context
+The model, archive, importers, the `harbor` command and both servers ship (waves 1–6 above). **At the end of Q1 you can** import only the files you choose, see where every item came from, correct mistakes without losing evidence, and connect two different assistants to the same scoped context, then revoke one and watch it be refused. Today no tool lets you do that across vendors.
 
-### Q2 (Mar → Jun): a daily driver
+### Q2 (Mar → May): a daily driver
 Ready-made 60-second setups for Claude Code, Codex, Cursor and other MCP or HTTP clients. Opt-in importers for Git history and decision records, Markdown vaults, issue trackers and exported chat archives. Automatic detection when source files drift, fast local search that keeps the lineage of every result, a local review queue where you approve or reject inferences a model proposes, and per-session audit views. **At the end of Q2 you can** switch your main coding agent mid-week without re-explaining anything, see exactly what each agent received in a session, and catch stale assumptions when your repository changes.
 
-### Q3 (Jun → Sep): teams without leaks, and trusted adapters
+### Q3 (Jun → Aug): teams without leaks, and trusted adapters
 Personal and team archives with clear ownership, offboarding a person or a tool in one command, deterministic handling of concurrent edits, the public **Adapter Conformance Kit**, end-to-end encrypted backup with recovery bundles, sync through Git or peer to peer with no hosted service, and signed grants with verifiable revocation receipts. **At the end of Q3 you can** share a team's architecture decisions and conventions with every teammate's agents while personal context stays private, offboard a contractor in one command, and install community adapters that have passed automated conformance checks.
 
-### Q4 (Sep → Dec): an open standard with proof
+### Q4 (Sep → Nov): an open standard with proof
 **Context Harbor Standard v1.0** freezes the record format, the projection protocol, grant and revocation semantics and the archive bundle. SDKs for TypeScript, Python and Rust pass the same conformance suite, a public benchmark suite runs at 50,000+ records, and consented pilot studies measure how much less time people spend repeating and correcting context. **At the end of Q4 you can** treat AI assistants as interchangeable tools plugged into one permanent, auditable, encrypted memory you own, backed by an open standard and published evidence.
 
 ### Milestones
