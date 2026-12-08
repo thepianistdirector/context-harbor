@@ -1,19 +1,21 @@
 # Context Harbor
 
-Context Harbor is an open-source, local-first context standard, TypeScript/Node CLI, and MCP/HTTP projection server being built to end AI memory lock-in: the goal is to let developers and power users own their sourced facts, preferences, and decisions in an inspectable local archive and connect any AI assistant (Claude Code, Codex, Cursor, ChatGPT, or local models) to scoped context in under 60 seconds — with full source lineage, conflict visibility, and instant revocation.
+**Your AI context, on your computer, shared only on your terms.** Context Harbor keeps the preferences, facts and decisions your AI assistants need in an archive on your own machine that you can read. Every item says where it came from, and you choose exactly what each assistant may see: Claude Code, Codex, Cursor or a local model. The goal: connect a new assistant in under a minute, and cut any of them off at once. It is open source (AGPL-3.0): a TypeScript/Node command-line tool, a local MCP/HTTP server and an open format.
 
-![Context Harbor: aspirational vision concept, not a product screenshot](assets/vision-concept.png)
+![A small harbor at dusk: a lit warehouse holds the user's crates of context, and each boat receives only the crates its pier gate allows (illustration)](docs/assets/cover.png)
 
 ## Status
 
-**Foundation landed (Q1 / W1).** The 12-month Q1–Q4 roadmap, 12 scoped contributor quests, CI, and the foundation every other quest builds on are merged: a strict TypeScript/Node 22 workspace and the typed context model (`CH-Q01`: three epistemic record kinds, mandatory provenance, non-destructive correction chains, sharing grants, runtime validators and tests). The CLI and the MCP/HTTP projection server are **not shipped yet**; they are open quests (`CH-Q02` onward). See [`PROGRESS.md`](PROGRESS.md) for current landed work and [`ROADMAP.md`](ROADMAP.md) for the full 12-month vision and quarterly plan.
+**What works today:** the typed context model on strict TypeScript/Node 22. It has three kinds of record (stated preference, sourced fact, uncertain inference), mandatory provenance, correction history that keeps the original, sharing grants, runtime validators and CI.
 
-## What Context Harbor Aims to Change (Roadmap Targets)
+**What does not exist yet:** the `harbor` command, the importers, and the MCP and HTTP servers. The next three months are planned as 7 waves and 40 quests that end in **version 0.1**: import the files you choose, correct what was learned, and connect two different assistants to the same permissioned context with instant revocation. See [`ROADMAP.md`](ROADMAP.md) for the waves, the 12-month plan and where the project is heading over 3 and 5 years, and [`PROGRESS.md`](PROGRESS.md) for what has landed.
 
-- **Fast tool switching (Q2 target: under 60 seconds):** Carry one user-owned context layer across Claude, Codex, Cursor, ChatGPT, and local models instead of re-explaining your work in every vendor silo.
-- **Lineage over black-box magic (Q1 target):** Every record separates `stated_preference`, `sourced_fact`, and `uncertain_inference`, links to its source and timestamp, surfaces conflicts instead of hiding them behind a fake truth score, and preserves original evidence whenever you amend a fact.
-- **Sharp, honest permissions (Q1 target):** Grant each assistant only the scopes it needs, inspect what it can see, and cut off future access immediately on expiry or revocation — while stating plainly that revocation cannot erase data already delivered to a third-party provider.
-- **Explicit Year-1 boundaries:** No hosted multi-tenant SaaS cloud, no automatic whole-device scanning, and no opaque RAG/embeddings without verifiable source lineage.
+## What Context Harbor changes
+
+- **Switch assistants without starting over.** One context layer that you own works across Claude, Codex, Cursor, ChatGPT and local models.
+- **Know where every fact came from.** Each record is a stated preference, a sourced fact or an uncertain inference, linked to its source. Conflicts stay visible, and corrections keep the original evidence.
+- **Share sharply, revoke honestly.** Each assistant sees only its grant. Revoking blocks future reads immediately, and the tool says plainly that copies already sent to a provider cannot be erased.
+- **Clear year-1 boundaries.** No hosted multi-tenant cloud, no whole-device scanning, and no opaque retrieval without source lineage.
 
 ## How to Run
 
@@ -31,15 +33,17 @@ npm test
 
 ## How to Contribute
 
-Context Harbor welcomes both human contributors and agent-assisted PRs — via **Tanduna** or directly through **GitHub**:
+Context Harbor welcomes human contributors and agent-assisted pull requests, through **Tanduna** or directly on **GitHub**:
 
-1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json). The [project roadmap is on Tanduna](https://tanduna.com/p/context-harbor); its quests are not claimable there yet (see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
-2. **Claim on GitHub:** Search [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for your chosen `CH-Q*` ID before starting. Comment on the existing issue to claim it — or, if none exists yet, open a new issue titled with the `CH-Q*` ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+1. **Pick a quest.** All 40 quests of the quarter are published and claimable on [Tanduna](https://tanduna.com/p/context-harbor), and the source of truth is [`tanduna/quests.json`](tanduna/quests.json). Each quest has a goal, concrete steps, allowed paths, required commands and acceptance criteria. Start with a quest whose dependencies are merged.
+2. **Claim it.** Claim it on Tanduna, or comment on (or open) a GitHub issue titled with the quest ID. Then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md): failing test first, synthetic data only, one focused pull request.
 3. **Ready right now:**
-   - `CH-Q02` — Conflict, staleness, revocation and deletion fixtures with a deterministic projection evaluator (the next step on the critical path)
-   - `CH-Q03` — JSON Schema definitions for records, grants and exports
-   - `CH-Q11` (`good first issue`) — Multi-assistant MCP/HTTP onboarding guides & config templates
-   - `CH-Q12` (`good first issue`) — Threat model & third-party copy boundary specification
+   - `CH-Q02`: conflict, staleness, revocation and deletion fixtures with a projection evaluator.
+   - `CH-Q03`: JSON Schema definitions for records, grants and exports.
+   - `CH-Q11` (`good first issue`): setup guides and config templates for several assistants.
+   - `CH-Q12` (`good first issue`): threat model and the boundary for third-party copies.
+   - `CH-Q13`: the atomic local archive, which unlocks waves 2 to 7.
+   - `CH-Q16` and `CH-Q17` (`good first issue`): stable record fingerprints and a seeded synthetic data generator.
 
 ## Related Work
 
@@ -50,4 +54,4 @@ These are related open references, not partners or endorsements. Dependencies an
 
 ## License
 
-Published under [GNU AGPL-3.0](LICENSE). See [`assets/README.md`](assets/README.md) for concept image provenance.
+Published under [GNU AGPL-3.0](LICENSE). Image prompts and provenance: [`docs/assets/IMAGES.md`](docs/assets/IMAGES.md) and [`assets/README.md`](assets/README.md).
