@@ -69,7 +69,7 @@ function extractTextOrMarkdownRecords(
     const bulletCleaned = trimmed.replace(/^[-*+]\s+/, "").trim();
     if (bulletCleaned.length === 0) continue;
 
-    let kind: RecordKind = "sourced_fact";
+    let kind: "sourced_fact" | "stated_preference" = "sourced_fact";
     let claim = bulletCleaned;
     const prefMatch = bulletCleaned.match(/^preference\s*:\s*(.+)$/i);
     if (prefMatch && prefMatch[1]) {
@@ -144,7 +144,8 @@ function extractJsonRecords(
       ? (item.scopes as string[])
       : [...options.scopes];
 
-    const record: ContextRecord = {
+    // Built from untrusted JSON, so it is typed only after validation passes.
+    const record = {
       id: makeRecordId(resolvedPath, contentSha256, i),
       kind,
       subject,
@@ -171,7 +172,7 @@ function extractJsonRecords(
         `Invalid JSON record at ${resolvedPath}[${i}]: ${firstIssue?.path} ${firstIssue?.message}`
       );
     }
-    extracted.push(record);
+    extracted.push(record as ContextRecord);
   }
 
   return extracted;
