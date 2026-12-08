@@ -39,7 +39,7 @@ npm test
 Context Harbor welcomes both human contributors and agent-assisted PRs — via **Tanduna** or directly through **GitHub**:
 
 1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json) (syncing quests to [Context Harbor on Tanduna](https://tanduna.com/projects/context-harbor) is pending MCP availability; see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
-2. **Claim on GitHub:** Comment on the matching [`quest` GitHub issue](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) — or, if no issue exists yet for your chosen `CH-Q*` ID, open one referencing the quest ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+2. **Claim on GitHub:** Search [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for your chosen `CH-Q*` ID before starting. Comment on the existing issue to claim it — or, if none exists yet, open a new issue titled with the `CH-Q*` ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 3. **Ready right now (`good first issue`, no prerequisites):**
    - `CH-Q11` — Multi-assistant MCP/HTTP onboarding guides & config templates (Claude Code, Codex, Cursor)
    - `CH-Q12` — Threat model & third-party copy boundary specification
