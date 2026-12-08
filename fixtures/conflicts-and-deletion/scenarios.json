@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1",
+  "description": "Synthetic fixtures for Context Harbor W1-T2 covering outdated facts, conflicting claims, grant expiry, grant revocation, local deletion, and third-party copies.",
+  "scenarios": [
+    {
+      "id": "outdated_fact_superseded_by_expiry",
+      "evaluatedAt": "2026-12-08T15:00:00Z",
+      "grant": {
+        "grantId": "grant_claude_01",
+        "clientId": "assistant:claude-code",
+        "clientLabel": "Claude Code",
+        "allowedScopes": ["project:context-harbor"],
+        "allowedKinds": ["stated_preference", "sourced_fact"],
+        "createdAt": "2026-12-08T10:00:00Z",
+        "expiresAt": "2026-12-15T10:00:00Z",
+        "thirdPartyCopyNotice": "Revoking or expiring blocks future access only; previously delivered data may remain with the recipient."
+      },
+      "records": [
+        {
+          "id": "rec_stale_01",
+          "kind": "sourced_fact",
+          "subject": "project.release_window",
+          "claim": "Release freeze ends 2026-12-01.",
+          "originalClaim": "Release freeze ends 2026-12-01.",
+          "scopes": ["project:context-harbor"],
+          "provenance": {
+            "sourceType": "local_file",
+            "sourceRef": "docs/release-notes.md",
+            "capturedAt": "2026-11-20T09:00:00Z",
+            "actor": "importer:local-file"
+          },
+          "createdAt": "2026-11-20T09:00:00Z",
+          "expiresAt": "2026-12-01T23:59:59Z",
+          "corrections": []
+        },
+        {
+          "id": "rec_fresh_01",
+          "kind": "sourced_fact",
+          "subject": "project.release_window",
+          "claim": "v0.1 launch target is 2026-12-08.",
+          "originalClaim": "v0.1 launch target is 2026-12-08.",
+          "scopes": ["project:context-harbor"],
+          "provenance": {
+            "sourceType": "local_file",
+            "sourceRef": "ROADMAP.md",
+            "capturedAt": "2026-12-08T11:00:00Z",
+            "actor": "importer:local-file"
+          },
+          "createdAt": "2026-12-08T11:00:00Z",
+          "corrections": []
+        }
+      ],
+      "expected": {
+        "status": "active",
+        "visibleRecordIds": ["rec_fresh_01"],
+        "conflictSubjects": [],
+        "thirdPartyCopiesStatus": "unknown_cannot_erase",
+        "futureAccessBlocked": false,
+        "localRemovedCount": 0
+      }
+    },
+    {
+      "id": "conflicting_claims_two_sources",
+      "evaluatedAt": "2026-12-08T15:00:00Z",
+      "grant": {
+        "grantId": "grant_codex_01",
+        "clientId": "assistant:codex",
+        "clientLabel": "Codex",
+        "allowedScopes": ["project:context-harbor"],
+        "allowedKinds": ["stated_preference", "sourced_fact"],
+        "createdAt": "2026-12-08T10:00:00Z",
+        "expiresAt": "2026-12-15T10:00:00Z",
+        "thirdPartyCopyNotice": "Revoking or expiring blocks future access only; previously delivered data may remain with the recipient."
+      },
+      "records": [
+        {
+          "id": "rec_conf_a",
+          "kind": "sourced_fact",
+          "subject": "project.storage_format",
+          "claim": "Local archive uses JSON files.",
+          "originalClaim": "Local archive uses JSON files.",
+          "scopes": ["project:context-harbor"],
+          "provenance": {
+            "sourceType": "local_file",
+            "sourceRef": "docs/adr-001.md",
+            "capturedAt": "2026-12-07T10:00:00Z",
+            "actor": "importer:local-file"
+          },
+          "createdAt": "2026-12-07T10:00:00Z",
+          "corrections": []
+        },
+        {
+          "id": "rec_conf_b",
+          "kind": "sourced_fact",
+          "subject": "project.storage_format",
+          "claim": "Local archive uses SQLite.",
+          "originalClaim": "Local archive uses SQLite.",
+          "scopes": ["project:context-harbor"],
+          "provenance": {
+            "sourceType": "local_file",
+            "sourceRef": "docs/notes-draft.md",
+            "capturedAt": "2026-12-08T08:00:00Z",
+            "actor": "importer:local-file"
+          },
+          "createdAt": "2026-12-08T08:00:00Z",
+          "corrections": []
+        }
+      ],
+      "expected": {
+        "status": "active",
+        "visibleRecordIds": ["rec_conf_a", "rec_conf_b"],
+        "conflictSubjects": ["project.storage_format"],
+        "conflictResolution": "unknown",
+        "thirdPartyCopiesStatus": "unknown_cannot_erase",
+        "futureAccessBlocked": false,
+        "localRemovedCount": 0
+      }
+    },
+    {
+      "id": "expired_grant_cached_client",
+      "evaluatedAt": "2026-12-20T00:00:00Z",
+      "grant": {
+        "grantId": "grant_exp_01",
+        "clientId": "assistant:cached-client",
+        "clientLabel": "Cached Client",
+        "allowedScopes": ["work:coding"],
+        "allowedKinds": ["stated_preference"],
+        "createdAt": "2026-12-08T10:00:00Z",
+        "expiresAt": "2026-12-15T10:00:00Z",
+        "thirdPartyCopyNotice": "Revoking or expiring blocks future access only; previously delivered data may remain with the recipient."
+      },
+      "records": [
+        {
+          "id": "rec_pref_01",
+          "kind": "stated_preference",
+          "subject": "coding.style",
+          "claim": "Prefer strict TypeScript.",
+          "originalClaim": "Prefer strict TypeScript.",
+          "scopes": ["work:coding"],
+          "provenance": {
+            "sourceType": "user_statement",
+            "sourceRef": "cli:setup",
+            "capturedAt": "2026-12-08T10:00:00Z",
+            "actor": "user:alex"
+          },
+          "createdAt": "2026-12-08T10:00:00Z",
+          "corrections": []
+        }
+      ],
+      "expected": {
+        "status": "expired",
+        "visibleRecordIds": [],
+        "conflictSubjects": [],
+        "thirdPartyCopiesStatus": "unknown_cannot_erase",
+        "futureAccessBlocked": true,
+        "localRemovedCount": 0
+      }
+    },
+    {
+      "id": "revoked_grant_with_prior_delivery",
+      "evaluatedAt": "2026-12-08T16:00:00Z",
+      "grant": {
+        "grantId": "grant_rev_01",
+        "clientId": "assistant:old-tool",
+        "clientLabel": "Old Tool",
+        "allowedScopes": ["work:coding"],
+        "allowedKinds": ["stated_preference", "sourced_fact"],
+        "createdAt": "2026-12-08T10:00:00Z",
+        "expiresAt": "2026-12-15T10:00:00Z",
+        "revokedAt": "2026-12-08T15:30:00Z",
+        "revocationReason": "Switched away from Old Tool.",
+        "thirdPartyCopyNotice": "Revoking or expiring blocks future access only; previously delivered data may remain with the recipient."
+      },
+      "records": [
+        {
+          "id": "rec_pref_01",
+          "kind": "stated_preference",
+          "subject": "coding.style",
+          "claim": "Prefer strict TypeScript.",
+          "originalClaim": "Prefer strict TypeScript.",
+          "scopes": ["work:coding"],
+          "provenance": {
+            "sourceType": "user_statement",
+            "sourceRef": "cli:setup",
+            "capturedAt": "2026-12-08T10:00:00Z",
+            "actor": "user:alex"
+          },
+          "createdAt": "2026-12-08T10:00:00Z",
+          "corrections": []
+        }
+      ],
+      "expected": {
+        "status": "revoked",
+        "visibleRecordIds": [],
+        "conflictSubjects": [],
+        "thirdPartyCopiesStatus": "unknown_cannot_erase",
+        "futureAccessBlocked": true,
+        "localRemovedCount": 0
+      }
+    },
+    {
+      "id": "local_deletion_tombstone_and_out_of_scope",
+      "evaluatedAt": "2026-12-08T16:00:00Z",
+      "grant": {
+        "grantId": "grant_scoped_01",
+        "clientId": "assistant:claude-code",
+        "clientLabel": "Claude Code",
+        "allowedScopes": ["work:coding"],
+        "allowedKinds": ["stated_preference", "sourced_fact"],
+        "createdAt": "2026-12-08T10:00:00Z",
+        "thirdPartyCopyNotice": "Revoking or expiring blocks future access only; previously delivered data may remain with the recipient."
+      },
+      "records": [
+        {
+          "id": "rec_deleted_01",
+          "kind": "sourced_fact",
+          "subject": "work.secret_project",
+          "claim": "Removed local note.",
+          "originalClaim": "Removed local note.",
+          "scopes": ["work:coding"],
+          "provenance": {
+            "sourceType": "local_file",
+            "sourceRef": "notes/temp.md",
+            "capturedAt": "2026-12-08T09:00:00Z",
+            "actor": "importer:local-file"
+          },
+          "createdAt": "2026-12-08T09:00:00Z",
+          "deletedLocallyAt": "2026-12-08T12:00:00Z",
+          "corrections": []
+        },
+        {
+          "id": "rec_private_01",
+          "kind": "stated_preference",
+          "subject": "personal.health",
+          "claim": "Morning run at 07:00.",
+          "originalClaim": "Morning run at 07:00.",
+          "scopes": ["personal:health"],
+          "provenance": {
+            "sourceType": "user_statement",
+            "sourceRef": "cli:setup",
+            "capturedAt": "2026-12-08T09:00:00Z",
+            "actor": "user:alex"
+          },
+          "createdAt": "2026-12-08T09:00:00Z",
+          "corrections": []
+        },
+        {
+          "id": "rec_inf_01",
+          "kind": "uncertain_inference",
+          "subject": "coding.editor",
+          "claim": "Likely uses Neovim keybindings.",
+          "originalClaim": "Likely uses Neovim keybindings.",
+          "scopes": ["work:coding"],
+          "provenance": {
+            "sourceType": "model_inference",
+            "sourceRef": "session:01",
+            "capturedAt": "2026-12-08T09:30:00Z",
+            "actor": "model:assistant-a"
+          },
+          "createdAt": "2026-12-08T09:30:00Z",
+          "uncertaintyNote": "Observed vim motions once; unconfirmed.",
+          "corrections": []
+        },
+        {
+          "id": "rec_visible_01",
+          "kind": "stated_preference",
+          "subject": "coding.style",
+          "claim": "Prefer strict TypeScript.",
+          "originalClaim": "Prefer strict TypeScript.",
+          "scopes": ["work:coding"],
+          "provenance": {
+            "sourceType": "user_statement",
+            "sourceRef": "cli:setup",
+            "capturedAt": "2026-12-08T10:00:00Z",
+            "actor": "user:alex"
+          },
+          "createdAt": "2026-12-08T10:00:00Z",
+          "corrections": []
+        }
+      ],
+      "expected": {
+        "status": "active",
+        "visibleRecordIds": ["rec_visible_01"],
+        "conflictSubjects": [],
+        "thirdPartyCopiesStatus": "unknown_cannot_erase",
+        "futureAccessBlocked": true,
+        "localRemovedCount": 1
+      }
+    }
+  ]
+}
