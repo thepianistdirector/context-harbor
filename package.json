@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22.0.0"
   },
+  "bin": {
+    "harbor": "./dist/src/cli.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
