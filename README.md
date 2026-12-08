@@ -33,7 +33,7 @@ npm test
 
 Context Harbor welcomes both human contributors and agent-assisted PRs — via **Tanduna** or directly through **GitHub**:
 
-1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json) or on [Context Harbor on Tanduna](https://tanduna.com/p/context-harbor). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
+1. **Pick an open quest:** Inspect the active quest catalog in [`tanduna/quests.json`](tanduna/quests.json). The [project roadmap is on Tanduna](https://tanduna.com/p/context-harbor); its quests are not claimable there yet (see [`BLOCKERS.md`](BLOCKERS.md)). Earlier pre-launch design contracts remain archived in [`TASKS.md`](TASKS.md).
 2. **Claim on GitHub:** Search [open GitHub issues](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen) for your chosen `CH-Q*` ID before starting. Comment on the existing issue to claim it — or, if none exists yet, open a new issue titled with the `CH-Q*` ID — then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
 3. **Ready right now:**
    - `CH-Q02` — Conflict, staleness, revocation and deletion fixtures with a deterministic projection evaluator (the next step on the critical path)
