@@ -1,0 +1,261 @@
+{
+  "project": "context-harbor",
+  "repository": "https://github.com/thepianistdirector/context-harbor",
+  "license": "AGPL-3.0",
+  "stack": ["TypeScript", "Node.js 22"],
+  "quests": [
+    {
+      "id": "CH-Q01",
+      "milestone": "W1",
+      "title": "Specify typed context records, provenance, and two-assistant walkthrough",
+      "objective": "Define the core TypeScript types and specification for stated preferences, sourced facts, uncertain inferences, provenance, scope, expiry, correction history, and sharing grants, plus a walkthrough showing what two different assistants receive and why.",
+      "acceptanceCriteria": [
+        "TypeScript types and runtime validator strictly separate stated_preference, sourced_fact, and uncertain_inference without an unexplained truth score.",
+        "Every record requires provenance (source, timestamp, actor, scope) and supports non-destructive correction history.",
+        "docs/spec/context-model.md walks through two distinct assistant projections record by record, explaining inclusion, exclusion, provenance, expiry, and corrections."
+      ],
+      "scopePaths": [
+        "package.json",
+        "tsconfig.json",
+        "src/schema/**",
+        "src/index.ts",
+        "test/schema.test.ts",
+        "docs/spec/context-model.md"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Strict TypeScript schema module, validator tests, and docs/spec/context-model.md walkthrough.",
+      "difficulty": "beginner",
+      "dependsOn": [],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q02",
+      "milestone": "W1",
+      "title": "Build conflict, staleness, revocation, and deletion fixtures with evaluator",
+      "objective": "Create synthetic fixtures covering outdated facts, conflicting claims, revoked/expired grants, and third-party copies, plus a deterministic projection evaluator that surfaces conflicts and explicit unknowns.",
+      "acceptanceCriteria": [
+        "Fixtures include outdated facts, conflicting claims from two sources, expired grants, revoked grants, and already-delivered third-party copies.",
+        "Each fixture declares an expected visible outcome and marks explicit unknown where certainty is impossible.",
+        "Deletion and revocation evaluation separates local removal, future access denial, and third-party copies."
+      ],
+      "scopePaths": [
+        "fixtures/conflicts-and-deletion/**",
+        "src/projection/**",
+        "test/projection.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "JSON fixture suite under fixtures/conflicts-and-deletion/ and passing projection evaluator tests.",
+      "difficulty": "beginner",
+      "dependsOn": ["CH-Q01"],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q03",
+      "milestone": "W1",
+      "title": "Publish JSON Schema definitions for context records, grants, and exports",
+      "objective": "Publish draft 2020-12 JSON Schema files mirroring the TypeScript record, grant, and archive export contracts so external tools in any language can validate Context Harbor data.",
+      "acceptanceCriteria": [
+        "JSON Schema files exist for ContextRecord, SharingGrant, and ArchiveExport under schemas/.",
+        "Automated tests verify all valid fixtures pass schema validation and malformed records (missing provenance, invalid kind) are rejected.",
+        "Schemas stay strictly aligned with src/schema/ types."
+      ],
+      "scopePaths": [
+        "schemas/**",
+        "test/json-schema.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Validated JSON Schema files under schemas/ and automated schema conformance tests.",
+      "difficulty": "beginner",
+      "dependsOn": ["CH-Q01"],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q04",
+      "milestone": "W2",
+      "title": "Implement bounded local archive store and explicit-path file importer",
+      "objective": "Build an atomic local JSON archive store and an explicit-path file importer (Markdown, JSON, plain text) that attaches file path, SHA-256 content hash, and import timestamp without whole-device scanning.",
+      "acceptanceCriteria": [
+        "Importer accepts only explicitly passed file paths and rejects automatic directory crawling or device-wide discovery.",
+        "Every imported record links to its source path, SHA-256 hash, and ISO-8601 import timestamp.",
+        "Unsupported or malformed files return an actionable error and leave previously stored records completely intact."
+      ],
+      "scopePaths": [
+        "src/store/**",
+        "src/importer/**",
+        "src/cli.ts",
+        "test/importer.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Local archive store, explicit-path importer, `harbor import` CLI command, and atomic-failure tests.",
+      "difficulty": "intermediate",
+      "dependsOn": ["CH-Q01", "CH-Q02"],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q05",
+      "milestone": "W2",
+      "title": "Implement inspect, non-destructive correction, and grant management CLI flows",
+      "objective": "Add library and CLI commands to list/inspect stored context records, append user corrections without overwriting original evidence, and create or revoke assistant sharing grants.",
+      "acceptanceCriteria": [
+        "Inspect view clearly separates original source evidence from user amendments and displays record kind and scope.",
+        "Correcting a record appends a timestamped correction entry without deleting or mutating the original source payload.",
+        "CLI supports creating, listing, and revoking scoped grants with optional expiry timestamps."
+      ],
+      "scopePaths": [
+        "src/archive/**",
+        "src/cli.ts",
+        "test/archive-flows.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "CLI commands (`inspect`, `correct`, `grant`, `revoke`) and tests verifying non-destructive amendment history.",
+      "difficulty": "intermediate",
+      "dependsOn": ["CH-Q04"],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q06",
+      "milestone": "W2",
+      "title": "Build open-format archive export and clean-workspace reopen round-trip",
+      "objective": "Implement archive export to a portable, human-inspectable open JSON bundle and reopen into a clean workspace without losing provenance, correction history, conflicts, or sharing metadata.",
+      "acceptanceCriteria": [
+        "Export produces a self-contained open-format JSON archive with schema version and integrity metadata.",
+        "Reopening an exported archive into an empty workspace restores records, provenance, corrections, unresolved conflicts, and grants losslessly.",
+        "Corrupted or truncated export files fail cleanly without overwriting an existing workspace."
+      ],
+      "scopePaths": [
+        "src/archive/export.ts",
+        "src/cli.ts",
+        "test/export-reopen.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "`harbor export` and `harbor reopen` commands with lossless round-trip and corruption tests.",
+      "difficulty": "beginner",
+      "dependsOn": ["CH-Q04"],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q07",
+      "milestone": "W2",
+      "title": "Add human-readable conflict and lineage summary formatter for the CLI",
+      "objective": "Format conflicting claims, stale records, and source lineage cleanly for terminal inspection so developers can audit what an assistant will see before granting access.",
+      "acceptanceCriteria": [
+        "Formatter displays conflicting claims side-by-side with source path, timestamp, and record kind rather than picking a silent winner.",
+        "Dry-run preview mode (`--explain`) explains why each record is included or excluded for a given grant.",
+        "Deterministic plain-text output is covered by assertion tests with no terminal color leaks when piped."
+      ],
+      "scopePaths": [
+        "src/cli/format.ts",
+        "test/format.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Deterministic CLI conflict/projection formatter module and unit tests.",
+      "difficulty": "beginner",
+      "dependsOn": ["CH-Q02"],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q08",
+      "milestone": "W3",
+      "title": "Implement local HTTP projection API with strict scope isolation",
+      "objective": "Expose a localhost-only HTTP projection server that serves scoped context projections to authorized clients without allowing enumeration outside a grant's scope.",
+      "acceptanceCriteria": [
+        "Server binds strictly to 127.0.0.1 and serves scoped projections keyed by grant token/ID.",
+        "Out-of-scope records, counts, and IDs are never exposed in responses or error messages.",
+        "Reference HTTP client retrieves the exact expected projection for a documented synthetic archive fixture."
+      ],
+      "scopePaths": [
+        "src/server/http.ts",
+        "src/clients/http-client.ts",
+        "test/http-projection.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Local HTTP projection server, reference HTTP client, and scope-isolation integration tests.",
+      "difficulty": "intermediate",
+      "dependsOn": ["CH-Q05", "CH-Q06"],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q09",
+      "milestone": "W3",
+      "title": "Implement local MCP stdio server for portable assistant context access",
+      "objective": "Implement a Model Context Protocol (MCP) JSON-RPC stdio server backed by the same projection engine so MCP-compatible assistants (Claude Code, Codex, Cursor, etc.) receive equivalent scoped context.",
+      "acceptanceCriteria": [
+        "MCP server implements initialize, tools/list, and tools/call for scoped context queries over stdio.",
+        "Given the same archive and grant, the MCP client and HTTP client receive equivalent permitted facts.",
+        "Requests with missing, unknown, or out-of-scope parameters cannot enumerate hidden records."
+      ],
+      "scopePaths": [
+        "src/server/mcp.ts",
+        "src/clients/mcp-client.ts",
+        "test/mcp-projection.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Local MCP stdio server, reference MCP client, and two-client parity integration tests.",
+      "difficulty": "advanced",
+      "dependsOn": ["CH-Q08"],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q10",
+      "milestone": "W3",
+      "title": "Enforce immediate grant revocation, expiry, and third-party copy notices",
+      "objective": "Verify that expired and revoked grants fail immediately across both HTTP and MCP clients even when clients replay cached identifiers, and surface clear notices that previously delivered data may remain with the recipient.",
+      "acceptanceCriteria": [
+        "Expired and revoked grants are rejected immediately across both HTTP and MCP transports even with cached client/grant IDs.",
+        "Revocation CLI and API responses explicitly state that revocation blocks future access only and cannot erase previously delivered third-party copies.",
+        "Integration tests cover active -> revoked and active -> expired transitions for both client transports."
+      ],
+      "scopePaths": [
+        "src/projection/grants.ts",
+        "src/server/**",
+        "test/revocation.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Grant lifecycle enforcement tests and explicit third-party-copy notices in CLI and server outputs.",
+      "difficulty": "intermediate",
+      "dependsOn": ["CH-Q08", "CH-Q09"],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q11",
+      "milestone": "W4",
+      "title": "Detect source-file staleness and drift without inventing certainty",
+      "objective": "Add a freshness checker (`harbor check-stale`) that compares stored record SHA-256 hashes against current local source files and flags modified or missing sources explicitly as stale/unknown rather than silently overwriting facts.",
+      "acceptanceCriteria": [
+        "Detects unchanged, modified (hash mismatch), and removed source files for imported records.",
+        "Flags modified or missing sources as stale without mutating original evidence or guessing new values.",
+        "Automated tests cover unchanged, modified, and deleted source files in a temporary workspace."
+      ],
+      "scopePaths": [
+        "src/freshness/**",
+        "src/cli.ts",
+        "test/freshness.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Freshness/staleness detector module, `harbor check-stale` CLI subcommand, and unit tests.",
+      "difficulty": "beginner",
+      "dependsOn": ["CH-Q04"],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q12",
+      "milestone": "W5",
+      "title": "Build the Adapter Conformance Kit test harness for third-party adapters",
+      "objective": "Create a standalone conformance runner that third-party importer and client adapters can invoke in CI to verify provenance preservation, scope non-enumeration, and revocation compliance.",
+      "acceptanceCriteria": [
+        "Conformance harness can be invoked against any adapter implementing the Context Harbor adapter interface.",
+        "A compliant sample adapter passes every conformance check.",
+        "Deliberately faulty fixtures (provenance-free importer and overbroad client adapter) fail the corresponding checks with clear diagnostics."
+      ],
+      "scopePaths": [
+        "src/conformance/**",
+        "test/conformance.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Executable Adapter Conformance Kit with passing compliant fixture and failing non-compliant fixtures.",
+      "difficulty": "advanced",
+      "dependsOn": ["CH-Q04", "CH-Q08", "CH-Q10"],
+      "goodFirstIssue": false
+    }
+  ]
+}

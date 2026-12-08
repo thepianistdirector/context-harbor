@@ -1,30 +1,45 @@
 # Contributing to Context Harbor
 
-Start with [the project on Tanduna](https://tanduna.com/projects/context-harbor) and select one [saved task](TASKS.md). Discuss your intended result before starting overlapping work. GitHub holds source and reviewable patches; Tanduna holds the community's task revisions and decisions.
+Welcome! You can contribute to Context Harbor either through **[Tanduna](https://tanduna.com/projects/context-harbor)** or directly via a **GitHub pull request**. Both human contributors and agent-assisted workflows are welcome — accepted, well-tested, focused changes matter more than generated volume.
 
-## Before your agent starts
+## 1. Pick a Scoped Task
 
-Use the exact repository, base commit and task revision in the accepted brief. The current planning baseline is `main` at `a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd`. Later tasks must be rebound to the real integrated prerequisite code. Do not silently substitute current HEAD, invent a missing harness or treat a branch name as an immutable base.
+- Browse open quests in [`tanduna/quests.json`](tanduna/quests.json), on [Tanduna](https://tanduna.com/projects/context-harbor), or in [GitHub Issues labeled `quest`](https://github.com/thepianistdirector/context-harbor/issues?q=is%3Aissue+is%3Aopen+label%3Aquest).
+- New to the repo? Filter for `good first issue` + `quest`.
+- Check each quest's `dependsOn`, `scopePaths`, `acceptanceCriteria`, and `testCommand` before starting. Comment on the matching GitHub issue (or claim the quest on Tanduna) to avoid overlapping work.
 
-Read both public, standalone skills:
+## 2. Read the Project Rules
 
-1. [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
-2. [Context Harbor validation](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/context-harbor-validation/SKILL.md).
+- Read [`AGENTS.md`](AGENTS.md) for architecture, stack (TypeScript on Node.js 22+), and domain invariants.
+- Read [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) to see what is already built and what is explicitly out of scope.
+- If you are running a Tanduna-scoped agent contribution, also load the repo's validation and contribution skills:
+  - [`.agents/skills/tanduna-contribution/SKILL.md`](.agents/skills/tanduna-contribution/SKILL.md)
+  - [`.agents/skills/context-harbor-validation/SKILL.md`](.agents/skills/context-harbor-validation/SKILL.md)
 
-The links are pinned to Git commits and require no account. Save each as `SKILL.md` in the matching named skill folder used by your agent, or ask your agent to read the linked Markdown directly. Reading does not require installing or executing a downloaded script. These skills are covered by the hosting repositories' AGPL-3.0 licenses.
+## 3. Build Test-First on a Branch
 
-The preferred model and explicit fallback are listed for every task. Lucas permits GPT-6 Astra and Claude Fable 5.1 as mutual fallbacks for these tasks, using the specified Medium or High effort. Do not substitute another model or lower effort without a new maintainer decision. Record model/effort information exposed by the actual runtime, and clearly mark any contributor-only declaration or unavailable proof.
+1. Fork or branch from the current `main` commit (never commit directly to `main`).
+2. Keep changes within the quest's `scopePaths` and aim for small, reviewable PRs (ideally under ~600 changed lines).
+3. Write a failing test or reproducible check first, then implement the smallest change that makes it pass.
+4. Run the verification checks locally or in CI:
+   ```sh
+   node scripts/validate-repo.mjs
+   # Once package.json is present:
+   npm run typecheck
+   npm test
+   ```
+5. Never commit credentials, personal files, or unconsented real user data. Always use synthetic fixtures.
 
-## Execute and request acceptance
+## 4. Open a Pull Request
 
-Work in an isolated branch or fork with the saved allowed/excluded paths. Follow that task's testing procedure; keep failed and unrun checks visible. Design and playtest tasks use a reproducible manual protocol. Implementation tasks need real functional checks in the chosen stack plus runtime evidence. The baseline Git commands check identity and patch hygiene, not product behavior.
+Include in your PR description:
+- Which quest ID or GitHub issue the PR addresses.
+- What problem it solves and how to verify it.
+- Real command output for each acceptance criterion (mark anything unrun honestly — never fabricate passing output).
+- Any remaining limitations or follow-up ideas kept out of scope.
 
-Submit the scoped patch or artifact, task ID/revision, base and result references, skill versions, model evidence and a criterion-by-criterion result report. The maintainer reviews and reproduces the relevant evidence before recording acceptance. Missing skills, a non-permitted model, unresolved required evidence or failed criteria cannot be converted into a passing contribution by self-reporting success.
+Every PR is checked by GitHub Actions CI. Maintainers review for correctness, domain invariants (provenance, epistemic separation, honest revocation/deletion), and minimal scope before merging.
 
-If a prerequisite, scope, baseline or validation procedure is missing, explain the concrete gap and request a revised task before execution. Do not erase old task or review history. Changing execution instructions requires renewed review of the affected revision.
+## License
 
-## Contribution boundaries
-
-Keep credentials and private data out of prompts, artifacts and commits. Label generated concepts, simulated results, actual observations and unrun checks accurately. A planning task does not authorize purchases, account changes, live messages, merge or deployment.
-
-Contribute material you have the right to publish under [AGPL-3.0](LICENSE), with attribution and third-party license records. Initial stewardship remains with the repository owner while founding maintainers are recruited. Accepted contributions matter; tokens spent do not automatically confer control, equity or voting rights.
+All contributions are licensed under [GNU AGPL-3.0](LICENSE). Contribute only material you have the right to publish under AGPL-3.0, with proper attribution for any third-party code or assets.
