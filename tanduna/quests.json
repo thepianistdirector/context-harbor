@@ -2,7 +2,58 @@
   "project": "context-harbor",
   "repository": "https://github.com/thepianistdirector/context-harbor",
   "license": "AGPL-3.0",
-  "stack": ["TypeScript", "Node.js 22"],
+  "stack": [
+    "TypeScript",
+    "Node.js 22"
+  ],
+  "quarter": {
+    "start": "2026-12-08",
+    "end": "2027-03-07",
+    "waves": [
+      {
+        "wave": 1,
+        "name": "Foundation-ready",
+        "dates": "Dec 8 – Dec 13",
+        "done": "The rules for conflicts, deletion and sharing are pinned down by tests, open schemas, a threat model and setup guides."
+      },
+      {
+        "wave": 2,
+        "name": "A safe home on disk",
+        "dates": "Dec 14 – Dec 23",
+        "done": "Context can be saved to and read back from one folder on your own machine, atomically, with stable IDs and content hashes."
+      },
+      {
+        "wave": 3,
+        "name": "Bring in only the files you choose",
+        "dates": "Dec 28 – Jan 8",
+        "done": "You can import the Markdown, JSON, text and AGENTS.md files you name, every record points to its exact source location, and a bad file never damages what is already stored."
+      },
+      {
+        "wave": 4,
+        "name": "See and fix what it knows",
+        "dates": "Jan 11 – Jan 22",
+        "done": "From the terminal you can list what is stored, see conflicts side by side, correct a record without losing the original, and delete locally with an honest message."
+      },
+      {
+        "wave": 5,
+        "name": "Decide who sees what",
+        "dates": "Jan 25 – Feb 5",
+        "done": "You can give each assistant its own grant, preview exactly what it would receive, revoke it or let it expire, and every delivery is logged."
+      },
+      {
+        "wave": 6,
+        "name": "Two assistants, one context",
+        "dates": "Feb 8 – Feb 19",
+        "done": "Two different assistants, one over MCP and one over local HTTP, receive the same permissioned context, and revoking one cuts it off on every connection at once while the other keeps working."
+      },
+      {
+        "wave": 7,
+        "name": "Version 0.1 for strangers",
+        "dates": "Feb 22 – Mar 5",
+        "done": "A newcomer can install the package, follow a 60-second quickstart, export and restore an archive, check for stale sources and read measured latency."
+      }
+    ]
+  },
   "quests": [
     {
       "id": "CH-Q01",
@@ -27,7 +78,8 @@
       "expectedDeliverable": "Strict TypeScript schema module, validator tests, and docs/spec/context-model.md walkthrough.",
       "difficulty": "beginner",
       "dependsOn": [],
-      "goodFirstIssue": false
+      "goodFirstIssue": false,
+      "wave": 0
     },
     {
       "id": "CH-Q02",
@@ -48,8 +100,11 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "JSON fixture suite under fixtures/conflicts-and-deletion/ and passing projection evaluator tests.",
       "difficulty": "beginner",
-      "dependsOn": ["CH-Q01"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q01"
+      ],
+      "goodFirstIssue": false,
+      "wave": 1
     },
     {
       "id": "CH-Q03",
@@ -69,13 +124,16 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Validated JSON Schema files under schemas/ and automated schema conformance tests.",
       "difficulty": "beginner",
-      "dependsOn": ["CH-Q01"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q01"
+      ],
+      "goodFirstIssue": false,
+      "wave": 1
     },
     {
       "id": "CH-Q04",
       "milestone": "W2",
-      "status": "open",
+      "status": "superseded",
       "title": "Implement bounded local archive store and explicit-path file importer",
       "objective": "Build an atomic local JSON archive store and an explicit-path file importer (Markdown, JSON, plain text) that attaches file path, SHA-256 content hash, and import timestamp without whole-device scanning.",
       "acceptanceCriteria": [
@@ -92,13 +150,21 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Local archive store, explicit-path importer, `harbor import` CLI command, and atomic-failure tests.",
       "difficulty": "intermediate",
-      "dependsOn": ["CH-Q01", "CH-Q02"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q01",
+        "CH-Q02"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q13",
+        "CH-Q18",
+        "CH-Q25"
+      ]
     },
     {
       "id": "CH-Q05",
       "milestone": "W2",
-      "status": "open",
+      "status": "superseded",
       "title": "Implement inspect, non-destructive correction, and grant management CLI flows",
       "objective": "Add library and CLI commands to list/inspect stored context records, append user corrections without overwriting original evidence, and create or revoke assistant sharing grants.",
       "acceptanceCriteria": [
@@ -114,13 +180,21 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "CLI commands (`inspect`, `correct`, `grant`, `revoke`) and tests verifying non-destructive amendment history.",
       "difficulty": "intermediate",
-      "dependsOn": ["CH-Q04"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q04"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q26",
+        "CH-Q27",
+        "CH-Q31",
+        "CH-Q32"
+      ]
     },
     {
       "id": "CH-Q06",
       "milestone": "W2",
-      "status": "open",
+      "status": "superseded",
       "title": "Build open-format archive export and clean-workspace reopen round-trip",
       "objective": "Implement archive export to a portable, human-inspectable open JSON bundle and reopen into a clean workspace without losing provenance, correction history, conflicts, or sharing metadata.",
       "acceptanceCriteria": [
@@ -136,13 +210,19 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "`harbor export` and `harbor reopen` commands with lossless round-trip and corruption tests.",
       "difficulty": "beginner",
-      "dependsOn": ["CH-Q04"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q04"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q42",
+        "CH-Q43"
+      ]
     },
     {
       "id": "CH-Q07",
       "milestone": "W2",
-      "status": "open",
+      "status": "superseded",
       "title": "Add human-readable conflict and lineage summary formatter for the CLI",
       "objective": "Format conflicting claims, stale records, and source lineage cleanly for terminal inspection so developers can audit what an assistant will see before granting access.",
       "acceptanceCriteria": [
@@ -157,13 +237,19 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Deterministic CLI conflict/projection formatter module and unit tests.",
       "difficulty": "beginner",
-      "dependsOn": ["CH-Q02"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q02"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q29",
+        "CH-Q30"
+      ]
     },
     {
       "id": "CH-Q08",
       "milestone": "W3",
-      "status": "open",
+      "status": "superseded",
       "title": "Implement local HTTP + MCP stdio projection servers with two-client parity and revocation",
       "objective": "Serve the same scoped context archive over a localhost-only HTTP API (127.0.0.1) and a JSON-RPC MCP stdio server with two bounded reference clients, proving equivalent permitted facts, non-enumeration outside scope, and immediate expiry/revocation refusal with third-party copy notices.",
       "acceptanceCriteria": [
@@ -180,13 +266,23 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Local HTTP and MCP stdio servers, two reference clients, and dual-transport parity + revocation tests.",
       "difficulty": "advanced",
-      "dependsOn": ["CH-Q05"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q05"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q36",
+        "CH-Q37",
+        "CH-Q38",
+        "CH-Q39",
+        "CH-Q40",
+        "CH-Q41"
+      ]
     },
     {
       "id": "CH-Q09",
       "milestone": "W4",
-      "status": "open",
+      "status": "superseded",
       "title": "Detect source-file staleness and drift without inventing certainty",
       "objective": "Add a freshness checker (`harbor check-stale`) that compares stored record SHA-256 hashes against current local source files and flags modified or missing sources explicitly as stale/unknown rather than silently overwriting facts.",
       "acceptanceCriteria": [
@@ -202,13 +298,18 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Freshness/staleness detector module, `harbor check-stale` CLI subcommand, and unit tests.",
       "difficulty": "beginner",
-      "dependsOn": ["CH-Q04"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q04"
+      ],
+      "goodFirstIssue": false,
+      "supersededBy": [
+        "CH-Q44"
+      ]
     },
     {
       "id": "CH-Q10",
       "milestone": "W5",
-      "status": "open",
+      "status": "deferred",
       "title": "Build the Adapter Conformance Kit test harness for third-party adapters",
       "objective": "Create a standalone conformance runner that third-party importer and client adapters can invoke in CI to verify provenance preservation, scope non-enumeration, and revocation compliance.",
       "acceptanceCriteria": [
@@ -223,8 +324,11 @@
       "testCommand": "npm run typecheck && npm test",
       "expectedDeliverable": "Executable Adapter Conformance Kit with passing compliant fixture and failing non-compliant fixtures.",
       "difficulty": "advanced",
-      "dependsOn": ["CH-Q04", "CH-Q08"],
-      "goodFirstIssue": false
+      "dependsOn": [
+        "CH-Q45"
+      ],
+      "goodFirstIssue": false,
+      "deferredNote": "Planned for Q3 (adapter ecosystem); not part of the first-quarter waves."
     },
     {
       "id": "CH-Q11",
@@ -244,7 +348,8 @@
       "expectedDeliverable": "Reviewed onboarding guides and example config templates under docs/integrations/.",
       "difficulty": "beginner",
       "dependsOn": [],
-      "goodFirstIssue": true
+      "goodFirstIssue": true,
+      "wave": 1
     },
     {
       "id": "CH-Q12",
@@ -264,7 +369,977 @@
       "expectedDeliverable": "Concrete threat model and verification matrix at docs/security/threat-model.md.",
       "difficulty": "beginner",
       "dependsOn": [],
+      "goodFirstIssue": true,
+      "wave": 1
+    },
+    {
+      "id": "CH-Q13",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Store context records in a local archive folder, safely",
+      "objective": "Every later feature needs one place on the user's own disk where their context lives. Writes must be atomic, so a crash or a full disk never leaves a half-written archive and nothing the user already stored is lost.",
+      "acceptanceCriteria": [
+        "Writing records and reopening the archive in a new `openArchive` call returns deep-equal records.",
+        "A `putMany` call containing one invalid record throws, and the SHA-256 of `archive.json` is identical before and after the call.",
+        "A leftover temporary file from a simulated interrupted write is ignored and cleaned on open, and the archive still reads correctly.",
+        "No test touches a path outside its own temporary directory."
+      ],
+      "scopePaths": [
+        "src/store/**",
+        "src/index.ts",
+        "test/store.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Atomic local archive store in src/store/ with tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q14",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Refuse archive formats this version does not understand",
+      "objective": "People will keep their archive for years while the software changes. An older build must never silently misread or overwrite an archive written by a newer one, and format changes need a tested upgrade path.",
+      "acceptanceCriteria": [
+        "Opening an archive with `formatVersion` 99 fails with exactly `archive format 99 is newer than this build supports (1); upgrade Context Harbor` and leaves the file bytes unchanged.",
+        "A missing or non-integer `formatVersion` fails with exactly `archive format is missing or invalid`.",
+        "A test-only migration from version 0 upgrades a version-0 archive, and the upgraded file reopens without migrating again."
+      ],
+      "scopePaths": [
+        "src/store/**",
+        "test/store-version.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Format-version guard and migration registry with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q15",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Stop two programs from writing the archive at the same time",
+      "objective": "The command line, the MCP server and the HTTP server will all open the same archive. Without a lock, two writers can overwrite each other's changes and silently lose a correction or a revocation.",
+      "acceptanceCriteria": [
+        "While one writer holds the lock, a second `putMany` throws `ArchiveLockedError`, the archive is unchanged, and the holder's lock file is still present with the same contents.",
+        "A lock whose hostname matches this machine and whose process no longer exists is replaced and the write succeeds; a same-host lock whose process is still alive is not replaced, however old it is.",
+        "A lock naming a different hostname is never replaced, even if its PID does not exist locally: the write throws `ArchiveLockedError` and the lock file stays byte-for-byte identical.",
+        "After a `putMany` that took the lock and then threw, the lock file no longer exists."
+      ],
+      "scopePaths": [
+        "src/store/**",
+        "test/store-lock.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Archive write lock with stale-lock recovery and tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q16",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Give every record a stable ID and content fingerprint",
+      "objective": "Importing the same file twice must not create duplicates, and every record must prove which exact bytes it came from. Stable IDs and SHA-256 fingerprints make both possible, and they are what lets a user check that nothing was altered.",
+      "acceptanceCriteria": [
+        "`sha256Hex(\"hello\\n\")` equals `5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03`.",
+        "The same inputs give the same ID across processes, and CRLF and LF versions of a claim give the same ID.",
+        "A different locator or a different claim gives a different ID."
+      ],
+      "scopePaths": [
+        "src/lineage/**",
+        "src/index.ts",
+        "test/lineage.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Stable record ID and content hash helpers with known-answer tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [],
       "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q17",
+      "milestone": "W2",
+      "wave": 2,
+      "status": "open",
+      "title": "Generate realistic synthetic archives for tests and benchmarks",
+      "objective": "Contributors need large, realistic archives without anyone's private data. A seeded generator gives every test and benchmark the same reproducible synthetic context, so results can be compared across machines.",
+      "acceptanceCriteria": [
+        "The same seed and count produce byte-identical JSON; different seeds produce different output.",
+        "Every generated record passes the existing record validator, and 1,000 generated records include all three kinds and at least five scopes.",
+        "Generated text contains no real personal data (the vocabulary is defined in the source file)."
+      ],
+      "scopePaths": [
+        "src/testing/**",
+        "src/index.ts",
+        "test/generate.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Deterministic synthetic record generator with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [],
+      "goodFirstIssue": true
+    },
+    {
+      "id": "CH-Q18",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Import only the files you name, all or nothing",
+      "objective": "People must stay in control of what enters their archive: Context Harbor never scans the disk on its own. An import either fully succeeds or changes nothing, so a broken file can never corrupt the context they already trust.",
+      "acceptanceCriteria": [
+        "Passing a directory or a symbolic link is rejected with an error naming the path.",
+        "Importing three files where one is malformed leaves `archive.json` byte-identical and the error names the malformed file.",
+        "Parsers are called only for the paths passed in; a test asserts the exact set of files read.",
+        "Importing the same unchanged file twice leaves the record count unchanged."
+      ],
+      "scopePaths": [
+        "src/importer/**",
+        "src/index.ts",
+        "test/import-core.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Explicit-path, all-or-nothing import core with tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q13",
+        "CH-Q16"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q19",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Import Markdown notes with exact line references",
+      "objective": "Most people keep decisions and conventions in Markdown. Turning headings and bullets into records that point back to exact line ranges lets anyone check where an assistant's knowledge came from.",
+      "acceptanceCriteria": [
+        "For the fixture file, every record's locator matches the real line range in the file.",
+        "Content inside fenced code blocks never becomes a record.",
+        "Nested headings produce subjects such as `Build > Testing`, and an empty file yields zero records without error."
+      ],
+      "scopePaths": [
+        "src/importer/markdown.ts",
+        "fixtures/import/markdown/**",
+        "test/import-markdown.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Markdown parser with line-range lineage, fixtures and tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q18"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q20",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Import a simple, documented JSON format",
+      "objective": "Other tools and scripts need an easy way to hand context to Context Harbor. A small documented JSON format becomes the first doorway for third-party exporters.",
+      "acceptanceCriteria": [
+        "A valid sample imports with `/items/N` locators.",
+        "An unknown top-level key, a wrong `contextHarborImport` version or an `uncertain_inference` without a note is rejected with a message naming the item.",
+        "The documentation example is parsed by a test and imports successfully."
+      ],
+      "scopePaths": [
+        "src/importer/json.ts",
+        "docs/formats/**",
+        "test/import-json.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "JSON import parser, format document and tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q21",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Import plain-text preference lists",
+      "objective": "The fastest way to tell every assistant how you like to work is a short text file with one preference per line. This makes that file a first-class source with line-level lineage.",
+      "acceptanceCriteria": [
+        "A sample with comments and blank lines produces exactly one record per preference line with the right `L<n>` locator.",
+        "A line over 2,000 characters is rejected with its line number.",
+        "Every record's kind is `stated_preference`."
+      ],
+      "scopePaths": [
+        "src/importer/text.ts",
+        "test/import-text.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Plain-text preference parser with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q22",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Import repository agent instructions without leaking secrets",
+      "objective": "Many projects already describe their conventions for AI agents in `AGENTS.md` or `CLAUDE.md`. Importing them lets every assistant follow the same rules. Lines that look like credentials must never enter the archive.",
+      "acceptanceCriteria": [
+        "Bullets in a synthetic `AGENTS.md` become `stated_preference` records scoped `repo:<dir>`.",
+        "A fixture line containing a fake `ghp_` token is skipped, its line number is reported, and the token text appears nowhere in the archive or in the returned report.",
+        "Files with other names are not handled by this parser."
+      ],
+      "scopePaths": [
+        "src/importer/agents-md.ts",
+        "fixtures/import/agents-md/**",
+        "test/import-agents-md.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "AGENTS.md/CLAUDE.md parser with credential skipping and tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q19"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q23",
+      "milestone": "W2",
+      "wave": 3,
+      "status": "open",
+      "title": "Preview an import before anything is written",
+      "objective": "People should see what an import will add before trusting it. A dry run shows new, unchanged and rejected items and leaves the archive untouched.",
+      "acceptanceCriteria": [
+        "After `planImport`, the archive file's bytes and modification time are unchanged.",
+        "The counts match what a following real `importFiles` call actually adds.",
+        "Rejected paths carry the same reasons `importFiles` would give."
+      ],
+      "scopePaths": [
+        "src/importer/plan.ts",
+        "test/import-plan.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Import dry-run planner with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q24",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Create the `harbor` command-line tool",
+      "objective": "The command line is how people will first use Context Harbor. This sets up the `harbor` command, its help, exit codes and a command registry, so each later command is a small, separate contribution.",
+      "acceptanceCriteria": [
+        "`harbor --help` lists every registered command with its summary and exits 0.",
+        "An unknown command exits 1 and prints help to stderr.",
+        "One test spawns the built `dist/src/cli/main.js --version` and gets the `package.json` version.",
+        "`--archive` overrides `CONTEXT_HARBOR_HOME`, which overrides the default."
+      ],
+      "scopePaths": [
+        "src/cli/**",
+        "package.json",
+        "test/cli.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor CLI skeleton with registry, help, exit codes and tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q25",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Add the `harbor import` command",
+      "objective": "This puts importing in the user's hands: name the files, see what will happen, then import. It is the first command a new user runs.",
+      "acceptanceCriteria": [
+        "`harbor import a.md b.txt c.json` adds records from all three and prints the counts.",
+        "The same credential fixture imported under both names, `AGENTS.md` and `CLAUDE.md`, uses the agent-instruction parser: the line with a fake `ghp_` token is skipped and its text never reaches the archive in either case.",
+        "`--dry-run` prints the plan and leaves the archive byte-identical.",
+        "A rejected file makes the command exit 1, name the file, and leave the archive unchanged."
+      ],
+      "scopePaths": [
+        "src/cli/commands/import.ts",
+        "src/cli/commands/index.ts",
+        "fixtures/cli-import/**",
+        "test/cli-import.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor import command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q18",
+        "CH-Q19",
+        "CH-Q20",
+        "CH-Q21",
+        "CH-Q22",
+        "CH-Q23"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q26",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Add the `harbor inspect` command",
+      "objective": "People must be able to see exactly what Context Harbor knows about them and where each item came from. Without that, nothing else can be trusted.",
+      "acceptanceCriteria": [
+        "Each filter returns only matching records; combined filters intersect.",
+        "`--json` output parses and deep-equals the matching stored records.",
+        "An empty archive prints a friendly empty message and exits 0."
+      ],
+      "scopePaths": [
+        "src/cli/commands/inspect.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-inspect.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor inspect command with filters and tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q27",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Correct a record without losing the original",
+      "objective": "When an assistant learned something wrong, people need to fix it. The original evidence must stay visible so the history can always be audited.",
+      "acceptanceCriteria": [
+        "After a correction, `originalClaim` and `provenance` are unchanged and `claim` holds the new text.",
+        "Two corrections produce a corrections list of length 2 in chronological order.",
+        "An unknown ID or an empty `--reason` exits 1 with a clear message and changes nothing."
+      ],
+      "scopePaths": [
+        "src/cli/commands/correct.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-correct.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor correct command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q28",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Forget a record, honestly",
+      "objective": "Deleting must really remove the content from the user's disk, and the tool must say plainly what deletion cannot do: copies already sent to an AI provider stay with that provider.",
+      "acceptanceCriteria": [
+        "After `forget`, the forgotten record's claim, original claim and correction history are gone from `archive.json`, while another record from a different source with identical claim text is still stored unchanged.",
+        "The record no longer appears in `harbor inspect`, and `harbor import` of the same source file creates it again as a record.",
+        "The printed notice contains exactly these three lines: `Removed from this computer.`, `Future assistant reads will not include it.` and `Copies already delivered to assistants cannot be recalled by Context Harbor.`"
+      ],
+      "scopePaths": [
+        "src/cli/commands/forget.ts",
+        "src/cli/commands/index.ts",
+        "src/store/**",
+        "test/cli-forget.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor forget command with tombstones and tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q24",
+        "CH-Q13",
+        "CH-Q25",
+        "CH-Q26"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q29",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Show conflicts and sources in plain text",
+      "objective": "When two sources disagree, the user decides, not the tool. A clear text view of each disagreement, with where every claim came from, makes that decision quick.",
+      "acceptanceCriteria": [
+        "The output for the fixture conflict groups matches the golden files byte for byte.",
+        "No group output ever names a winner or ranks the claims.",
+        "The same input always gives identical output."
+      ],
+      "scopePaths": [
+        "src/format/**",
+        "fixtures/format/**",
+        "test/format.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Conflict and lineage text formatter with golden tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q02"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q30",
+      "milestone": "W2",
+      "wave": 4,
+      "status": "open",
+      "title": "Add the `harbor conflicts` command",
+      "objective": "This lets people find every place their sources disagree before an assistant acts on a contradiction.",
+      "acceptanceCriteria": [
+        "With two conflicting fixture records, the output lists both claims and their sources.",
+        "`--json` prints the conflict groups as JSON.",
+        "With no conflicts, it prints `No conflicts` and exits 0."
+      ],
+      "scopePaths": [
+        "src/cli/commands/conflicts.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-conflicts.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor conflicts command with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q02",
+        "CH-Q29",
+        "CH-Q24",
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q31",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Keep sharing grants in the archive",
+      "objective": "Each assistant should see only what the user allows. Grants say which scopes and kinds of record a client may read and until when, and revoking one must stick.",
+      "acceptanceCriteria": [
+        "Created grants survive reopening.",
+        "Revoking twice keeps the first `revokedAt` and reason.",
+        "Creating a grant with an empty `allowedScopes` list is rejected.",
+        "Every stored grant validates."
+      ],
+      "scopePaths": [
+        "src/grants/**",
+        "src/index.ts",
+        "test/grants.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Persistent grant store with tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q32",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Add `harbor grant`, `harbor grants` and `harbor revoke`",
+      "objective": "People give and take away access from the terminal in one line, for example to give a coding agent only their `work` scope.",
+      "acceptanceCriteria": [
+        "`harbor grant` prints the new grant ID and stores the grant.",
+        "`harbor grants` lists each grant with its status: active, expired or revoked.",
+        "`harbor revoke` marks the grant revoked and prints exactly `Future reads by this assistant are blocked.` and `Copies it already received stay with its provider and cannot be recalled.`; an unknown ID exits 1."
+      ],
+      "scopePaths": [
+        "src/cli/commands/grant.ts",
+        "src/cli/commands/grants.ts",
+        "src/cli/commands/revoke.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-grants.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Grant management commands with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q31",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q33",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Preview exactly what an assistant would receive",
+      "objective": "Before connecting an assistant, people should see the exact records it will get. No guessing, no surprises.",
+      "acceptanceCriteria": [
+        "The previewed record IDs equal the evaluator's visible set for the fixture grant.",
+        "Records outside the grant's scopes or kinds never appear in either output.",
+        "A revoked grant previews with status `revoked` and no records."
+      ],
+      "scopePaths": [
+        "src/cli/commands/preview.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-preview.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "harbor preview command with tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q02",
+        "CH-Q31",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q34",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Make time testable for expiry",
+      "objective": "Grants that expire must expire exactly when promised. An injectable clock makes every expiry rule testable without waiting, and settles the edge cases.",
+      "acceptanceCriteria": [
+        "At `now == expiresAt` the grant is expired; one millisecond earlier it is active.",
+        "No code in `src/grants/` calls `Date.now()` or `new Date()` without a clock.",
+        "Existing grant tests still pass."
+      ],
+      "scopePaths": [
+        "src/clock/**",
+        "src/grants/**",
+        "test/clock.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Injectable clock and exact expiry rule with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q31"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q35",
+      "milestone": "W3",
+      "wave": 5,
+      "status": "open",
+      "title": "Log every delivery to an assistant",
+      "objective": "People should be able to answer \"what did this assistant receive, and when?\" The log records which records went out, never the text itself.",
+      "acceptanceCriteria": [
+        "Appended entries read back in order, and filtering by `grantId` works.",
+        "The log file never contains any claim text from the fixture records (checked by a test).",
+        "A truncated final line is skipped with a warning and earlier entries still read."
+      ],
+      "scopePaths": [
+        "src/audit/**",
+        "src/index.ts",
+        "test/audit.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Append-only delivery log with tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q13"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q36",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "One projection service behind every connection",
+      "objective": "Both the HTTP and MCP connections must apply the same rules, so this builds them once. A refused client learns nothing: unknown, revoked and expired access all look the same.",
+      "acceptanceCriteria": [
+        "Refusals for an unknown, a revoked and an expired grant are byte-identical when serialized.",
+        "Out-of-scope records never appear in a served projection.",
+        "Each successful call appends exactly one delivery entry with the served record IDs, and refusals append none."
+      ],
+      "scopePaths": [
+        "src/service/**",
+        "src/index.ts",
+        "test/service.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Shared projection service with non-enumeration tests.",
+      "difficulty": "advanced",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q02",
+        "CH-Q31",
+        "CH-Q34",
+        "CH-Q35"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q37",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "Give each assistant its own access token",
+      "objective": "Each assistant gets its own secret token, so one can be cut off without touching the others. Context Harbor stores only a fingerprint of each token, never the token itself.",
+      "acceptanceCriteria": [
+        "`tokens.json` never contains the raw token (checked by a test), and its mode is `0600` on POSIX.",
+        "A valid token resolves to its grant; a modified token resolves to `null`.",
+        "Issuing a new token for a grant does not invalidate other grants' tokens."
+      ],
+      "scopePaths": [
+        "src/tokens/**",
+        "src/index.ts",
+        "test/tokens.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Hashed per-client access tokens with tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q31"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q38",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "Serve context over local HTTP, to this computer only",
+      "objective": "Any tool that can make a web request can read the context its grant allows, and nothing leaves the machine. This is the second of the two connections the 0.1 release must prove.",
+      "acceptanceCriteria": [
+        "Tests start the server on port 0 and read the projection with a valid token.",
+        "Missing, unknown and revoked tokens get byte-identical 401 responses.",
+        "A request with `Host: evil.example` is rejected, and trying to bind `0.0.0.0` throws."
+      ],
+      "scopePaths": [
+        "src/server/http/**",
+        "src/index.ts",
+        "test/http.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Localhost HTTP projection server with tests.",
+      "difficulty": "advanced",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q36",
+        "CH-Q37"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q39",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "Serve context to assistants over MCP",
+      "objective": "MCP is the plug-in standard that Claude Code, Codex, Cursor and others use to call local tools. Serving context over MCP is how those assistants read the user's context directly.",
+      "acceptanceCriteria": [
+        "An in-memory stream test completes `initialize`, `tools/list` and `tools/call`, and receives the projection.",
+        "A revoked or unknown token yields the same tool error text.",
+        "Nothing except JSON-RPC messages is written to stdout during the test."
+      ],
+      "scopePaths": [
+        "src/server/mcp/**",
+        "src/index.ts",
+        "test/mcp.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Dependency-free MCP stdio server with tests.",
+      "difficulty": "advanced",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q36",
+        "CH-Q37"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q40",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "Prove both assistants see the same context",
+      "objective": "This is the heart of the 0.1 promise: two different assistants get the identical permissioned context, and revoking one cuts it off on every connection immediately while the other keeps working.",
+      "acceptanceCriteria": [
+        "The record IDs and claim bytes served over HTTP and MCP are identical for A and B before revocation.",
+        "After A is revoked, A is refused over both HTTP and MCP without restarting either server, while B still receives the same projection over both.",
+        "The delivery log holds exactly one entry per successful read and none for refused reads."
+      ],
+      "scopePaths": [
+        "test/parity.test.ts",
+        "fixtures/parity/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Two-connection parity and revocation test.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q38",
+        "CH-Q39"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q41",
+      "milestone": "W3",
+      "wave": 6,
+      "status": "open",
+      "title": "Add `harbor serve` and `harbor token`",
+      "objective": "Connecting an assistant becomes two commands: issue a token, start the server. These are the commands the setup guides will tell people to copy.",
+      "acceptanceCriteria": [
+        "`harbor serve --http --port 0` prints the bound `127.0.0.1` address, and a request with a fresh token succeeds.",
+        "`harbor serve --mcp` answers `initialize` on stdin and stdout.",
+        "`harbor token` on an unknown grant exits 1."
+      ],
+      "scopePaths": [
+        "src/cli/commands/serve.ts",
+        "src/cli/commands/token.ts",
+        "src/cli/commands/index.ts",
+        "test/cli-serve.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "serve and token commands with tests.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q38",
+        "CH-Q39",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q42",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Export the whole archive as an open, verifiable bundle",
+      "objective": "People must be able to leave with all their data in an open format at any time. A deterministic bundle with fingerprints proves nothing was lost or changed.",
+      "acceptanceCriteria": [
+        "Exporting the same archive twice with a fixed clock gives byte-identical bundles.",
+        "The SHA-256 of every file matches the manifest.",
+        "No token or token fingerprint appears in the bundle."
+      ],
+      "scopePaths": [
+        "src/bundle/**",
+        "src/cli/commands/export.ts",
+        "src/cli/commands/index.ts",
+        "test/export.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Deterministic export bundle and command with tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q13",
+        "CH-Q31",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q43",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Restore a bundle into a clean workspace",
+      "objective": "Moving to a new machine, or recovering from a disaster, must give back exactly what was exported, and a tampered bundle must be refused.",
+      "acceptanceCriteria": [
+        "Export, reopen and export again (with a fixed clock) gives byte-identical bundles.",
+        "Changing one byte in `records.json` makes `reopen` fail, naming that file, and writes nothing.",
+        "Reopening into a non-empty archive exits 1 without changes."
+      ],
+      "scopePaths": [
+        "src/bundle/**",
+        "src/cli/commands/reopen.ts",
+        "src/cli/commands/index.ts",
+        "test/reopen.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Verified bundle restore with tests.",
+      "difficulty": "intermediate",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q42"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q44",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Spot records whose source file changed",
+      "objective": "When a source file changes, the facts taken from it may be out of date. This flags them honestly, without guessing the new truth and without reading any file the user did not import.",
+      "acceptanceCriteria": [
+        "`harbor check <file>` on a named fixture file reports its records `fresh`; after the file is edited they are reported `changed`, and after it is deleted, `missing`.",
+        "A named path that is a directory is rejected without listing or reading anything inside it.",
+        "A record whose `sourceRef` points to a file that was not named (for example from a restored bundle) is reported `not checked`, and a test proves that file is never opened; a named path that is a symbolic link is rejected without being followed.",
+        "Stored claims are byte-identical before and after the check."
+      ],
+      "scopePaths": [
+        "src/staleness/**",
+        "src/cli/commands/check.ts",
+        "src/cli/commands/index.ts",
+        "test/staleness.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Source staleness check and command with tests.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q18",
+        "CH-Q24"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q45",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Test the whole 0.1 journey end to end",
+      "objective": "One test walks the full user journey through the real built command. It is the proof that version 0.1 delivers what the project promises.",
+      "acceptanceCriteria": [
+        "The test passes on a clean checkout with `npm test`.",
+        "Every step asserts its observable result: counts, record IDs, refusal bodies and the delivery log.",
+        "The test leaves nothing outside its temporary directory."
+      ],
+      "scopePaths": [
+        "test/e2e-v01.test.ts",
+        "fixtures/e2e/**"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "End-to-end 0.1 journey test.",
+      "difficulty": "advanced",
+      "size": "M",
+      "dependsOn": [
+        "CH-Q25",
+        "CH-Q27",
+        "CH-Q28",
+        "CH-Q32",
+        "CH-Q40",
+        "CH-Q41"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q46",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Write the 60-second quickstart",
+      "objective": "A newcomer should connect their first assistant in about a minute. A quickstart that only uses commands proven by the end-to-end test keeps that promise honest.",
+      "acceptanceCriteria": [
+        "Every shell command in the quickstart appears in the end-to-end test.",
+        "The document explains in one sentence what revocation can and cannot do.",
+        "`node scripts/validate-repo.mjs` passes."
+      ],
+      "scopePaths": [
+        "docs/quickstart.md"
+      ],
+      "testCommand": "node scripts/validate-repo.mjs",
+      "expectedDeliverable": "docs/quickstart.md.",
+      "difficulty": "beginner",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q45"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q47",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Measure how fast context is served",
+      "objective": "The 12-month goal is answers in under 50 milliseconds. Measuring now, with a reproducible synthetic archive, shows where the project stands and catches slowdowns early.",
+      "acceptanceCriteria": [
+        "`node bench/projection.bench.mjs --records 1000` prints JSON with `p50Ms` and `p95Ms`.",
+        "The same seed gives the same archive on every run.",
+        "The document states the machine, Node version and date of the recorded run."
+      ],
+      "scopePaths": [
+        "bench/**",
+        "docs/benchmarks/**"
+      ],
+      "testCommand": "npm run build && node bench/projection.bench.mjs --records 1000",
+      "expectedDeliverable": "Projection latency benchmark and recorded results.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q36",
+        "CH-Q17"
+      ],
+      "goodFirstIssue": false
+    },
+    {
+      "id": "CH-Q48",
+      "milestone": "W3",
+      "wave": 7,
+      "status": "open",
+      "title": "Package version 0.1.0 for release",
+      "objective": "Installing must give people exactly the tool and nothing else: no tests, fixtures or anyone's data. This prepares the package and the change log for the first public release.",
+      "acceptanceCriteria": [
+        "The packed file list contains `dist/src/cli/main.js` and `LICENSE`.",
+        "The packed list contains nothing under `test/`, `fixtures/` or `bench/`, and no `archive.json`.",
+        "`CHANGELOG.md` lists the 0.1.0 features with links to their pull requests."
+      ],
+      "scopePaths": [
+        "package.json",
+        "CHANGELOG.md",
+        "test/package.test.ts"
+      ],
+      "testCommand": "npm run typecheck && npm test",
+      "expectedDeliverable": "Release-ready package configuration and changelog.",
+      "difficulty": "intermediate",
+      "size": "S",
+      "dependsOn": [
+        "CH-Q45"
+      ],
+      "goodFirstIssue": false
     }
   ]
 }

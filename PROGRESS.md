@@ -13,6 +13,12 @@ Current status of Context Harbor (`thepianistdirector/context-harbor`).
   - Published two-assistant walkthrough spec (`docs/spec/context-model.md`) and `.github/workflows/review-bound.yml`.
   - Unlocks `CH-Q02` and `CH-Q03`.
 
+## 2026-12-08 — Quarter planned and published
+
+- The next three months (2026-12-08 → 2027-03-07) are planned as 7 waves and 40 quests ending in version 0.1 (see [`ROADMAP.md`](ROADMAP.md)). All of them are published on Tanduna and listed in [`tanduna/quests.json`](tanduna/quests.json).
+- The old quests `CH-Q04`–`CH-Q09` were split into smaller quests sized for one agent run (`superseded`), and `CH-Q10` is deferred to Q3.
+- Project images (cover plus three illustrations) were generated with Codex and saved in `docs/assets/`; see [`docs/assets/IMAGES.md`](docs/assets/IMAGES.md).
+
 ## Next Up (open to contributors)
 
-The maintainer has paused building after the foundation; every remaining quest is open in [`tanduna/quests.json`](tanduna/quests.json) and on GitHub issues. Critical path to the v0.1 two-assistant proof: `CH-Q02` (evaluator) → `CH-Q04` (archive + importer) → `CH-Q05`/`CH-Q06` (CLI flows, export/reopen) → `CH-Q08` (HTTP + MCP servers). Unreviewed maintainer drafts of these exist on branches `task/T3`, `task/T4`, `task/T5` and `task/T6` and may be used as a starting point; they are not merged or reviewed.
+The critical path to v0.1 is the evaluator (`CH-Q02`), then the archive (`CH-Q13`), the import core (`CH-Q18`), the `harbor` command (`CH-Q24`), grants (`CH-Q31`), the projection service (`CH-Q36`), the MCP and HTTP servers (`CH-Q38`, `CH-Q39`) and the end-to-end journey (`CH-Q45`). Unreviewed maintainer drafts on branches `task/T3`–`task/T6` predate this plan. They may be read for ideas but are not a base.
