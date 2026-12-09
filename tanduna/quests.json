@@ -775,7 +775,7 @@
       "wave": 3,
       "status": "open",
       "title": "Forget a record, honestly",
-      "objective": "Deleting must really remove the content from the user's disk, and the tool must say plainly what deletion cannot do: copies already sent to an AI provider stay with that provider.",
+      "objective": "Forgetting must really remove the record's content from the archive on the user's disk, and the tool must say plainly what deletion cannot do: copies already sent to an AI provider stay with that provider.",
       "acceptanceCriteria": [
         "After `forget`, the forgotten record's claim, original claim and correction history are gone from `archive.json`, while another record from a different source with identical claim text is still stored unchanged.",
         "The record no longer appears in `harbor inspect`, and `harbor import` of the same source file creates it again as a record.",
@@ -795,7 +795,8 @@
         "CH-Q24",
         "CH-Q13",
         "CH-Q25",
-        "CH-Q26"
+        "CH-Q26",
+        "CH-Q49"
       ],
       "goodFirstIssue": false
     },
@@ -1267,7 +1268,8 @@
         "CH-Q28",
         "CH-Q32",
         "CH-Q40",
-        "CH-Q41"
+        "CH-Q41",
+        "CH-Q33"
       ],
       "goodFirstIssue": false
     },
