@@ -15,10 +15,10 @@ Current status of Context Harbor (`thepianistdirector/context-harbor`).
 
 ## 2026-12-08 — Quarter planned and published
 
-- The next three months (2026-12-08 → 2027-03-01) are planned as 6 two-week waves and 58 quests ending in version 0.1 (see [`ROADMAP.md`](ROADMAP.md), [`tanduna/quests.json`](tanduna/quests.json) and [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)). All 58 are published on Tanduna: `CH-Q02`, `CH-Q03`, `CH-Q11` and `CH-Q12` in an earlier plan, and the other 54 in the quarter plan (approved 2026-12-08 after a passed review). The roadmap page lists the six waves under "Next waves".
+- The next three months (2026-12-08 → 2027-03-01) are planned as 6 two-week waves and 58 quests ending in version 0.1 (see [`ROADMAP.md`](ROADMAP.md), [`tanduna/quests.json`](tanduna/quests.json) and [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json)). All 58 are published on Tanduna: `CH-Q02`, `CH-Q03`, `CH-Q11` and `CH-Q12` in an earlier plan, and the other 54 in the quarter plan (approved 2026-12-08 after a passed review). The six waves and their quests are in [`tanduna/quarter-plan.json`](tanduna/quarter-plan.json) and on the [Tanduna roadmap](https://tanduna.com/projects/context-harbor/roadmap).
 - The Tanduna roadmap page is generated from [`tanduna/roadmap.json`](tanduna/roadmap.json).
 - The old quests `CH-Q04`–`CH-Q09` were split into smaller quests sized for one agent run (`superseded`). `CH-Q10` is back in wave 6 as the first piece of the Adapter Conformance Kit.
-- Project images (cover plus three illustrations) were generated with Codex and saved in `docs/assets/tanduna/` with [`images.json`](docs/assets/tanduna/images.json); see [`IMAGES.md`](docs/assets/tanduna/IMAGES.md).
+- Project images (cover plus three illustrations) were generated with Codex and saved in `docs/assets/tanduna/` with [`images.json`](docs/assets/tanduna/images.json); see [`IMAGES.md`](docs/assets/tanduna/IMAGES.md). All four are on the Tanduna project page, cover first (2026-12-09).
 
 ## Next Up (open to contributors)
 
