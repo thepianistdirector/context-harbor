@@ -1,0 +1,3 @@
+kite: subject is required
+record 2: provenance.actor is required
+record 3: scopes must contain a scope
