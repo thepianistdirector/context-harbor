@@ -97,6 +97,39 @@ if (existsSync(resolve(root, "tanduna/quests.json"))) {
         );
       }
     }
+    const plan = JSON.parse(readFileSync(resolve(root, "tanduna/quarter-plan.json"), "utf8"));
+    const scheduled = plan.waves.flatMap(w => w.quests);
+    const tasks = new Set();
+    const graph = new Map();
+    for (const q of data.quests) {
+      check(q.taskId && !tasks.has(q.taskId), `Missing or duplicate task ID on ${q.id}`);
+      tasks.add(q.taskId);
+      check(q.firstStep?.trim() && q.excluded?.length && q.revisionHash, `Incomplete brief for ${q.id}`);
+      check(plan.waves.find(w => w.wave === q.wave)?.quests.includes(q.id), `Wrong wave for ${q.id}`);
+      graph.set(q.id, [...q.dependsOn, ...q.reviewPrerequisites]);
+    }
+    check(scheduled.length === ids.size && new Set(scheduled).size === ids.size,
+      "Each active quest must appear once in the quarter plan");
+    for (const [old, entry] of Object.entries(plan.replacements)) {
+      check(!ids.has(old) && ids.has(entry.supersededBy), `Invalid replacement for ${old}`);
+      check(entry.taskId && !tasks.has(entry.taskId), `Duplicate replacement task for ${old}`);
+      tasks.add(entry.taskId);
+    }
+    const visiting = new Set();
+    const visited = new Set();
+    function visit(id) {
+      if (visited.has(id)) return;
+      if (visiting.has(id)) return errors.push(`Dependency cycle at ${id}`);
+      visiting.add(id);
+      for (const dep of graph.get(id)) {
+        if (!ids.has(dep)) errors.push(`Unknown prerequisite ${dep} on ${id}`);
+        else visit(dep);
+      }
+      visiting.delete(id);
+      visited.add(id);
+    }
+    for (const id of ids) visit(id);
+
     for (const q of data.quests ?? []) {
       for (const dep of q.dependsOn ?? []) {
         check(ids.has(dep), `Quest ${q.id} dependsOn unknown quest id '${dep}'`);

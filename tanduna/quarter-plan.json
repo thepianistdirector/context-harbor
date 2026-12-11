@@ -1,411 +1,340 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "quarter": "Q1 · Dec 2026–Feb 2027",
   "start": "2026-12-08",
   "end": "2027-03-01",
-  "note": "Target grouping for the quarter. The 54 quarter quests are published on Tanduna in plan tpub_4a922baa749a21a0876ddc8a1dfc4313 (poll prp_c7daf5d057a941aa98b478a96e630fd4, approved 2026-12-08); CH-Q02, CH-Q03, CH-Q11 and CH-Q12 were published earlier in tpub_c8496089b2ff377f456b838b2cb57d64 and are not duplicated. Order within a wave is the suggested working order.",
+  "asOf": "2026-12-11",
   "waves": [
     {
       "wave": 1,
-      "name": "Wave 1 · Dec 8–21: A safe home on disk",
       "start": "2026-12-08",
       "end": "2026-12-21",
-      "outcome": "Your context is saved in one folder on your own computer, safely, with stable IDs, a documented format and a way to check it is intact.",
+      "name": "Recover the local project",
+      "outcome": "Interrupt a write and reopen the same records. Add a hidden contradiction and compare client bytes.",
       "quests": [
-        {
-          "id": "CH-Q02",
-          "taskId": "tsk_7ded0b8577fd03d3ca1a407c88badea9",
-          "tanduna": "published",
-          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
-        },
-        {
-          "id": "CH-Q03",
-          "taskId": "tsk_1fd7e9588074fd4f6c5884cafd05ca1a",
-          "tanduna": "published",
-          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
-        },
-        {
-          "id": "CH-Q11",
-          "taskId": "tsk_445ae28829618face2bb99c4b187dad0",
-          "tanduna": "published",
-          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
-        },
-        {
-          "id": "CH-Q12",
-          "taskId": "tsk_7095a6095916c1f100013e0f356a5beb",
-          "tanduna": "published",
-          "publicationId": "tpub_c8496089b2ff377f456b838b2cb57d64"
-        },
-        {
-          "id": "CH-Q13",
-          "taskId": "tsk_c10cf3cb10be8559cab872c605792943",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q14",
-          "taskId": "tsk_059f625beb1e4d088db536a027a379e7",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q15",
-          "taskId": "tsk_1755dc20b644fec6e1d0d7cb85466445",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q16",
-          "taskId": "tsk_ef84118e9908c19ba3b8057585d7603a",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q17",
-          "taskId": "tsk_ac3cffd4716b0cf5e304ded34563aa98",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q49",
-          "taskId": "tsk_cd13c138b6648f5cfd88574b79799490",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q50",
-          "taskId": "tsk_ed8dafdea66fb3ded9196480b616c3a6",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q51",
-          "taskId": "tsk_9104f9fb60b9c513b1997875ba0ba308",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q52",
-          "taskId": "tsk_c19dafd1452da647616430dd0eb91e13",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q66",
+        "CH-Q67",
+        "CH-Q68",
+        "CH-Q12",
+        "CH-Q69"
       ]
     },
     {
       "wave": 2,
-      "name": "Wave 2 · Dec 22–Jan 4: Bring in only the files you choose",
       "start": "2026-12-22",
       "end": "2027-01-04",
-      "outcome": "You can import the Markdown, JSON, text and agent-instruction files you name; every record points to its exact source, and a bad file never damages what is stored.",
+      "name": "Choose a source",
+      "outcome": "Preview one rule from a named file. Reject a broken batch and prove the archive did not change.",
       "quests": [
-        {
-          "id": "CH-Q18",
-          "taskId": "tsk_03f29bbe2051e0bef5de506bdca2dd34",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q19",
-          "taskId": "tsk_2c1ead48e3adf4cb210e4079b63147fc",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q20",
-          "taskId": "tsk_580598256b511d28db24145cff1fa11c",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q21",
-          "taskId": "tsk_82460643a2f3af7d4dbac85cec7ff106",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q22",
-          "taskId": "tsk_129dc8027637a76c35bb2bdcfc16fcbc",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q23",
-          "taskId": "tsk_b724ab1306f4ef6c7c5e0a7c586d4883",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q53",
-          "taskId": "tsk_56184551eb40622e69e2b765063d3e8f",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q54",
-          "taskId": "tsk_4fc4a09ba4c5508ce5c23c94aa5a2d2d",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q55",
-          "taskId": "tsk_bda8ccdc3bda81e1f11d494dfff20d19",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q70",
+        "CH-Q71",
+        "CH-Q72"
       ]
     },
     {
       "wave": 3,
-      "name": "Wave 3 · Jan 5–18: See and fix what it knows",
       "start": "2027-01-05",
       "end": "2027-01-18",
-      "outcome": "From the terminal you can see what is stored, compare conflicting sources, correct a record without losing the original and delete honestly.",
+      "name": "Resolve a disagreement",
+      "outcome": "Show two sourced claims side by side. Correct one, inspect the original and forget the other.",
       "quests": [
-        {
-          "id": "CH-Q24",
-          "taskId": "tsk_1f9f1c500656b6db33348200181abe68",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q25",
-          "taskId": "tsk_523f0a9f5fc18a9d460e468d6595b609",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q26",
-          "taskId": "tsk_a9aa511dfe9d1bd37688f12643bc0b13",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q27",
-          "taskId": "tsk_3c2a3892990cb2de2e612a86d2c0e9cf",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q28",
-          "taskId": "tsk_7cb0e6c8bcd6916f130fc46e7133e645",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q29",
-          "taskId": "tsk_0faba40e908db40204347620d4ad189d",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q30",
-          "taskId": "tsk_7d51ea5d235d3c17bf281c61baac9e83",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q56",
-          "taskId": "tsk_18db529bfada4e76475b657b5bb9d081",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q57",
-          "taskId": "tsk_ed61d9dbf2beead5934d6da62f9af405",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q73",
+        "CH-Q74",
+        "CH-Q75",
+        "CH-Q76",
+        "CH-Q88",
+        "CH-Q89",
+        "CH-Q90",
+        "CH-Q91"
       ]
     },
     {
       "wave": 4,
-      "name": "Wave 4 · Jan 19–Feb 1: Decide who sees what",
       "start": "2027-01-19",
       "end": "2027-02-01",
-      "outcome": "You can give each assistant its own grant, preview and explain exactly what it would receive, let it expire or revoke it, and see every delivery.",
+      "name": "Rehearse the handoff",
+      "outcome": "Compare the exact preview with the chosen scope. Restore a separate owner backup in a clean folder.",
       "quests": [
-        {
-          "id": "CH-Q31",
-          "taskId": "tsk_e5952a81e0d259073dbcaaf86b852764",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q32",
-          "taskId": "tsk_732372c4f03ebba0347410954247085b",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q33",
-          "taskId": "tsk_6c268de4ad67d181cdb6a7c89fff093b",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q34",
-          "taskId": "tsk_0e48049fdbe713f133b7845fb0b610fd",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q35",
-          "taskId": "tsk_79636332d228e731efbfbb668bfd41e8",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q58",
-          "taskId": "tsk_396e0ae028a2a0d6ea4e0803a1c8f7f9",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q59",
-          "taskId": "tsk_76f1bdb89fd00629aab381d7abbc49b1",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q60",
-          "taskId": "tsk_b28f82c2b86de97cd145ab972f00a9df",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q61",
-          "taskId": "tsk_612dce69de534c1f6c137f88a92f1926",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q77",
+        "CH-Q78",
+        "CH-Q79",
+        "CH-Q85",
+        "CH-Q92",
+        "CH-Q94"
       ]
     },
     {
       "wave": 5,
-      "name": "Wave 5 · Feb 2–15: Two assistants, one context",
       "start": "2027-02-02",
       "end": "2027-02-15",
-      "outcome": "Two different assistants, one over MCP and one over local HTTP, receive the same permitted context, and revoking one cuts it off everywhere while the other keeps working.",
+      "name": "Switch assistants",
+      "outcome": "Read the same rule via HTTP and MCP. Revoke A, retry both transports and keep B working.",
       "quests": [
-        {
-          "id": "CH-Q36",
-          "taskId": "tsk_ddeba4efa26f4441e3316fc56e062266",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q37",
-          "taskId": "tsk_7901e99f0a0544bc8cd0639e969682dd",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q38",
-          "taskId": "tsk_900aa6c13a68020e26f3b2b325f60a17",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q39",
-          "taskId": "tsk_b1afe59b6772af6b1801c32242dfb7f5",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q40",
-          "taskId": "tsk_4fb01527dc32317228f88a2c410fc4dd",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q41",
-          "taskId": "tsk_89f2e10e8b89b7edfad2f68ca7f70dd1",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q62",
-          "taskId": "tsk_15a639f07c55b7aa70010a84ea6b7f98",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q63",
-          "taskId": "tsk_746755601a50051a6ecf402014f074c4",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q64",
-          "taskId": "tsk_1342ccda6d66a48abceadc9080feef04",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q80",
+        "CH-Q81",
+        "CH-Q82",
+        "CH-Q93",
+        "CH-Q95",
+        "CH-Q96",
+        "CH-Q97",
+        "CH-Q98",
+        "CH-Q99",
+        "CH-Q100",
+        "CH-Q101"
       ]
     },
     {
       "wave": 6,
-      "name": "Wave 6 · Feb 16–Mar 1: Version 0.1 for strangers",
       "start": "2027-02-16",
       "end": "2027-03-01",
-      "outcome": "A newcomer can install version 0.1, connect an assistant in about a minute, export and restore an archive, check for stale sources and trust community importers.",
+      "name": "Repeat from a clean checkout",
+      "outcome": "Run the two-client journey from the package, verify the logs and round-trip a signed project pack.",
       "quests": [
-        {
-          "id": "CH-Q10",
-          "taskId": "tsk_ddc9e1ce826dd3126424a017ecdd7c5c",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q42",
-          "taskId": "tsk_c4eabfb3ac304791fa208727ca44ab39",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q43",
-          "taskId": "tsk_85275667c93b8f4973856f692cbd5e72",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q44",
-          "taskId": "tsk_3a3cff6b8c23dd82e46b1edfca07545c",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q45",
-          "taskId": "tsk_3630b1fc4b99ad497b2bf925034946b6",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q46",
-          "taskId": "tsk_be6ea184e47d86d556a41daadabe720b",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q47",
-          "taskId": "tsk_51941370a0cb8ccd6c807fa5915b99f9",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q65",
-          "taskId": "tsk_f12babc9f077ad51f78608acde682417",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        },
-        {
-          "id": "CH-Q48",
-          "taskId": "tsk_13c6edb555a47bb0b13df97d96d7112a",
-          "tanduna": "published",
-          "publicationId": "tpub_4a922baa749a21a0876ddc8a1dfc4313"
-        }
+        "CH-Q83",
+        "CH-Q84",
+        "CH-Q86",
+        "CH-Q87",
+        "CH-Q102",
+        "CH-Q103",
+        "CH-Q104",
+        "CH-Q105",
+        "CH-Q106",
+        "CH-Q107",
+        "CH-Q108",
+        "CH-Q109",
+        "CH-Q110",
+        "CH-Q111"
       ]
     }
-  ]
+  ],
+  "replacements": {
+    "CH-Q02": {
+      "taskId": "tsk_7ded0b8577fd03d3ca1a407c88badea9",
+      "supersededBy": "CH-Q68"
+    },
+    "CH-Q03": {
+      "taskId": "tsk_1fd7e9588074fd4f6c5884cafd05ca1a",
+      "supersededBy": "CH-Q67"
+    },
+    "CH-Q10": {
+      "taskId": "tsk_ddc9e1ce826dd3126424a017ecdd7c5c",
+      "supersededBy": "CH-Q72"
+    },
+    "CH-Q11": {
+      "taskId": "tsk_445ae28829618face2bb99c4b187dad0",
+      "supersededBy": "CH-Q83"
+    },
+    "CH-Q13": {
+      "taskId": "tsk_c10cf3cb10be8559cab872c605792943",
+      "supersededBy": "CH-Q66"
+    },
+    "CH-Q14": {
+      "taskId": "tsk_059f625beb1e4d088db536a027a379e7",
+      "supersededBy": "CH-Q66"
+    },
+    "CH-Q15": {
+      "taskId": "tsk_1755dc20b644fec6e1d0d7cb85466445",
+      "supersededBy": "CH-Q66"
+    },
+    "CH-Q16": {
+      "taskId": "tsk_ef84118e9908c19ba3b8057585d7603a",
+      "supersededBy": "CH-Q69"
+    },
+    "CH-Q17": {
+      "taskId": "tsk_ac3cffd4716b0cf5e304ded34563aa98",
+      "supersededBy": "CH-Q68"
+    },
+    "CH-Q18": {
+      "taskId": "tsk_03f29bbe2051e0bef5de506bdca2dd34",
+      "supersededBy": "CH-Q69"
+    },
+    "CH-Q19": {
+      "taskId": "tsk_2c1ead48e3adf4cb210e4079b63147fc",
+      "supersededBy": "CH-Q70"
+    },
+    "CH-Q20": {
+      "taskId": "tsk_580598256b511d28db24145cff1fa11c",
+      "supersededBy": "CH-Q70"
+    },
+    "CH-Q21": {
+      "taskId": "tsk_82460643a2f3af7d4dbac85cec7ff106",
+      "supersededBy": "CH-Q70"
+    },
+    "CH-Q22": {
+      "taskId": "tsk_129dc8027637a76c35bb2bdcfc16fcbc",
+      "supersededBy": "CH-Q71"
+    },
+    "CH-Q23": {
+      "taskId": "tsk_b724ab1306f4ef6c7c5e0a7c586d4883",
+      "supersededBy": "CH-Q69"
+    },
+    "CH-Q24": {
+      "taskId": "tsk_1f9f1c500656b6db33348200181abe68",
+      "supersededBy": "CH-Q73"
+    },
+    "CH-Q25": {
+      "taskId": "tsk_523f0a9f5fc18a9d460e468d6595b609",
+      "supersededBy": "CH-Q73"
+    },
+    "CH-Q26": {
+      "taskId": "tsk_a9aa511dfe9d1bd37688f12643bc0b13",
+      "supersededBy": "CH-Q73"
+    },
+    "CH-Q27": {
+      "taskId": "tsk_3c2a3892990cb2de2e612a86d2c0e9cf",
+      "supersededBy": "CH-Q74"
+    },
+    "CH-Q28": {
+      "taskId": "tsk_7cb0e6c8bcd6916f130fc46e7133e645",
+      "supersededBy": "CH-Q75"
+    },
+    "CH-Q29": {
+      "taskId": "tsk_0faba40e908db40204347620d4ad189d",
+      "supersededBy": "CH-Q76"
+    },
+    "CH-Q30": {
+      "taskId": "tsk_7d51ea5d235d3c17bf281c61baac9e83",
+      "supersededBy": "CH-Q76"
+    },
+    "CH-Q31": {
+      "taskId": "tsk_e5952a81e0d259073dbcaaf86b852764",
+      "supersededBy": "CH-Q77"
+    },
+    "CH-Q32": {
+      "taskId": "tsk_732372c4f03ebba0347410954247085b",
+      "supersededBy": "CH-Q77"
+    },
+    "CH-Q33": {
+      "taskId": "tsk_6c268de4ad67d181cdb6a7c89fff093b",
+      "supersededBy": "CH-Q78"
+    },
+    "CH-Q34": {
+      "taskId": "tsk_0e48049fdbe713f133b7845fb0b610fd",
+      "supersededBy": "CH-Q77"
+    },
+    "CH-Q35": {
+      "taskId": "tsk_79636332d228e731efbfbb668bfd41e8",
+      "supersededBy": "CH-Q79"
+    },
+    "CH-Q36": {
+      "taskId": "tsk_ddeba4efa26f4441e3316fc56e062266",
+      "supersededBy": "CH-Q80"
+    },
+    "CH-Q37": {
+      "taskId": "tsk_7901e99f0a0544bc8cd0639e969682dd",
+      "supersededBy": "CH-Q80"
+    },
+    "CH-Q38": {
+      "taskId": "tsk_900aa6c13a68020e26f3b2b325f60a17",
+      "supersededBy": "CH-Q81"
+    },
+    "CH-Q39": {
+      "taskId": "tsk_b1afe59b6772af6b1801c32242dfb7f5",
+      "supersededBy": "CH-Q82"
+    },
+    "CH-Q40": {
+      "taskId": "tsk_4fb01527dc32317228f88a2c410fc4dd",
+      "supersededBy": "CH-Q84"
+    },
+    "CH-Q41": {
+      "taskId": "tsk_89f2e10e8b89b7edfad2f68ca7f70dd1",
+      "supersededBy": "CH-Q82"
+    },
+    "CH-Q42": {
+      "taskId": "tsk_c4eabfb3ac304791fa208727ca44ab39",
+      "supersededBy": "CH-Q85"
+    },
+    "CH-Q43": {
+      "taskId": "tsk_85275667c93b8f4973856f692cbd5e72",
+      "supersededBy": "CH-Q85"
+    },
+    "CH-Q44": {
+      "taskId": "tsk_3a3cff6b8c23dd82e46b1edfca07545c",
+      "supersededBy": "CH-Q76"
+    },
+    "CH-Q45": {
+      "taskId": "tsk_3630b1fc4b99ad497b2bf925034946b6",
+      "supersededBy": "CH-Q84"
+    },
+    "CH-Q46": {
+      "taskId": "tsk_be6ea184e47d86d556a41daadabe720b",
+      "supersededBy": "CH-Q83"
+    },
+    "CH-Q47": {
+      "taskId": "tsk_51941370a0cb8ccd6c807fa5915b99f9",
+      "supersededBy": "CH-Q86"
+    },
+    "CH-Q48": {
+      "taskId": "tsk_13c6edb555a47bb0b13df97d96d7112a",
+      "supersededBy": "CH-Q87"
+    },
+    "CH-Q49": {
+      "taskId": "tsk_cd13c138b6648f5cfd88574b79799490",
+      "supersededBy": "CH-Q67"
+    },
+    "CH-Q50": {
+      "taskId": "tsk_ed8dafdea66fb3ded9196480b616c3a6",
+      "supersededBy": "CH-Q67"
+    },
+    "CH-Q51": {
+      "taskId": "tsk_9104f9fb60b9c513b1997875ba0ba308",
+      "supersededBy": "CH-Q66"
+    },
+    "CH-Q52": {
+      "taskId": "tsk_c19dafd1452da647616430dd0eb91e13",
+      "supersededBy": "CH-Q66"
+    },
+    "CH-Q53": {
+      "taskId": "tsk_56184551eb40622e69e2b765063d3e8f",
+      "supersededBy": "CH-Q71"
+    },
+    "CH-Q54": {
+      "taskId": "tsk_4fc4a09ba4c5508ce5c23c94aa5a2d2d",
+      "supersededBy": "CH-Q72"
+    },
+    "CH-Q55": {
+      "taskId": "tsk_bda8ccdc3bda81e1f11d494dfff20d19",
+      "supersededBy": "CH-Q72"
+    },
+    "CH-Q56": {
+      "taskId": "tsk_18db529bfada4e76475b657b5bb9d081",
+      "supersededBy": "CH-Q74"
+    },
+    "CH-Q57": {
+      "taskId": "tsk_ed61d9dbf2beead5934d6da62f9af405",
+      "supersededBy": "CH-Q73"
+    },
+    "CH-Q58": {
+      "taskId": "tsk_396e0ae028a2a0d6ea4e0803a1c8f7f9",
+      "supersededBy": "CH-Q79"
+    },
+    "CH-Q59": {
+      "taskId": "tsk_76f1bdb89fd00629aab381d7abbc49b1",
+      "supersededBy": "CH-Q78"
+    },
+    "CH-Q60": {
+      "taskId": "tsk_b28f82c2b86de97cd145ab972f00a9df",
+      "supersededBy": "CH-Q77"
+    },
+    "CH-Q61": {
+      "taskId": "tsk_612dce69de534c1f6c137f88a92f1926",
+      "supersededBy": "CH-Q80"
+    },
+    "CH-Q62": {
+      "taskId": "tsk_15a639f07c55b7aa70010a84ea6b7f98",
+      "supersededBy": "CH-Q83"
+    },
+    "CH-Q63": {
+      "taskId": "tsk_746755601a50051a6ecf402014f074c4",
+      "supersededBy": "CH-Q81"
+    },
+    "CH-Q64": {
+      "taskId": "tsk_1342ccda6d66a48abceadc9080feef04",
+      "supersededBy": "CH-Q82"
+    },
+    "CH-Q65": {
+      "taskId": "tsk_f12babc9f077ad51f78608acde682417",
+      "supersededBy": "CH-Q83"
+    }
+  }
 }
