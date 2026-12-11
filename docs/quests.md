@@ -101,4 +101,3 @@ Quest | Needs | Also wait for | First check
 [CH-Q109](https://tanduna.com/projects/context-harbor/quests/tsk_e94fd58691ad67c748697160055e854c) | 85, 101, 75 | — | Change one byte of a signed project pack. Refuse import before writing.
 [CH-Q110](https://tanduna.com/projects/context-harbor/quests/tsk_727a04031d1b11e558aac6baa07eba62) | 99, 100 | — | Fail a push to a temporary local Git remote. Compare the local archive hash.
 [CH-Q111](https://tanduna.com/projects/context-harbor/quests/tsk_ca067f55baf2a4e160c692f3f8204107) | 80, 77 | 75 | Add a personal record beside a team one. Compare team-only responses byte for byte.
-
