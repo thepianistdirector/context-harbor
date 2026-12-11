@@ -4,6 +4,22 @@
 
 Snapshot on 11 December 2026. Each ID opens the published brief. The [catalog](../tanduna/quests.json) preserves its acceptance checks, permitted paths, exclusions, proof commands and base. Use the first check below to reproduce a failure, then verify **every** criterion. Work only inside the listed paths with synthetic data, no network or secrets. An empty prerequisite list still requires a fresh claim check.
 
+## Earlier GitHub issues
+
+The [issue list](https://github.com/thepianistdirector/context-harbor/issues) still includes launch scopes. Preserve their discussion. Check the current IDs below before starting a second implementation. The [original catalog](../tanduna/history/quests-dec08.json) records the first split and the [replacement map](../tanduna/quarter-plan.json) records the second.
+
+Issue | Earlier scope | Current checks
+---|---|---
+Issue #1 | Launch plan | Use the six demos and the separate safety review
+Issue #3, #11 | Q03, Q02 | Q67, Q68 respectively
+Issue #4, #5 | Q07, Q09 | Q76 covers both formatting and drift
+Issue #6, #7 | Q10, Q11 | Q72 for importers, Q83 for setup, Q106 for bridge checks
+Issue #8 | Q12 | Same ID, use revision 3 and check the draft
+Issue #12 | Q04 | Q66, Q69, Q73
+Issue #13 | Q05 | Q73, Q74, Q77
+Issue #14 | Q06 | Q85 for the owner bundle
+Issue #15 | Q08 | Q80, Q81, Q82, Q84
+
 ## Review holds
 
 The **Needs** column preserves published edges. **Also wait for** adds local review prerequisites pending reconciliation on Tanduna. Never bypass an earlier dependency or edit a protected path.

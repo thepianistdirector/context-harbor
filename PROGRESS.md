@@ -6,6 +6,15 @@
 
 [The queue](docs/quests.md) supersedes the scheduling advice below. CH-Q12, CH-Q66 and CH-Q68 were unclaimed and ready at observation. All other active quests had prerequisites. No live completion was recorded. Check Tanduna again before work. A planning review only approves a brief.
 
+## Draft experiments on 11 December
+
+These PRs are independent GitHub proposals. None reserves or completes a quest. The model and claim requirements remain unresolved. Check the current head, CI and review records before relying on a draft.
+
+- [#21 · CH-Q68](https://github.com/thepianistdirector/context-harbor/pull/21) filters records before detecting conflicts and keeps the owner audit separate.
+- [#22 · Local handoff](https://github.com/thepianistdirector/context-harbor/pull/22) builds on #21. Two synthetic clients apply the same rule. This is a file and process rehearsal for the later transport tests.
+- [#23 · CH-Q66](https://github.com/thepianistdirector/context-harbor/pull/23) tests local persistence, locking, format checks and validation errors.
+- [#24 · CH-Q12](https://github.com/thepianistdirector/context-harbor/pull/24) proposes the threat table from its earlier pinned base.
+
 ## Historical notes
 
 The following entries record earlier publications. Their availability statements are historical. [Original contracts](TASKS.md), [machine-readable contracts](task-contracts.json) and [launch plan](project-plan.json) predate the current queue.

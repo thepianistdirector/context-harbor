@@ -4,7 +4,9 @@ Switch coding assistants without pasting a private conversation. Take one projec
 
 **Try today** · Validate a synthetic record on your machine. The TypeScript model and validators are on main. The local archive, command-line tool and assistant connections are planned. No account, chat export or API key is needed for this example.
 
-**First contribution** · [CH-Q12](https://tanduna.com/projects/context-harbor/quests/tsk_7095a6095916c1f100013e0f356a5beb) asks what happens when a client retries a revoked grant. Start with one row mapping that risk to a test. [Check the brief and claim first](CONTRIBUTING.md).
+**Try the draft** · [Run the two-client demo](https://github.com/thepianistdirector/context-harbor/blob/f767ab3c09536b33273a49789b3531b7e9a95135/docs/handoff.md) on the [demo branch](https://github.com/thepianistdirector/context-harbor/tree/feat/one-rule-handoff). Select two or four spaces, inspect the exact export, then revoke one client. Both clients are local test programs.
+
+**First contribution** · Review [the CH-Q12 threat table](https://github.com/thepianistdirector/context-harbor/pull/24). Try to find a case where a cached copy could be mistaken for a fresh read. Suggest a check that tells them apart. [Check the brief and claim before coding](CONTRIBUTING.md).
 
 ## Try one convention
 
