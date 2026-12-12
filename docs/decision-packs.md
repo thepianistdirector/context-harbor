@@ -33,3 +33,32 @@ The second reader prints a summary to stderr and returns the complete selection 
 - Only permitted, explicitly selected sourced decisions cross this boundary. The owner must check each field for sensitive text or identifying source paths. A translation is omitted if the original wording changes. Author-supplied translations may still be wrong.
 - A digest pins the reviewed bytes. A recipient needs a trusted copy of that digest. It provides no signature or confidentiality. Previously exported files remain readable after revocation.
 - Use regular UTF-8 files up to 1 MiB on a local filesystem supporting hard links. The command creates a new file without overwriting the destination. It never follows a source reference. The fixture grants expire on 1 January 2032.
+
+## Review a wrong suggestion
+
+Continue with the synthetic export above. A client with only the digest and the pack can return a proposal file. For example, it might mistakenly reduce the evidence requirement to one reviewer.
+
+```sh
+node "$cli" propose "$out/kite.json" "$reviewed" hold reopenWhen "One review is enough." > "$out/change.json"
+node "$cli" review "$notebook" reader "$out/change.json"
+```
+
+Inspect the proposed wording, current wording and source. To reject it, stop. To correct it, review the exact replacement. The owner keeps control of the source file and the decision history.
+
+```sh
+edit="Require two independent trials with zero lost edits."
+node "$cli" review "$notebook" reader "$out/change.json" "$edit"
+```
+
+Copy the **second** review's approval digest below. It binds the complete private notebook, client, proposal and owner wording. Never send this digest or the revised notebook to the client.
+
+```sh
+approval=PASTE_SECOND_APPROVAL
+node "$cli" approve "$notebook" reader "$out/change.json" "$approval" "$out/revised.json" "$edit"
+node "$cli" preview "$out/revised.json" reader md
+node "$cli" review "$out/revised.json" reader "$out/change.json"
+```
+
+Expect the last command to refuse the stale suggestion with exit 1. Request a new preview. The owner's earlier notebook is still available for comparison. For recovery, review the prior wording and propose a corrective edit against the latest version. Never restore old permissions by reverting a whole notebook.
+
+Only reasons and reopening conditions are editable through this path. A revision records the proposed and accepted words locally and exposes the latest edit's actor, field and time. Old translations disappear from the view when their source wording changes. These commands assume an owner-controlled workspace. Arguments can appear in shell history. Use synthetic data for the rehearsal.
