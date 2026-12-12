@@ -1,135 +1,44 @@
 name: review-bound
 
-# pull_request_target runs this file from the base branch and never checks out
-# PR code, so a PR cannot change how this job evaluates verdicts.
-# Known limit: a branch pushed to this repo can add its own pull_request
-# workflow with statuses: write and post a forged `review-bound` status. Until
-# the status is posted by a GitHub App limited to main, the maintainer does not
-# trust the status alone: before merging they read the verdict records on the
-# PR and confirm two cross-family APPROVE records for the current head sha.
+# Both events run the workflow from the default branch. No pull request
+# checkout, artifact, build output or cache is used in this job.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited]
+  workflow_run:
+    workflows: [CI, Review metadata]
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
 
-# One evaluation per PR at a time, so an older run cannot overwrite a newer
-# verdict; a queued run reads the PR and its comments only once it starts.
-concurrency:
-  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
-  cancel-in-progress: false
-
 permissions:
+  actions: read
   contents: read
   pull-requests: read
   issues: read
   statuses: write
 
+concurrency:
+  group: review-bound-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
-  # The job name differs from the `review-bound` commit status it writes, so
-  # branch protection can require the status alone.
   evaluate:
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event.issue.pull_request ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        (github.event.workflow_run.path == '.github/workflows/ci.yml' ||
+         github.event.workflow_run.path == '.github/workflows/review-metadata.yml')))
     runs-on: ubuntu-latest
     steps:
-      - name: Check cross-family review-bound verdicts
-        uses: actions/github-script@v7
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const prNumber = context.eventName === "pull_request_target"
-              ? context.payload.pull_request.number
-              : context.payload.issue.number;
-
-            const { data: pr } = await github.rest.pulls.get({
-              owner,
-              repo,
-              pull_number: prNumber,
-            });
-
-            const headSha = pr.head.sha;
-            const baseRef = pr.base.ref;
-
-            async function postStatus(state, description) {
-              await github.rest.repos.createCommitStatus({
-                owner,
-                repo,
-                sha: headSha,
-                state,
-                context: "review-bound",
-                description: description.slice(0, 140),
-              });
-            }
-
-            const builtByMatch = (pr.body || "").match(/^Built-by:\s*([A-Za-z0-9._-]+)\s*$/m);
-            if (!builtByMatch) {
-              await postStatus("failure", "Missing 'Built-by: <model-slug>' line in PR body.");
-              return;
-            }
-            const authorModel = builtByMatch[1];
-
-            let allowlist;
-            try {
-              const { data: file } = await github.rest.repos.getContent({
-                owner,
-                repo,
-                path: ".github/review-models.json",
-                ref: baseRef,
-              });
-              allowlist = JSON.parse(Buffer.from(file.content, "base64").toString("utf8")).models || {};
-            } catch (err) {
-              await postStatus("failure", `Unable to load .github/review-models.json from ${baseRef}: ${err.message}`);
-              return;
-            }
-
-            const familyOf = (slug) =>
-              typeof slug === "string" && Object.hasOwn(allowlist, slug) ? allowlist[slug] : undefined;
-            const authorFamily = familyOf(authorModel);
-            if (!authorFamily) {
-              await postStatus("failure", `Author model '${authorModel}' not in base .github/review-models.json.`);
-              return;
-            }
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number: prNumber,
-              per_page: 100,
-            });
-
-            // Each family's latest record for this head counts, so a later
-            // CHANGES cancels an earlier APPROVE from the same family.
-            const latestByFamily = new Map();
-            for (const c of comments) {
-              if (!c.user || c.user.login !== owner) continue;
-              const body = (c.body || "").trim();
-              if (!body.startsWith("<!-- review-bound v1 -->")) continue;
-              const match = body.match(/```json\s*([\s\S]*?)```/);
-              if (!match) continue;
-              let rec;
-              try {
-                rec = JSON.parse(match[1]);
-              } catch {
-                continue;
-              }
-              if (rec.head_sha !== headSha) continue;
-              if (typeof rec.round !== "number" || rec.round < 1) continue;
-              if (rec.author_model !== authorModel) continue;
-              const revFamily = familyOf(rec.reviewer_model);
-              if (!revFamily || revFamily === authorFamily) continue;
-              latestByFamily.set(revFamily, rec.verdict);
-            }
-            const approvedFamilies = [...latestByFamily].filter(([, v]) => v === "APPROVE");
-
-            if (approvedFamilies.length < 2) {
-              await postStatus(
-                "failure",
-                `Need 2 cross-family APPROVE records for ${headSha.slice(0, 7)} (found ${approvedFamilies.length}).`
-              );
-              return;
-            }
-
-            await postStatus(
-              "success",
-              `Bound to ${headSha.slice(0, 7)} with ${approvedFamilies.length} cross-family approvals.`
-            );
+            const { evaluate } = require("./scripts/review-bound.cjs");
+            await evaluate({ github, context });

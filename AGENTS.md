@@ -38,5 +38,7 @@ Every change touching schemas, storage, importers, projections, or servers must 
 - Write a failing acceptance test first (red before the change, green after).
 - Keep `PROGRESS.md` current when milestones move; record owner-only blockers in `BLOCKERS.md`.
 - Never commit secrets, personal data, or unconsented user files; use synthetic fixtures.
-- Cross-family PR review is tracked via `.github/review-models.json` and the `review-bound` workflow. A same-repo branch could post a forged `review-bound` status from its own workflow, so before merging the maintainer reads the `<!-- review-bound v1 -->` verdict comments on the PR and confirms two cross-family APPROVE records for the current head sha; the status alone is not proof.
+- Before launching any audit, run `node scripts/review-preflight.cjs PR AUTHOR EFFORT REVIEWER_A EFFORT_A REVIEWER_B EFFORT_B` from a trusted default-branch checkout. Stop on failure. The [receipt guide](docs/review-bound.md) covers the active consumer, eligible models and owner evidence path.
+- Keep exactly one truthful `Built-by: <model-slug>` line. For `gpt-6.3-astra` also disclose `Built-by-effort: high` or `Built-by-effort: xhigh`. Leave uncertain identities unverified and preserve historical attribution.
+- Before integration, inspect the owner records, confirm two independent families outside the author's family approved the current head and comparison base, and check ordinary CI. A same-repository workflow could forge a status. A draft policy cannot authorize itself. A builder correction never counts as an approval.
 - License is GNU AGPL-3.0 (`LICENSE`). Do not relicense or alter the license text.
