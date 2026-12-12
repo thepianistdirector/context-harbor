@@ -67,13 +67,49 @@ async function terminal(r, mergeBase) {
   return finding;
 }
 
-function parseRecords(comments, owner) {
+const ownerComment = (c, owner) => c?.user?.id === owner.id && c.user.login === owner.login &&
+  c.user.type === "User" && !c.performed_via_github_app;
+const marked = body => typeof body === "string" && body.trimStart().startsWith("<!-- review-bound");
+
+// The event can still contain a receipt that is absent from listComments.
+// A new head is required if a marked owner comment was removed or rewritten.
+function eventReceipt(context, owner) {
+  if (context.eventName !== "issue_comment") return;
+  const { action, comment, changes } = context.payload;
+  if (!comment?.user?.id || !["created", "deleted", "edited"].includes(action))
+    throw Error("Incomplete event");
+  if (!ownerComment(comment, owner)) return;
+  if (!text(comment.body)) throw Error("Missing comment");
+  if (action === "created") return marked(comment.body) ? comment : undefined;
+  const before = changes?.body?.from;
+  if (marked(comment.body) || (action === "edited" && (typeof before !== "string" || marked(before))))
+    throw Error("Receipt withdrawn");
+}
+
+// Status history can veto only. A status cannot contribute evidence, identify
+// a reviewer or establish a pass. Check every prior prefix, even after a new
+// receipt is appended or another workflow posts a newer status on this SHA.
+function checkpoints(comments) {
+  const hash = createHash("sha256");
+  return comments.map(c => {
+    hash.update(JSON.stringify([c.id, c.created_at, c.updated_at, c.body]));
+    return hash.copy().digest("hex");
+  });
+}
+
+function intact(statuses, prefix, hashes) {
+  if (!Array.isArray(statuses)) return false;
+  return statuses.every(s => {
+    if (s.context !== "review-bound" || !s.description?.startsWith(prefix)) return true;
+    const match = s.description.slice(prefix.length).match(/^([1-9]\d*):([0-9a-f]{64}) /);
+    return match && hashes[Number(match[1]) - 1] === match[2];
+  });
+}
+
+function parseRecords(comments) {
   const records = [];
   for (const c of comments) {
-    if (c.user?.id !== owner.id || c.user.login !== owner.login || c.user.type !== "User" ||
-        c.performed_via_github_app) continue;
-    const body = (c.body || "").trim();
-    if (!body.startsWith("<!-- review-bound")) continue;
+    const body = c.body.trim();
     const match = body.match(/^<!-- review-bound v([12]) -->\s*\x60{3}json\s*([\s\S]*?)\x60{3}$/);
     if (!match || !Number.isSafeInteger(c.id) || c.id <= (records.at(-1)?.id ?? 0) ||
         !text(c.created_at) || c.created_at !== c.updated_at) throw Error("Invalid owner comment");
@@ -85,7 +121,7 @@ function parseRecords(comments, owner) {
 }
 
 const missing = ["failure", "Missing independent approvals."];
-const failure = ["failure", "Missing, invalid or incomplete independent review evidence."];
+const failure = ["failure", "Invalid or incomplete independent review evidence."];
 async function decide(pr, binding, entries, mergeBase) {
   const approved = new Map();
   let author, effort, corrected = false, lastRound = 0;
@@ -112,7 +148,7 @@ async function decide(pr, binding, entries, mergeBase) {
   }
   if ([...approved.values()].some(v => v !== "APPROVE")) return failure;
   if (approved.size === 2) return ["success", "Two independent families approved this head and merge base."];
-  return corrected ? ["pending", "BUILDER_FIXED recorded. Independent current-head approvals still required."] : missing;
+  return corrected ? ["pending", "BUILDER_FIXED. Independent approvals still required."] : missing;
 }
 
 async function evaluate({ github, context }) {
@@ -139,32 +175,47 @@ async function evaluate({ github, context }) {
   }
   if (!Number.isSafeInteger(n) || n <= 0) return;
   const read = async () => (await pulls.get({ ...repo, pull_number: n })).data;
-  const readRecords = async () => parseRecords(await github.paginate(issues.listComments,
-    { ...repo, issue_number: n, per_page: 100 }), owner);
+  const readComments = async () => (await github.paginate(issues.listComments,
+    { ...repo, issue_number: n, per_page: 100 })).filter(c => ownerComment(c, owner) && marked(c.body));
   const pr = await read();
   const head = pr.head.sha;
   if (pr.state !== "open" || pr.merged || pr.number !== n || !sha(head) ||
       (context.eventName === "workflow_run" && head !== run.head_sha)) return;
 
-  let result = failure;
+  const prefix = "rb:" + n + ":";
+  // Preserve a withdrawal even when the comment API is unavailable. For a
+  // creation, require that the triggering receipt is still present verbatim.
+  let result = failure, checkpoint = prefix + "withdrawn ";
   try {
+    const expected = eventReceipt(context, owner);
+    if (!expected) checkpoint = "";
+    const comments = await readComments();
+    if (expected && !comments.some(c => c.id === expected.id && c.body === expected.body))
+      throw Error("Missing receipt");
+    const hashes = checkpoints(comments);
+    if (hashes.length) checkpoint = prefix + hashes.length + ":" + hashes.at(-1) + " ";
+    const entries = parseRecords(comments);
     const target = await branch(pr.base.ref);
     if (pr.base.repo?.full_name !== repo.owner + "/" + repo.repo || !sha(target)) throw Error("Invalid target");
     const base = await mergeBase(target, head);
     if (!sha(base)) throw Error("Invalid merge base");
     const binding = { pr_number: n, head_sha: head, target_sha: target, merge_base_sha: base,
       pr_body_sha256: bodyHash(pr.body) };
-    const entries = await readRecords();
     if (entries.every(e => e.version === "2" || e.data.head_sha !== head)) {
       result = await decide(pr, binding, entries, mergeBase);
     } else if (entries.every(e => e.version === "1") &&
         await grouped(entries, { github, repo, owner, pr, binding, eligible, disclosed, mergeBase })) {
-      result = ["success", "Archived outage evidence verified. Opus technical approval and supplementary Astra review."];
+      result = ["success", "Archived outage. Opus approval and supplementary Astra."];
+    }
+    if (result[0] === "success" || result === missing) {
+      const history = await github.paginate(repos.listCommitStatusesForRef,
+        { ...repo, ref: head, per_page: 100 });
+      if (!intact(history, prefix, hashes)) result = failure;
     }
     if (result[0] === "success") {
       const same = await open(head);
       if (same.length !== 1 || same[0].number !== n ||
-          JSON.stringify(await readRecords()) !== JSON.stringify(entries)) result = failure;
+          checkpoints(await readComments()).at(-1) !== hashes.at(-1)) result = failure;
     }
     if (await branch(pr.base.ref) !== target || await branch(repository.default_branch) !== context.sha)
       result = failure;
@@ -176,7 +227,8 @@ async function evaluate({ github, context }) {
   if (live.number !== n || live.body !== pr.body || live.base.ref !== pr.base.ref ||
       live.base.repo?.full_name !== pr.base.repo?.full_name || live.user?.id !== pr.user?.id ||
       live.head.repo?.full_name !== pr.head.repo?.full_name) result = failure;
-  const [state, description] = result;
+  const [state, message] = result;
+  const description = result === missing ? message : (checkpoint + message).slice(0, 140);
   await repos.createCommitStatus({ ...repo, sha: head, state, description, context: "review-bound",
     target_url: "https://github.com/" + repo.owner + "/" + repo.repo + "/actions/runs/" + context.runId });
 }

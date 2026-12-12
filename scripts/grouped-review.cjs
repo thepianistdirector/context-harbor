@@ -71,15 +71,17 @@ async function grouped(records, scope) {
           !digest(row.review_id) || row.review_id !== archive.sources?.[step.round]?.[key] ||
           sources.has(row.review_id) || row.author_model !== astra || row.author_effort !== r.author_effort ||
           row.round !== step.round || row.head_sha !== step.head_sha || row.base_sha !== step.base_sha ||
+          row.evidence_sha256 !== pin.digest ||
           !digest(row.pr_body_sha256) || !Array.isArray(row.findings) || !row.findings.every(text) ||
           (["CHANGES", "NEEDS_EVIDENCE", "FINDINGS"].includes(row.verdict) && !row.findings.length)) return false;
-      if (!corrected && (row.pr_body_sha256 !== r.pr_body_sha256 || row.evidence_sha256 !== pin.digest ||
+      if (!corrected && (row.pr_body_sha256 !== r.pr_body_sha256 ||
           row.findings.length || row.verdict !== (model === opus ? "APPROVE" : "CLEAR"))) return false;
       sources.add(row.review_id);
       for (const id of row.findings) findings.add(id);
     }
     if (step.round === 3 && (tech.data.verdict !== pin.opus || pin.opus !== "APPROVE" ||
-        tech.data.findings.length || extra.data.verdict !== pin.astra || pin.astra === "UNVERIFIED")) return false;
+        tech.data.findings.length || extra.data.verdict !== pin.astra ||
+        pin.astra !== (corrected ? "FINDINGS" : "CLEAR"))) return false;
     if (corrected && (await mergeBase(target, step.head_sha) !== step.base_sha ||
         (prior && prior !== step.head_sha && await mergeBase(prior, step.head_sha) !== prior))) return false;
     prior = step.head_sha;

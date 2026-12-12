@@ -16,7 +16,7 @@ The active default policy must recognize each exact identity. The proposed reade
 
 ## Recording evidence
 
-The owner verifies the underlying evidence privately. Each authenticated owner comment starts with `<!-- review-bound v2 -->` and contains one fenced JSON object. Use only non-sensitive findings and evidence digests. A description or grouped history table cannot supply a receipt. Never edit a receipt. The reader requires increasing comment IDs and matching creation and update times. Only the narrowly scoped archive below uses v1.
+The owner verifies the underlying evidence privately. Each authenticated owner comment starts with `<!-- review-bound v2 -->` and contains one fenced JSON object. Use only non-sensitive findings and evidence digests. A description or grouped history table cannot supply a receipt. Never edit or delete a receipt. Append a new decision to resolve an objection. The reader requires increasing comment IDs and matching creation and update times. Only the narrowly scoped archive below uses v1.
 
 Every record includes the preflight fields `pr_number`, `head_sha`, `target_sha`, `merge_base_sha` and `pr_body_sha256` (lowercase SHA-256 over the trimmed UTF-8 description), plus `author_model`, `author_effort`, integer `round` from 1 to 3, and `kind`. Use complete commit SHAs. The public author disclosure can block a discrepancy. Only the authenticated owner record can attest the identity.
 
@@ -25,6 +25,12 @@ Every record includes the preflight fields `pr_number`, `head_sha`, `target_sha`
 - Include three ordered `rounds` in a builder record. Each carries its `round`, `head_sha`, `target_sha`, `merge_base_sha`, `evidence_id` (16–64 lowercase hex characters) and two actual `reviews`. Each review has the four fields of a REVIEW. A supplementary inspection may use CLEAR or FINDINGS. It cannot approve. At least one technical verdict per round must be independent. The reader checks Git ancestry, merge bases and record structure. The owner must verify that the actual logs and findings match the digests.
 
 A complete correction clears earlier approval counts and remains pending until two independent current-head approvals are present. Do not invent missing evidence or initiate a fourth round. A policy change still needs the active base gates and independent review. Inspect the owner records and CI directly before integration, as described in [the known status limitation](../BLOCKERS.md).
+
+### Detecting withdrawn evidence
+
+The reader checks the owner comment event and records a count and SHA-256 digest of the ordered evidence in the existing `review-bound` status description. It checks earlier digests for this PR and head against the corresponding prefixes of the live comments. A new decision can extend that history. Deleting a receipt, editing away its marker or replacing it invalidates the history. A withdrawal event blocks that head even if the comment list was unavailable. Preserve the evidence and use a new head if the history is broken.
+
+These checks can only block a pass. A status cannot supply a vote. Missing access to status history blocks verification. The reader cannot reconstruct a comment that disappeared before it observed either the record or its event. Keep the independent owner check before integration.
 
 ## Archived Neon outage
 
@@ -38,7 +44,7 @@ The owner must first verify the actual authorship, private provider reports, PR 
 
 ### Corrected revisions
 
-No corrected child is registered here. The format requires a separately pinned candidate. The last record would use `builder_correction` and `BUILDER_FIXED` with three chronological `rounds`, each containing `round`, `head_sha`, `base_sha`, `technical` and `supplementary`. Reference all six original owner comments, preserving each pair's body digest, provider hashes, findings and actual verdicts. The final technical approval must have no findings. An unverified final supplementary review blocks the result.
+No corrected child is registered here. The format requires a separately pinned candidate. The last record would use `builder_correction` and `BUILDER_FIXED` with three chronological `rounds`, each containing `round`, `head_sha`, `base_sha`, `technical` and `supplementary`. Reference all six original owner comments, preserving each pair's body digest, provider hashes, findings and actual verdicts. All six review comments must carry the full pinned per-PR `evidence_sha256`. The final Opus review must be APPROVE with no findings. The final Astra review must be FINDINGS with at least one finding. CLEAR in round three cannot authorize a corrected child for earlier findings.
 
 Supply one entry in `fixes` per distinct finding with `id`, `finding`, `correction`, `test`, `before` and `after`. The owner must verify the command and different observed outcomes. The reader checks ancestry, the sole `reviewed_parent`, nonempty `checks` and the GitHub Actions CI workflow run ID in `check_run_id` for the corrected head and PR. It never executes evidence.
 
