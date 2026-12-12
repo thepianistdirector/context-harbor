@@ -42,3 +42,21 @@ test("changing the choice invalidates consent and emits no delivery", () => {
     assert.match(rejected.stderr, /preview|Choose/);
   }
 });
+
+test("a changed file between export and delivery stops the handoff", () => {
+  const preview = run("two");
+  const digest = createHash("sha256").update(preview.stdout).digest("hex");
+  const script = fileURLToPath(new URL("../src/demo/handoff.js", import.meta.url));
+  const change = `
+    import fs from "node:fs";
+    import { syncBuiltinESMExports } from "node:module";
+    const write = fs.writeFileSync;
+    fs.writeFileSync = (file, bytes, options) => write(file, bytes + " ", options);
+    syncBuiltinESMExports();
+  `;
+  const result = spawnSync(process.execPath, ["--import", "data:text/javascript," + encodeURIComponent(change),
+    script, "two", "--send", digest], { encoding: "utf8", env: {} });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Export changed/);
+  assert.equal(result.stdout, "");
+});

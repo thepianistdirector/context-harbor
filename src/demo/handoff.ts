@@ -70,7 +70,10 @@ function main([choice, action, confirmation, ...extra]: string[]) {
     const file = join(dir, "view.json");
     writeFileSync(file, exported, { flag: "wx", mode: 0o600 });
     // Client A formats from the selected record. B reads the portable bytes independently.
-    const width = JSON.parse(exported).records[0].id === "two" ? 2 : 4;
+    const claim = JSON.parse(exported).records[0].claim;
+    const match = /^Use (two|four) spaces for indentation\.$/.exec(claim);
+    if (!match) throw new Error("Unsupported convention");
+    const width = match[1] === "two" ? 2 : 4;
     const firstClient = "return kite".padStart("return kite".length + width);
     const input = readFileSync(file);
     if (!input.equals(Buffer.from(preview))) throw new Error("Export changed");
