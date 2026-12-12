@@ -29,6 +29,8 @@ The second reader prints a summary to stderr and returns the complete selection 
 
 ## Boundary
 
+Use UTF-8 without a byte order mark. The reader requires the requested wording for every selected decision, including any retired evidence. Choose a shared language or narrow the selection. The portable format refuses corrected claims that it cannot attribute separately from the original source. The original and its correction history stay local.
+
 - The person running the CLI already controls the notebook. A client label selects a view and provides no authentication. Never give a recipient the notebook, direct disk access or arbitrary shell access.
 - Only permitted, explicitly selected sourced decisions cross this boundary. The owner must check each field for sensitive text or identifying source paths. A translation is omitted if the original wording changes. Author-supplied translations may still be wrong.
 - A digest pins the reviewed bytes. A recipient needs a trusted copy of that digest. It provides no signature or confidentiality. Previously exported files remain readable after revocation.

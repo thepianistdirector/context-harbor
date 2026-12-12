@@ -85,3 +85,41 @@ test("manual changes invalidate translations and unresolved alternatives stay vi
   assert.deepEqual(pack.conflicts, [{ ids: ["hold", "another"], resolution: "unknown" }]);
   assert.equal(pack.decisions[1]?.translation, undefined);
 });
+
+test("a corrected claim cannot travel as if it came from the original source", () => {
+  const book = sample();
+  const d = book.decisions[0]!;
+  const r = d.record;
+  d.record = { ...r, originalClaim: "Enable sync.", corrections: [{
+    correctionId: "one", actor: "private-marker", previousValue: "Enable sync.", amendedValue: r.claim,
+    correctedAt: now, reason: "private reason", preservesOriginalEvidence: true,
+  }] };
+  const checked = readNotebook(JSON.stringify(book));
+  assert.throws(() => preview(checked, "editor", now), /Invalid decision/);
+  assert.equal(checked.decisions[0]!.record.originalClaim, "Enable sync.");
+  checked.access[0]!.selected = ["abandoned"];
+  assert.doesNotMatch(preview(checked, "editor", now).json, /private-marker/);
+});
+
+test("natural joiners survive a round trip while directional overrides are rejected", () => {
+  const book = sample();
+  const tr = book.decisions[0]!.translation!;
+  tr.reason = "می‌خواهیم 👩‍💻 co\u00adoperate";
+  const view = preview(readNotebook(JSON.stringify(book)), "editor", now);
+  assert.equal(openPack(view.json, view.digest).decisions[0]!.translation?.reason, tr.reason);
+  for (const char of ["\u0000", "\u202e", "\u2066"]) {
+    tr.reason = "a" + char + "b";
+    assert.throws(() => readNotebook(JSON.stringify(book)));
+  }
+});
+
+test("different reopening conditions on the same decision are unresolved", () => {
+  const book = sample();
+  const copy = structuredClone(book.decisions[0]!);
+  copy.record = { ...copy.record, id: "other" };
+  copy.reopenWhen = "One review.";
+  book.decisions.push(copy);
+  book.access[0]!.selected.push("other");
+  const v = preview(book, "editor", now);
+  assert.deepEqual(openPack(v.json, v.digest).conflicts, [{ ids: ["hold", "other"], resolution: "unknown" }]);
+});

@@ -44,14 +44,14 @@ for (const fixture of cases) {
     assert.equal(result.status, fixture.status);
     assert.deepEqual(result.records.map(r => r.id), fixture.visible);
     assert.deepEqual(result.conflicts, fixture.conflicts.map(group => ({
-      subject: "indent", resolution: "unknown",
+      scope: "kite", subject: "indent", resolution: "unknown",
       claims: group.map(id => ({ id, claim: records[id]!.claim })),
     })));
     const audit = auditProjection(input, access, now);
     assert.deepEqual(audit.filter(d => d.included).map(d => d.recordId), fixture.visible);
     if (fixture.delivered) {
       assert.deepEqual(audit[0]?.deletion, {
-        localRemoval: fixture.ids.includes("gone"), futureAccessBlocked: true,
+        deletionMarked: fixture.ids.includes("gone"), futureAccessBlocked: true,
         thirdPartyCopies: "unknown_cannot_erase",
       });
     }
@@ -81,4 +81,26 @@ test("a timezone-free local time cannot decide expiry", () => {
 test("an approved inference retains its uncertainty and source", () => {
   const view = projectContext([records.guess!], { ...grant, allowedKinds: ["uncertain_inference"] }, now);
   assert.deepEqual(view.records, [records.guess]);
+});
+
+test("malformed neighbours stay in the owner audit and cannot interrupt valid reads", () => {
+  for (const scopes of [undefined, "kite", null]) {
+    const input = [{ ...four, scopes } as unknown as ContextRecord, two];
+    assert.deepEqual(projectContext(input, grant, now).records, [two]);
+    assert.deepEqual(auditProjection(input, grant, now).map(d => d.reason), ["invalid", "visible"]);
+  }
+});
+test("a conflict requires a common visible scope", () => {
+  const access = { ...grant, allowedScopes: ["kite", "lab"] };
+  const other = { ...four, scopes: ["lab"] };
+  assert.deepEqual(projectContext([two, other], access, now).conflicts, []);
+  const mixed = { ...two, scopes: ["kite", "lab", "lab"] };
+  const groups = projectContext([mixed, other], access, now).conflicts;
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0]!.claims.length, 2);
+});
+test("clock skew cannot undo an explicit revocation", () => {
+  const access = { ...grant, revokedAt: "2026-12-11T12:01:00Z" };
+  assert.equal(projectContext([two], access, now).status, "revoked");
+  assert.deepEqual(projectContext([two], access, now).records, []);
 });
