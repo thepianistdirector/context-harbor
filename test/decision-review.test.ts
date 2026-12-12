@@ -13,7 +13,7 @@ const now = "2031-01-01T00:00:00Z";
 const pack = preview(readNotebook(notebook), "editor", now);
 const wrong = "Ship after one review.";
 const correction = "Require two independent offline trials with no lost edits.";
-const suggestion = () => propose(pack.json, pack.digest, "hold", "reopenWhen", wrong);
+const suggestion = () => propose(pack.json, pack.digest, "hold", "reopenWhen", wrong, "editor");
 
 test("an untrusted proposal needs explicit review, preserves history and cannot alter another scope", () => {
   const change = suggestion();
@@ -81,7 +81,7 @@ test("a client returns a proposal offline and a stale review gives a recovery st
   const cli = (...args: string[]) => spawnSync(process.execPath, [
     "dist/src/decisions/cli.js", ...args,
   ], { encoding: "utf8", env: {} });
-  const response = cli("propose", json, pack.digest, "hold", "reopenWhen", wrong);
+  const response = cli("propose", json, "editor", pack.digest, "hold", "reopenWhen", wrong);
   assert.deepEqual(JSON.parse(response.stdout), suggestion());
   writeFileSync(returned, response.stdout);
   writeFileSync(manual, notebook.replace("lost edits.", "dropped edits."));
@@ -89,4 +89,30 @@ test("a client returns a proposal offline and a stale review gives a recovery st
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /Stale proposal.*preview/);
   assert.equal(rejected.stdout, "");
+});
+
+test("approval cannot be replayed with a new digest after another selection expires", () => {
+  const book = readNotebook(notebook);
+  const old = book.decisions.find(d => d.record.id === "abandoned")!;
+  old.record = { ...old.record, expiresAt: "2031-02-01T00:00:00Z" };
+  book.access[0]!.selected.push("abandoned");
+  const raw = JSON.stringify(book);
+  const later = "2031-03-01T00:00:00Z";
+  const first = { ...suggestion(), base: preview(book, "editor", now).digest };
+  const approval = review(raw, "editor", first, now).approval;
+  assert.notEqual(first.base, suggestion().base);
+  assert.throws(() => approve(raw, "editor", suggestion(), later, approval), /Review again/);
+});
+test("manual changes cannot inherit stale amendment attribution", () => {
+  const p = suggestion();
+  const raw = approve(notebook, "editor", p, now, review(notebook, "editor", p, now).approval);
+  const book = readNotebook(raw);
+  const row = book.decisions[0]!;
+  row.reopenWhen = "Manual change.";
+  assert.throws(() => readNotebook(JSON.stringify(book)));
+  row.history!.push({ ...row.history![0]!, before: "unrelated", after: row.reopenWhen });
+  assert.throws(() => readNotebook(JSON.stringify(book)));
+});
+test("review refuses a different client even with identical selection bytes", () => {
+  assert.throws(() => review(notebook, "reader", suggestion(), now));
 });
