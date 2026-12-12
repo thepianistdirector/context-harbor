@@ -6,7 +6,7 @@ const help = `Decision notebook
   preview NOTEBOOK CLIENT json|md
   export NOTEBOOK CLIENT json|md SHA256 NEW_FILE
   reopen JSON_FILE SHA256
-  propose JSON_FILE SHA256 ID reason|reopenWhen TEXT
+  propose JSON_FILE CLIENT SHA256 ID reason|reopenWhen TEXT
   review NOTEBOOK CLIENT PROPOSAL [OWNER_TEXT]
   approve NOTEBOOK CLIENT PROPOSAL APPROVAL NEW_NOTEBOOK [OWNER_TEXT]
 
@@ -19,8 +19,9 @@ function run(args: string[]) {
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);
   if (op === "propose") {
-    requireValid(args.length === 6 && format && output && (expected === "reason" || expected === "reopenWhen"));
-    return console.log(JSON.stringify(propose(readText(file), client, format, expected, output), null, 2));
+    const [, , , base, id, field, text] = args;
+    requireValid(args.length === 7 && base && id && text && (field === "reason" || field === "reopenWhen"));
+    return console.log(JSON.stringify(propose(readText(file), base, id, field, text, client), null, 2));
   }
   if (op === "review" || op === "approve") {
     requireValid(format);
