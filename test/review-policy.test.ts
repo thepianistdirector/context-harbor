@@ -27,9 +27,11 @@ function fixed() {
     rounds: history.map((head_sha, i) => ({ round: i + 1, evidence_id: head_sha.slice(0, 16), head_sha, target_sha: target, merge_base_sha: base,
       reviews: [model(opus, "CHANGES"), model(astra, "FINDINGS")] })) };
 }
-type Options = { metadata?: boolean; edited?: boolean; body?: string; foreign?: boolean; app?: boolean; ci?: boolean; omitted?: boolean; baseChanged?: boolean; moved?: boolean };
+type Status = { sha: string; state: string; description: string; context: string };
+type Options = { prior?: Status[]; unavailable?: boolean; commentsDown?: boolean; removal?: "deleted" | "edited";
+  metadata?: boolean; edited?: boolean; body?: string; foreign?: boolean; app?: boolean; ci?: boolean; omitted?: boolean; baseChanged?: boolean; moved?: boolean };
 async function run(records: object[], opt: Options = {}) {
-  const statuses: { sha: string; state: string; description: string }[] = [];
+  const statuses: Status[] = [];
   const branch = { name: "main", owner: { id: 5, login: "fixture" }, default_branch: "main" };
   const pr = { number: 7, user: branch.owner, state: "open", body: opt.body ?? "Built-by: " + astra + "\nBuilt-by-effort: high",
     head: { sha: head }, base: { ref: "stack", sha: base, repo: { full_name: "fixture/demo" } } };
@@ -42,8 +44,15 @@ async function run(records: object[], opt: Options = {}) {
   const list = () => [pr];
   const github = { rest: {
     pulls: { get: () => ({ data: ++reads > 1 && opt.moved ? { ...pr, head: { sha: main } } : pr }), list },
-    issues: { listComments },
+    issues: { listComments: () => {
+      if (opt.commentsDown) throw Error("Cannot load comments");
+      return listComments();
+    } },
     repos: {
+      listCommitStatusesForRef: () => {
+        if (opt.unavailable) throw Error("History unavailable");
+        return opt.prior ?? [];
+      },
       getBranch: ({ branch }: { branch: string }) => ({ data: { commit: { sha: branch === "main" ? main : target } } }),
       compareCommitsWithBasehead: ({ basehead }: { basehead: string }) => {
         const [a] = basehead.split("...");
@@ -54,13 +63,28 @@ async function run(records: object[], opt: Options = {}) {
   }, paginate: (fn: () => unknown) => fn() };
   const context = { repo: { owner: "fixture", repo: "demo" }, sha: main, runId: 42,
     eventName: opt.ci ? "workflow_run" : "issue_comment", payload: { repository: branch,
+      action: "created", comment: { user: { id: 6 }, body: "Unrelated comment" },
       issue: { number: 7, pull_request: {} },
       workflow_run: { event: "pull_request", path: opt.metadata ? ".github/workflows/review-metadata.yml" : ".github/workflows/ci.yml", head_sha: head, pull_requests: opt.omitted ? [] : [{ number: 7 }] },
     } };
+  if (opt.removal) {
+    const from = "<!-- review-bound v2 -->\n" + "\x60\x60\x60json\n" +
+      JSON.stringify(review(neon, { verdict: "CHANGES" })) + "\n\x60\x60\x60";
+    const comment = { ...listComments()[0], id: 3, body: from };
+    if (opt.removal === "edited") {
+      Object.assign(context.payload, { changes: { body: { from } } });
+      Object.assign(comment, { body: "Removed", updated_at: "later" });
+      const list = github.rest.issues.listComments;
+      github.rest.issues.listComments = () => [...list(), { ...list()[0]!, ...comment }];
+    }
+    Object.assign(context.payload, { action: opt.removal, comment });
+  }
   await runInNewContext("(async()=>{\n" + script + "\n})()", { context, github, require: trusted, Buffer });
   if (opt.moved) return statuses.some(s => s.state === "success") ? "success" : "refused";
   assert.equal(statuses.length, 1);
   assert.equal(statuses[0]!.sha, head);
+  assert.ok(statuses[0]!.description.length <= 140);
+  opt.prior?.unshift(statuses[0]!);
   return statuses[0]!.state;
 }
 
@@ -128,6 +152,38 @@ test("reject stale receipts, duplicate families, self-approval and a later adver
   assert.equal(await run([...yes, review(neon, { verdict: "CHANGES" })]), "failure");
   assert.equal(await run(yes, { baseChanged: true }), "failure");
   assert.equal(await run(yes, { moved: true }), "refused");
+});
+
+for (const removal of ["deleted", "edited"] as const) {
+  test("withdrawn objection stays blocked after " + removal + " event and CI", async () => {
+    const prior: Status[] = [];
+    assert.equal(await run(yes, { removal, prior }), "failure");
+    assert.equal(await run(yes, { prior, ci: true }), "failure");
+    assert.equal(await run(yes, { prior, ci: true, metadata: true }), "failure");
+  });
+}
+
+test("a deletion remains binding when the comment list was unavailable", async () => {
+  const prior: Status[] = [];
+  assert.equal(await run(yes, { prior, removal: "deleted", commentsDown: true }), "failure");
+  assert.equal(await run(yes, { prior, ci: true }), "failure");
+});
+
+test("a lost objection cannot be replaced by another receipt at the same position", async () => {
+  const prior: Status[] = [];
+  const objection = review(neon, { verdict: "CHANGES" });
+  assert.equal(await run([...yes, objection], { prior }), "failure");
+  const saved = [...prior];
+  assert.equal(await run(yes, { prior, ci: true }), "failure");
+  assert.equal(await run([...yes, review(neon)], { prior: [...saved] }), "failure");
+  assert.equal(await run([...yes, objection, review(neon)], { prior: saved }), "success");
+});
+
+test("status history can only veto and fails closed when unavailable", async () => {
+  const prior: Status[] = [];
+  assert.equal(await run(yes, { prior }), "success");
+  assert.equal(await run([], { prior }), "failure");
+  assert.equal(await run(yes, { unavailable: true }), "failure");
 });
 
 test("a complete terminal correction is recorded but never substitutes for independent approval", async () => {

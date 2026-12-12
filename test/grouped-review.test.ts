@@ -17,7 +17,8 @@ const repo = { full_name: project };
 const created = "2026-01-01T00:00:00Z";
 const fence = "\x60\x60\x60";
 type Row = Record<string, unknown>;
-function fixture(number = 21, corrected = false) {
+type Status = { description: string; state: string; context: string };
+function fixture(number = 21, corrected = false, prior: Status[] = []) {
   const pin = archive.pulls[number];
   const head = corrected ? "c".repeat(40) : pin.candidate;
   const pr = { number, body, state: "open", user: { ...owner }, head: { sha: head, repo: { ...repo } },
@@ -57,15 +58,16 @@ function fixture(number = 21, corrected = false) {
   const github = { paginate: (fn: () => unknown) => fn(), rest: {
     pulls: { get: () => ({ data: pr }), list: () => flags.duplicate ? [pr, { ...pr, number: 90 }] : [pr] },
     issues: { listComments }, actions: { getWorkflowRun: () => ({ data: run }) },
-    repos: { getCommit: () => ({ data: commit }),
+    repos: { listCommitStatusesForRef: () => prior, getCommit: () => ({ data: commit }),
       getBranch: ({ branch }: { branch: string }) => ({ data: { commit: {
         sha: branch === "main" ? trustedSha : flags.moved ? trustedSha : target } } }),
       compareCommitsWithBasehead: ({ basehead }: { basehead: string }) => ({ data: { merge_base_commit: {
         sha: basehead.startsWith(target) || flags.divergent ? pin.base : basehead.slice(0, 40) } } }),
-      createCommitStatus: ({ state }: { state: string }) => statuses.push(state) },
+      createCommitStatus: (s: Status) => { statuses.push(s.state); prior.unshift(s); } },
   } };
   const context = { repo: { owner: owner.login, repo: "context-harbor" }, sha: trustedSha, runId: 22,
     eventName: "issue_comment", payload: { repository: { default_branch: "main", owner },
+      action: "created", comment: { user: owner, body: "Unrelated comment" },
       issue: { number, pull_request: {} } } };
   return { pr, rows, rounds, fix, commit, run, overrides, flags, context, check: async () => {
     await evaluate({ context, github });
@@ -127,13 +129,54 @@ test("later objections in either format invalidate the grouped result", async ()
   }
 });
 
+test("a vanished objection cannot restore a grouped result", async () => {
+  const prior: Status[] = [];
+  const f = fixture(21, false, prior);
+  f.rows.push({ head_sha: f.pr.head.sha, verdict: "CHANGES" });
+  assert.equal(await f.check(), "failure");
+  assert.equal(await fixture(21, false, prior).check(), "failure");
+});
+
+function correctedFixture() {
+  const f = fixture(21, true);
+  Object.assign(f.rows[5]!, { verdict: "FINDINGS", findings: ["F3"] });
+  f.rows[6]!.fixes = [f.fix, { ...f.fix, id: "F3" }];
+  return f;
+}
+
+test("R3 CLEAR cannot authorize a child for earlier findings", async () => {
+  const original = archive.pulls[21];
+  try {
+    archive.pulls[21] = { ...original, candidate: "c".repeat(40) };
+    assert.equal(await fixture(21, true).check(), "failure");
+  } finally { archive.pulls[21] = original; }
+});
+
+test("all six corrected reviews require the pinned evidence digest", async () => {
+  const original = archive.pulls[21];
+  try {
+    archive.pulls[21] = { ...original, candidate: "c".repeat(40), astra: "FINDINGS" };
+    assert.equal(await correctedFixture().check(), "success");
+    for (let i = 0; i < 6; i++) {
+      for (const digest of [undefined, hash("other evidence"), original.digest.slice(0, 16)]) {
+        const f = correctedFixture();
+        f.rows[i]!.evidence_sha256 = digest;
+        assert.equal(await f.check(), "failure");
+      }
+    }
+    const missing = correctedFixture();
+    missing.rows[6]!.fixes = [missing.fix];
+    assert.equal(await missing.check(), "failure");
+  } finally { archive.pulls[21] = original; }
+});
+
 test("corrections need an explicit candidate, three resolved rounds, all fixes, sole parent and successful PR CI", async () => {
-  const candidate = () => fixture(21, true);
+  const candidate = correctedFixture;
   assert.equal(await candidate().check(), "failure");
   // Only in this isolated test process. The deployed registry has no corrected candidates.
-  const original = archive.pulls[21].candidate;
+  const original = archive.pulls[21];
   try {
-    archive.pulls[21].candidate = "c".repeat(40);
+    archive.pulls[21] = { ...original, candidate: "c".repeat(40), astra: "FINDINGS" };
     assert.equal(await candidate().check(), "success");
     for (const mutate of [
       f => f.rounds.shift(), f => f.rounds[0]!.technical++, f => f.rows[2]!.review_id = hash("wrong"),
@@ -147,5 +190,5 @@ test("corrections need an explicit candidate, three resolved rounds, all fixes, 
       mutate(f);
       assert.equal(await f.check(), "failure", String(mutate));
     }
-  } finally { archive.pulls[21].candidate = original; }
+  } finally { archive.pulls[21] = original; }
 });
