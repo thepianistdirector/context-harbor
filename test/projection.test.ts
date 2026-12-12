@@ -104,3 +104,19 @@ test("clock skew cannot undo an explicit revocation", () => {
   assert.equal(projectContext([two], access, now).status, "revoked");
   assert.deepEqual(projectContext([two], access, now).records, []);
 });
+
+test("calendar-invalid dates cannot grant a read or keep an expired record visible", () => {
+  const impossible = "2031-02-29T12:00:00Z";
+  const march = "2031-03-01T10:00:00Z";
+  assert.throws(() => projectContext([two], { ...grant, expiresAt: impossible }, march));
+  assert.throws(() => projectContext([two], grant, impossible));
+  assert.throws(() => projectContext([two], { ...grant, createdAt: "2026-04-31T00:00:00Z" }, now));
+  assert.throws(() => projectContext([two], grant, "2032-02-29T24:00:00Z"));
+  const input = [{ ...two, expiresAt: impossible }, { ...four, createdAt: impossible }];
+  assert.deepEqual(projectContext(input, grant, march).records, []);
+  assert.deepEqual(auditProjection(input, grant, march).map(x => x.reason), ["invalid", "invalid"]);
+  const expiry = "2032-02-29T00:30:00+02:00";
+  assert.equal(projectContext([two], { ...grant, expiresAt: expiry }, "2032-02-28T22:29:59Z").status, "active");
+  assert.equal(projectContext([two], { ...grant, expiresAt: expiry }, "2032-02-28T22:30:00Z").status, "expired");
+  assert.equal(projectContext([two], grant, "2032-02-29T23:30:00-03:00").status, "active");
+});

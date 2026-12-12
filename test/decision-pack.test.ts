@@ -123,3 +123,20 @@ test("different reopening conditions on the same decision are unresolved", () =>
   const v = preview(book, "editor", now);
   assert.deepEqual(openPack(v.json, v.digest).conflicts, [{ ids: ["hold", "other"], resolution: "unknown" }]);
 });
+
+test("wording accepts complete scalars and natural format marks but rejects lone surrogates", () => {
+  const book = sample();
+  const row = book.decisions[0]!;
+  for (const s of ["\ud800", "\udfff", "a\ud800b", "\ud800\u200d\udfff", "a\u202ab", "a\u2069b"]) {
+    row.reason = s;
+    assert.throws(() => readNotebook(JSON.stringify(book)));
+    assert.throws(() => preview(book, "editor", now));
+  }
+});
+test("right-to-left marks, word joiners and paired emoji survive the portable view", () => {
+  const book = sample();
+  const reason = "שלום\u200f \u200eA\u2060B \ud83d\ude80 \u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}";
+  book.decisions[0]!.reason = reason;
+  const view = preview(readNotebook(JSON.stringify(book)), "reader", now);
+  assert.equal(openPack(view.json, view.digest).decisions[0]?.reason, reason);
+});
