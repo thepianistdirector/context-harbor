@@ -1,4 +1,5 @@
 import * as assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -26,16 +27,17 @@ function fixed() {
     rounds: history.map((head_sha, i) => ({ round: i + 1, evidence_id: head_sha.slice(0, 16), head_sha, target_sha: target, merge_base_sha: base,
       reviews: [model(opus, "CHANGES"), model(astra, "FINDINGS")] })) };
 }
-type Options = { body?: string; foreign?: boolean; app?: boolean; ci?: boolean; omitted?: boolean; baseChanged?: boolean; moved?: boolean };
+type Options = { metadata?: boolean; edited?: boolean; body?: string; foreign?: boolean; app?: boolean; ci?: boolean; omitted?: boolean; baseChanged?: boolean; moved?: boolean };
 async function run(records: object[], opt: Options = {}) {
   const statuses: { sha: string; state: string; description: string }[] = [];
-  const branch = { name: "main", owner: { id: 5 }, default_branch: "main" };
-  const pr = { number: 7, state: "open", body: opt.body ?? "Built-by: " + astra + "\nBuilt-by-effort: high",
-    head: { sha: head }, base: { ref: "stack", sha: base } };
+  const branch = { name: "main", owner: { id: 5, login: "fixture" }, default_branch: "main" };
+  const pr = { number: 7, user: branch.owner, state: "open", body: opt.body ?? "Built-by: " + astra + "\nBuilt-by-effort: high",
+    head: { sha: head }, base: { ref: "stack", sha: base, repo: { full_name: "fixture/demo" } } };
   let reads = 0;
   const listComments = () => records.map((r, i) => ({
-    id: i + 1, performed_via_github_app: opt.app ? {} : null, user: { id: opt.foreign ? 6 : 5, login: opt.foreign ? "other" : "fixture", type: "User" },
-    body: "<!-- review-bound v2 -->\n" + "\x60\x60\x60json\n" + JSON.stringify(r) + "\n\x60\x60\x60",
+    id: i + 1, created_at: "now", updated_at: opt.edited ? "later" : "now", performed_via_github_app: opt.app ? {} : null, user: { id: opt.foreign ? 6 : 5, login: opt.foreign ? "other" : "fixture", type: "User" },
+    body: "<!-- review-bound v2 -->\n" + "\x60\x60\x60json\n" + JSON.stringify({
+      pr_body_sha256: createHash("sha256").update(pr.body.trim()).digest("hex"), ...r }) + "\n\x60\x60\x60",
   }));
   const list = () => [pr];
   const github = { rest: {
@@ -53,7 +55,7 @@ async function run(records: object[], opt: Options = {}) {
   const context = { repo: { owner: "fixture", repo: "demo" }, sha: main, runId: 42,
     eventName: opt.ci ? "workflow_run" : "issue_comment", payload: { repository: branch,
       issue: { number: 7, pull_request: {} },
-      workflow_run: { event: "pull_request", path: ".github/workflows/ci.yml", head_sha: head, pull_requests: opt.omitted ? [] : [{ number: 7 }] },
+      workflow_run: { event: "pull_request", path: opt.metadata ? ".github/workflows/review-metadata.yml" : ".github/workflows/ci.yml", head_sha: head, pull_requests: opt.omitted ? [] : [{ number: 7 }] },
     } };
   await runInNewContext("(async()=>{\n" + script + "\n})()", { context, github, require: trusted, Buffer });
   if (opt.moved) return statuses.some(s => s.state === "success") ? "success" : "refused";
@@ -64,8 +66,11 @@ async function run(records: object[], opt: Options = {}) {
 
 test("use only default branch events, pinned default code and the original read-only CI", () => {
   assert.doesNotMatch(workflow, /pull_request_target|github\.event\.pull_request\.head/);
-  assert.match(workflow, /workflow_run:[\s\S]*workflows: \[CI\]/);
+  assert.match(workflow, /workflow_run:[\s\S]*workflows: \[CI, Review metadata\]/);
   assert.match(workflow, /issue_comment:/);
+  const metadata = readFileSync(".github/workflows/review-metadata.yml", "utf8");
+  assert.match(metadata, /permissions: \{\}/);
+  assert.doesNotMatch(metadata, /uses:|checkout|pull_request_target|\$\{\{/);
   assert.match(workflow, /ref: \$\{\{ github.sha \}\}/);
   assert.match(workflow, /persist-credentials: false/);
   assert.doesNotMatch(readFileSync(".github/workflows/ci.yml", "utf8"), /write/);
@@ -74,7 +79,10 @@ test("use only default branch events, pinned default code and the original read-
 test("author disclosure can veto but never authorize, on both dispatch paths", async () => {
   assert.equal(await run(yes), "success");
   assert.equal(await run(yes, { ci: true }), "success");
+  assert.equal(await run(yes, { ci: true, metadata: true }), "success");
   assert.equal(await run(yes, { ci: true, omitted: true }), "success");
+  assert.equal(await run(yes, { edited: true }), "failure");
+  assert.equal(await run(yes.map(r => ({ ...r, pr_body_sha256: "a".repeat(64) }))), "failure");
   assert.equal(await run(yes, { app: true }), "failure");
   assert.equal(await run([]), "failure");
   assert.equal(await run(yes, { foreign: true }), "failure");
@@ -150,23 +158,27 @@ test("preflight requires a running deployed consumer, supported models and owner
   const opts = ["7", astra, "high", opus, "high", neon, "high"];
   const fixture: Record<string, unknown> = {
     user: { id: 5 },
-    "": { owner: { id: 5 }, default_branch: "main" },
+    "": { full_name: repo, permissions: { push: true }, owner: { id: 5 }, default_branch: "main" },
     "branches/main": { commit: { sha: main } },
     "branches/stack": { commit: { sha: target } },
-    "pulls/7": { state: "open", head: { sha: head }, base: { ref: "stack" },
+    "pulls/7": { number: 7, state: "open", head: { sha: head }, base: { ref: "stack", repo: { full_name: repo } },
       body: "Built-by: " + astra + "\nBuilt-by-effort: high" },
     ["compare/" + target + "..." + head]: { merge_base_commit: { sha: base } },
     "actions/workflows/review-bound.yml": { id: 3, state: "active", path: ".github/workflows/review-bound.yml" },
     "issues/7/comments": [],
-    ["commits/" + head + "/statuses"]: [{ context: "review-bound", creator: { login: "github-actions[bot]" },
+    ["commits/" + head + "/statuses"]: [{ state: "failure", description: "Missing independent approvals.", context: "review-bound", creator: { login: "github-actions[bot]" },
       target_url: "https://github.com/" + repo + "/actions/runs/42" }],
-    "actions/runs/42": { workflow_id: 3, head_sha: main, event: "workflow_run", conclusion: "success" },
+    "actions/runs/42": { workflow_id: 3, status: "completed", path: ".github/workflows/review-bound.yml", head_sha: main, event: "workflow_run", conclusion: "success" },
   };
   for (const file of files) {
     fixture["contents/" + file + "?ref=" + main] = { content: readFileSync(file).toString("base64") };
   }
   const check = (override = {}, args = opts) => preflight(args, (path: string) => ({ ...fixture, ...override })[path]);
-  assert.deepEqual(check(), { pr_number: 7, head_sha: head, target_sha: target, merge_base_sha: base });
+  for (const [key, patch] of [["", { permissions: { push: false } }], ["actions/runs/42", { status: "queued" }],
+    ["actions/runs/42", { path: "other" }], ["pulls/7", { number: 8 }]] as const) {
+    assert.throws(() => check({ [key]: { ...(fixture[key] as object), ...patch } }));
+  }
+  assert.deepEqual(check(), { pr_body_sha256: createHash("sha256").update("Built-by: " + astra + "\nBuilt-by-effort: high").digest("hex"), pr_number: 7, head_sha: head, target_sha: target, merge_base_sha: base });
   for (const key of Object.keys(fixture)) assert.throws(() => check({ [key]: null }), key);
   for (const bad of [{ user: { id: 6 } }, { "actions/workflows/review-bound.yml": { state: "disabled_manually" } },
     { "actions/runs/42": { workflow_id: 3, head_sha: main, event: "pull_request", conclusion: "success" } },

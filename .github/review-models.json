@@ -5,5 +5,70 @@
     "gemini-4-neon": "google",
     "gemini-4-neon-high": "google",
     "gemini-4-neon-medium": "google"
+  },
+  "groupedReviews": {
+    "repository": "thepianistdirector/context-harbor",
+    "pulls": {
+      "21": {
+        "reviewed": "9223d437dcc77f2079576460dc1f7de492a404a4",
+        "base": "df7ee135a5bcc085aae3d820c3fb285fcc070e2b",
+        "digest": "f7b03757151aa079970150f8e5f2149dff892fb27efd8f4d01f283fe02532511",
+        "opus": "APPROVE",
+        "astra": "CLEAR",
+        "round": 3,
+        "candidate": "9223d437dcc77f2079576460dc1f7de492a404a4"
+      },
+      "22": {
+        "reviewed": "b800ae3a8b832a95cd1aab354a84be90fd60fa5d",
+        "base": "bc1ba871cfd654a0c3c42c9cad308829fb054866",
+        "digest": "ffa59f550f54eb640e21e9470f8b70025b878cf67b37da0f0d19b5b9614feedb",
+        "opus": "APPROVE",
+        "astra": "CLEAR",
+        "round": 3,
+        "candidate": "b800ae3a8b832a95cd1aab354a84be90fd60fa5d"
+      },
+      "24": {
+        "reviewed": "94f96fdf032f12c3b11a2767cceb7c136f21f50e",
+        "base": "2d2c9046e018491661e9cad7ebc7690739b1d768",
+        "digest": "72aba97339cf125d5039b0505be83a0ecbf4d0fd57ae8ba409b3ede446fbc7d8",
+        "opus": "APPROVE",
+        "astra": "CLEAR",
+        "round": 3,
+        "candidate": "94f96fdf032f12c3b11a2767cceb7c136f21f50e"
+      },
+      "26": {
+        "reviewed": "2306e91a68c47344ac3175747e07d45f3432488f",
+        "base": "aaafdf31b76d5169dc2ee0005d4c3cf4d5f924f1",
+        "digest": "59a0fc6ee2fd77b195dea14db5c083f78b8963003abee562437d65a7e5bd7645",
+        "opus": "APPROVE",
+        "astra": "CLEAR",
+        "round": 3,
+        "candidate": "2306e91a68c47344ac3175747e07d45f3432488f"
+      },
+      "27": {
+        "reviewed": "1c76630b1bfef33a3dc861343b57f5a244e349f6",
+        "base": "e522487a9e9bd56d88204eb1b40255f0024e1cc7",
+        "digest": "d114a2173edd990f4c2316c8f79d6dbd08785e07363374459d8d05a0183c8260",
+        "opus": "APPROVE",
+        "astra": "CLEAR",
+        "round": 3,
+        "candidate": "1c76630b1bfef33a3dc861343b57f5a244e349f6"
+      }
+    },
+    "sources": {
+      "1": {
+        "opus": "98666ffb4e19475b4ddd13397f7359283702545590ded1cb346c2f2917b577e3",
+        "astra": "95cf5d8dd0e28a081544f3b6a5c50dcba7c578c89c7c71539a07a6bfc11db650"
+      },
+      "2": {
+        "opus": "ffab3d4bf6ee0b2bd0cd8bfe8a44b668d7fc67dbb48a973861bbcba4b0a53179",
+        "astra": "4547686dd32fe768905d60b814377a43a68d3be21e021bb977e10ff9f7721dbd"
+      },
+      "3": {
+        "opus": "ef4f0a91193311382021d53a6722953e55d8a8fe4eecad51ff95f108f69729b3",
+        "astra": "7abbb707d83347b4ed74eb03febc139b6c46b3881be0e9741c099c3779112323"
+      }
+    },
+    "quotaEvidence": "318b494cddb735abd7b139f60b50ae4f143233beec88ee5442ec89c7924f4ab1"
   }
 }

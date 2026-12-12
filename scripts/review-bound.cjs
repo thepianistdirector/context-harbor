@@ -1,6 +1,9 @@
 "use strict";
 
 // Both this module and the policy come from the immutable default-branch checkout.
+const { createHash } = require("node:crypto");
+const { grouped } = require("./grouped-review.cjs");
+const bodyHash = body => createHash("sha256").update((body || "").trim()).digest("hex");
 const { models } = require("../.github/review-models.json");
 const families = new Map([
   ["gpt-6.3-astra", "openai"], ["claude-opus-5-5", "anthropic"],
@@ -64,16 +67,29 @@ async function terminal(r, mergeBase) {
   return finding;
 }
 
+function parseRecords(comments, owner) {
+  const records = [];
+  for (const c of comments) {
+    if (c.user?.id !== owner.id || c.user.login !== owner.login || c.user.type !== "User" ||
+        c.performed_via_github_app) continue;
+    const body = (c.body || "").trim();
+    if (!body.startsWith("<!-- review-bound")) continue;
+    const match = body.match(/^<!-- review-bound v([12]) -->\s*\x60{3}json\s*([\s\S]*?)\x60{3}$/);
+    if (!match || !Number.isSafeInteger(c.id) || c.id <= (records.at(-1)?.id ?? 0) ||
+        !text(c.created_at) || c.created_at !== c.updated_at) throw Error("Invalid owner comment");
+    const data = JSON.parse(match[2]);
+    if (!data || !sha(data.head_sha)) throw Error("Invalid receipt");
+    records.push({ id: c.id, version: match[1], data });
+  }
+  return records;
+}
+
+const missing = ["failure", "Missing independent approvals."];
 const failure = ["failure", "Missing, invalid or incomplete independent review evidence."];
 async function decide(pr, binding, entries, mergeBase) {
   const approved = new Map();
   let author, effort, corrected = false, lastRound = 0;
-  for (const body of entries) {
-    const match = body.slice(marker.length).trim().match(/^\x60{3}json\s*([\s\S]*?)\x60{3}$/);
-    if (!match) return failure;
-    let r;
-    try { r = JSON.parse(match[1]); } catch { return failure; }
-    if (!r || !sha(r.head_sha)) return failure;
+  for (const { data: r } of entries) {
     if (r.head_sha !== binding.head_sha) continue;
     if (!round(r.round) || r.round < lastRound ||
         !Object.entries(binding).every(([k, v]) => r[k] === v) ||
@@ -96,7 +112,7 @@ async function decide(pr, binding, entries, mergeBase) {
   }
   if ([...approved.values()].some(v => v !== "APPROVE")) return failure;
   if (approved.size === 2) return ["success", "Two independent families approved this head and merge base."];
-  return corrected ? ["pending", "BUILDER_FIXED recorded. Independent current-head approvals still required."] : failure;
+  return corrected ? ["pending", "BUILDER_FIXED recorded. Independent current-head approvals still required."] : missing;
 }
 
 async function evaluate({ github, context }) {
@@ -108,36 +124,61 @@ async function evaluate({ github, context }) {
   const mergeBase = async (a, b) => (await repos.compareCommitsWithBasehead({
     ...repo, basehead: a + "..." + b, per_page: 1,
   })).data.merge_base_commit.sha;
-  let numbers;
-  if (context.eventName === "issue_comment" && issue?.pull_request) numbers = [issue.number];
+  const owner = repository.owner;
+  if (!sha(context.sha) || !Number.isSafeInteger(owner.id) || owner.login !== repo.owner)
+    throw Error("Missing repository identity");
+  const open = async head => (await github.paginate(pulls.list, { ...repo, state: "open", per_page: 100 }))
+    .filter(p => p.head.sha === head);
+  let n;
+  if (context.eventName === "issue_comment" && issue?.pull_request) n = issue.number;
   else if (context.eventName === "workflow_run" && run.event === "pull_request" &&
-           run.path === ".github/workflows/ci.yml" && sha(run.head_sha)) {
-    // A fork's workflow_run can omit pull_requests. Resolve by current head.
-    numbers = run.pull_requests?.length ? run.pull_requests.map(p => p.number) :
-      (await github.paginate(pulls.list, { ...repo, state: "open", per_page: 100 }))
-        .filter(p => p.head.sha === run.head_sha).map(p => p.number);
-  } else return;
-  for (const n of numbers) {
-    const read = async () => (await pulls.get({ ...repo, pull_number: n })).data;
-    const pr = await read();
-    if (pr.state !== "open" || (run && pr.head.sha !== run.head_sha)) continue;
-    const head = pr.head.sha;
-    const target = await branch(pr.base.ref);
-    const base = await mergeBase(target, head);
-    if (![head, target, base].every(sha)) throw Error("Cannot verify live refs");
-    const comments = await github.paginate(issues.listComments, { ...repo, issue_number: n, per_page: 100 });
-    const entries = comments.filter(c => c.user?.type === "User" && c.user.id === repository.owner.id &&
-      c.user.login === repo.owner && !c.performed_via_github_app).map(c => (c.body || "").trim())
-      .filter(b => b.startsWith(marker));
-    const binding = { pr_number: n, head_sha: head, target_sha: target, merge_base_sha: base };
-    const [state, description] = await decide(pr, binding, entries, mergeBase);
-    const live = await read();
-    if (live.state !== "open" || live.head.sha !== head || live.body !== pr.body ||
-        live.base.ref !== pr.base.ref || await branch(live.base.ref) !== target ||
-        await branch(repository.default_branch) !== context.sha) continue;
-    await repos.createCommitStatus({ ...repo, sha: head, state, description, context: "review-bound",
-      target_url: "https://github.com/" + repo.owner + "/" + repo.repo + "/actions/runs/" + context.runId });
+           [".github/workflows/ci.yml", ".github/workflows/review-metadata.yml"].includes(run.path) &&
+           sha(run.head_sha)) {
+    // A notification can wake the reader, never select its policy or attest a verdict.
+    n = (await open(run.head_sha))[0]?.number;
   }
+  if (!Number.isSafeInteger(n) || n <= 0) return;
+  const read = async () => (await pulls.get({ ...repo, pull_number: n })).data;
+  const readRecords = async () => parseRecords(await github.paginate(issues.listComments,
+    { ...repo, issue_number: n, per_page: 100 }), owner);
+  const pr = await read();
+  const head = pr.head.sha;
+  if (pr.state !== "open" || pr.merged || pr.number !== n || !sha(head) ||
+      (context.eventName === "workflow_run" && head !== run.head_sha)) return;
+
+  let result = failure;
+  try {
+    const target = await branch(pr.base.ref);
+    if (pr.base.repo?.full_name !== repo.owner + "/" + repo.repo || !sha(target)) throw Error("Invalid target");
+    const base = await mergeBase(target, head);
+    if (!sha(base)) throw Error("Invalid merge base");
+    const binding = { pr_number: n, head_sha: head, target_sha: target, merge_base_sha: base,
+      pr_body_sha256: bodyHash(pr.body) };
+    const entries = await readRecords();
+    if (entries.every(e => e.version === "2" || e.data.head_sha !== head)) {
+      result = await decide(pr, binding, entries, mergeBase);
+    } else if (entries.every(e => e.version === "1") &&
+        await grouped(entries, { github, repo, owner, pr, binding, eligible, disclosed, mergeBase })) {
+      result = ["success", "Archived outage evidence verified. Opus technical approval and supplementary Astra review."];
+    }
+    if (result[0] === "success") {
+      const same = await open(head);
+      if (same.length !== 1 || same[0].number !== n ||
+          JSON.stringify(await readRecords()) !== JSON.stringify(entries)) result = failure;
+    }
+    if (await branch(pr.base.ref) !== target || await branch(repository.default_branch) !== context.sha)
+      result = failure;
+  } catch {
+    result = ["failure", "Unable to verify trusted review inputs."];
+  }
+  const live = await read();
+  if (live.state !== "open" || live.merged || live.head.sha !== head) return;
+  if (live.number !== n || live.body !== pr.body || live.base.ref !== pr.base.ref ||
+      live.base.repo?.full_name !== pr.base.repo?.full_name || live.user?.id !== pr.user?.id ||
+      live.head.repo?.full_name !== pr.head.repo?.full_name) result = failure;
+  const [state, description] = result;
+  await repos.createCommitStatus({ ...repo, sha: head, state, description, context: "review-bound",
+    target_url: "https://github.com/" + repo.owner + "/" + repo.repo + "/actions/runs/" + context.runId });
 }
 
-module.exports = { evaluate, familyOf, eligible, disclosed, marker };
+module.exports = { evaluate, familyOf, eligible, disclosed, marker, bodyHash, missing };
