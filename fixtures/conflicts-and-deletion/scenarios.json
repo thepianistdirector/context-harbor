@@ -1,0 +1,8 @@
+[
+  { "name": "two sources disagree", "ids": ["two", "four"], "visible": ["two", "four"], "conflicts": [["two","four"]], "status": "active" },
+  { "name": "private contradiction", "ids": ["two", "private"], "visible": ["two"], "conflicts": [], "status": "active" },
+  { "name": "outdated fact and unsupported inference", "ids": ["two", "old", "guess"], "visible": ["two"], "conflicts": [], "status": "active" },
+  { "name": "expired grant at boundary", "ids": ["two"], "expiresAt": "2026-12-11T12:00:00Z", "visible": [], "conflicts": [], "status": "expired" },
+  { "name": "revoke after delivery", "ids": ["two"], "revokedAt": "2026-12-11T11:59:00Z", "delivered": ["two"], "visible": [], "conflicts": [], "status": "revoked" },
+  { "name": "forgotten after delivery", "ids": ["gone"], "delivered": ["gone"], "visible": [], "conflicts": [], "status": "active" }
+]
