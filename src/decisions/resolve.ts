@@ -1,4 +1,5 @@
-import { digest, guidanceKey, isText, original, readNotebook, requireValid } from "./pack.js";
+import { validInstant } from "../projection/evaluate.js";
+import { digest, guidanceKey, isText, original, readNotebook, requireOriginalClaim, requireValid } from "./pack.js";
 
 interface Choice {
   scope: string;
@@ -14,11 +15,15 @@ export function compareChoices(raw: string, choice: Choice, now: string) {
   const { scope, subject, keep, reason } = choice;
   requireValid([scope, subject, keep, reason].every(isText));
   const time = Date.parse(now);
-  requireValid(Number.isFinite(time));
+  requireValid(validInstant(now));
   const options = book.decisions.filter(({ record: r, standing }) =>
     r.scopes[0] === scope && r.subject === subject && standing === "current" &&
-    !r.deletedLocallyAt && Date.parse(r.createdAt) <= time && (!r.expiresAt || Date.parse(r.expiresAt) > time)
-  ).map(d => ({ id: d.record.id, source: d.record.provenance, ...original(d) }));
+    !r.deletedLocallyAt && validInstant(r.createdAt) && Date.parse(r.createdAt) <= time &&
+    (!r.expiresAt || (validInstant(r.expiresAt) && Date.parse(r.expiresAt) > time))
+  ).map(d => {
+    requireOriginalClaim(d.record);
+    return { id: d.record.id, source: d.record.provenance, ...original(d) };
+  });
   const winner = options.find(o => o.id === keep);
   requireValid(winner && new Set(options.map(guidanceKey)).size > 1);
   const retire = options.filter(o => guidanceKey(o) !== guidanceKey(winner)).map(o => o.id);

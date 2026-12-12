@@ -18,13 +18,23 @@ interface OwnerDecision extends ProjectionDecision {
   };
 }
 
+// Check the written calendar day before applying an offset. Date.parse alone
+// normalizes impossible days and accepts 24:00 as the following morning.
+export function validInstant(value: string): boolean {
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) ||
+      !Number.isFinite(Date.parse(value))) return false;
+  const day = value.slice(0, 10);
+  return new Date(day + "T00:00:00Z").toISOString().slice(0, 10) === day;
+}
+
 function policy(grant: SharingGrant, evaluatedAt: string) {
-  const now = Date.parse(evaluatedAt);
-  const timestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
-  if (!validateSharingGrant(grant).ok || !timestamp.test(evaluatedAt) ||
-      !Number.isFinite(now) || now < Date.parse(grant.createdAt)) {
+  if (!validateSharingGrant(grant).ok || !validInstant(evaluatedAt) ||
+      !validInstant(grant.createdAt) || (grant.expiresAt && !validInstant(grant.expiresAt)) ||
+      (grant.revokedAt && !validInstant(grant.revokedAt)) || Date.parse(evaluatedAt) < Date.parse(grant.createdAt)) {
     throw new Error("Invalid grant or evaluation time");
   }
+  const now = Date.parse(evaluatedAt);
   // Revocation is a recorded event, never a scheduled reactivation under clock skew.
   const status: ContextProjection["status"] = grant.revokedAt ? "revoked"
     : grant.expiresAt && Date.parse(grant.expiresAt) <= now ? "expired" : "active";
@@ -32,7 +42,11 @@ function policy(grant: SharingGrant, evaluatedAt: string) {
 
   function reason(record: ContextRecord) {
     if (status !== "active") return status;
-    if (!validateContextRecord(record).ok) return "invalid";
+    if (!validateContextRecord(record).ok || !validInstant(record.createdAt) ||
+        (record.expiresAt && !validInstant(record.expiresAt)) ||
+        (record.deletedLocallyAt && !validInstant(record.deletedLocallyAt)) ||
+        !validInstant(record.provenance.capturedAt) ||
+        record.corrections.some(c => !validInstant(c.correctedAt))) return "invalid";
     if (record.deletedLocallyAt) return "forgotten";
     if (!record.scopes.some(scope => scopes.has(scope))) return "scope";
     if (!grant.allowedKinds.includes(record.kind)) return "kind";

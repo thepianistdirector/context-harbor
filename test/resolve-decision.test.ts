@@ -88,3 +88,31 @@ test("resolve a disputed trigger without retiring agreeing or unrelated evidence
   const v = preview(resolved, "editor", now);
   assert.deepEqual(openPack(v.json, v.digest).conflicts, []);
 });
+
+test("comparison refuses corrected claims without attributing them to the old source", () => {
+  const book = conflict();
+  const row = book.decisions[0]!;
+  row.record = { ...row.record, originalClaim: "Enable sync.", corrections: [{
+    correctionId: "c1", correctedAt: now, actor: "owner", previousValue: "Enable sync.",
+    amendedValue: row.record.claim, reason: "private reason", preservesOriginalEvidence: true,
+  }] };
+  assert.throws(() => compareChoices(JSON.stringify(book), choice, now), /corrected claim/i);
+});
+
+test("resolution events reference distinct retained evidence in one scope and subject", () => {
+  const raw = JSON.stringify(conflict());
+  const chosen = resolveConflict(raw, choice, now, compareChoices(raw, choice, now).approval);
+  for (const edit of [{ keep: "unknown" }, { retire: ["unknown"] }, { retire: ["hold"] },
+    { retire: ["restart", "restart"] }, { scope: "other" }, { subject: "other" }, { keep: "hidden-id" }]) {
+    const book = readNotebook(chosen);
+    Object.assign(book.resolutions![0]!, edit);
+    assert.throws(() => readNotebook(JSON.stringify(book)));
+  }
+  const book = readNotebook(chosen);
+  const next = structuredClone(book.decisions[0]!);
+  next.record = { ...next.record, id: "later", claim: "Reconsider.", originalClaim: "Reconsider." };
+  next.supersedes = "hold";
+  book.decisions[0]!.standing = "retired";
+  book.decisions.push(next);
+  assert.equal(readNotebook(JSON.stringify(book)).resolutions![0]?.keep, "hold");
+});
