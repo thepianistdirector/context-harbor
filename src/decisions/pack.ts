@@ -12,7 +12,7 @@ export interface Wording {
 
 type Standing = "current" | "retired";
 
-interface Amendment {
+export interface Amendment {
   actor: "owner";
   at: string;
   field: "reason" | "reopenWhen";
@@ -38,7 +38,7 @@ export interface Decision {
 export interface Notebook {
   version: 1;
   decisions: Decision[];
-  access: { grant: SharingGrant; selected: string[] }[];
+  access: { grant: SharingGrant; selected: string[]; canPropose?: boolean }[];
 }
 
 export interface PortableDecision extends Wording {
@@ -143,7 +143,8 @@ export function readNotebook(json: string): Notebook {
   }));
   const clients = new Set<string>();
   const grants = new Set<string>();
-  for (const { grant, selected } of book.access) {
+  for (const { grant, selected, canPropose } of book.access) {
+    requireValid(canPropose === undefined || typeof canPropose === "boolean");
     requireValid(validateSharingGrant(grant).ok && Array.isArray(selected));
     requireValid(!clients.has(grant.clientId) && !grants.has(grant.grantId));
     selected.forEach(checkId);
