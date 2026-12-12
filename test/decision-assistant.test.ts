@@ -60,3 +60,32 @@ test("reconsider and revisit recover the same condition but two intents abstain"
     ask("When should we revisit offline sync?", "es"));
   assert.deepEqual(ask("Why and when should we revisit offline sync?"), { status: "insufficient_evidence" });
 });
+
+test("the same subject in two scopes is ambiguous, not a conflict", () => {
+  const data = book();
+  const alt = structuredClone(data.decisions[0]!);
+  delete alt.supersedes;
+  alt.record = { ...alt.record, scopes: ["lab"], id: "other", claim: "Resume.", originalClaim: "Resume." };
+  data.decisions.push(alt);
+  const access = data.access[1]!;
+  access.selected.push("other");
+  access.grant = { ...access.grant, allowedScopes: ["kite", "lab"] };
+  assert.deepEqual(ask("Why offline sync?", "en", data), { status: "insufficient_evidence" });
+  const r = decisionService(() => JSON.stringify(data), now).bind("reader")("memory.query",
+    { terms: "sync", language: "en" });
+  assert.ok("matches" in r);
+  assert.deepEqual(r.matches.map(d => [d.scope, d.resolution]), [["kite", "recorded"], ["lab", "recorded"]]);
+});
+test("an unsupported action cannot supply the premise of a why question", () => {
+  assert.deepEqual(ask("Why did we enable offline sync?"), { status: "insufficient_evidence" });
+});
+test("an identical quote cannot hide conflicting conditions", () => {
+  const data = book();
+  const alt = structuredClone(data.decisions[0]!);
+  alt.record = { ...alt.record, id: "other" };
+  alt.reopenWhen = "One reviewer.";
+  data.decisions.push(alt);
+  data.access[1]!.selected.push("other");
+  const answer = ask("What did we decide about offline sync?", "en", data);
+  assert.ok("answers" in answer && answer.status === "unresolved");
+});

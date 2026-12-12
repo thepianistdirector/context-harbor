@@ -1,3 +1,4 @@
+import { existsSync, realpathSync } from "node:fs";
 import { once } from "node:events";
 import type { Readable, Writable } from "node:stream";
 import { pathToFileURL } from "node:url";
@@ -63,26 +64,32 @@ export function mcpSession(call: DecisionClient) {
 // its delimiter, then accept the next frame without retaining the previous one.
 export async function serveMcp(call: DecisionClient, input: Readable, output: Writable) {
   const processLine = mcpSession(call);
-  let buffer = "";
-  let overflow = false;
-  input.setEncoding("utf8");
+  const buffer = Buffer.alloc(16384);
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let length = 0;
   for await (const chunk of input) {
-    const parts = String(chunk).split("\n");
-    for (let i = 0; i < parts.length; i++) {
-      if (!overflow) {
-        buffer += parts[i]!;
-        overflow = Buffer.byteLength(buffer) > 16384;
+    for (const byte of Buffer.from(chunk)) {
+      if (byte !== 10) {
+        if (length < buffer.length) buffer[length] = byte;
+        if (length <= buffer.length) length++;
+        continue;
       }
-      if (i === parts.length - 1) break;
-      const result = overflow ? fail(null, -32600, "Invalid request") : processLine(buffer);
+      let result;
+      if (length > buffer.length) {
+        result = fail(null, -32600, "Invalid request");
+      } else {
+        let frame: string | undefined;
+        try { frame = decoder.decode(buffer.subarray(0, length)); } catch { /* malformed UTF-8 */ }
+        result = frame === undefined ? fail(null, -32700, "Parse error") : processLine(frame);
+      }
+      length = 0;
       if (result && !output.write(JSON.stringify(result) + "\n")) await once(output, "drain");
-      buffer = "";
-      overflow = false;
     }
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+const entry = process.argv[1];
+if (entry && existsSync(entry) && import.meta.url === pathToFileURL(realpathSync(entry)).href) {
   const [, , path, client] = process.argv;
   if (!path || !client || process.argv.length !== 4) {
     console.error("Usage: node mcp.js NOTEBOOK CLIENT");

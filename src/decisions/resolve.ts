@@ -1,4 +1,4 @@
-import { digest, isText, original, readNotebook, requireValid } from "./pack.js";
+import { digest, guidanceKey, isText, original, readNotebook, requireValid } from "./pack.js";
 
 interface Choice {
   scope: string;
@@ -20,8 +20,8 @@ export function compareChoices(raw: string, choice: Choice, now: string) {
     !r.deletedLocallyAt && Date.parse(r.createdAt) <= time && (!r.expiresAt || Date.parse(r.expiresAt) > time)
   ).map(d => ({ id: d.record.id, source: d.record.provenance, ...original(d) }));
   const winner = options.find(o => o.id === keep);
-  requireValid(winner && new Set(options.map(o => o.claim)).size > 1);
-  const retire = options.filter(o => o.claim !== winner.claim).map(o => o.id);
+  requireValid(winner && new Set(options.map(guidanceKey)).size > 1);
+  const retire = options.filter(o => guidanceKey(o) !== guidanceKey(winner)).map(o => o.id);
   const diff = { scope, subject, keep, reason, options, retire };
   return { ...diff, approval: digest(JSON.stringify([digest(raw), diff])) };
 }

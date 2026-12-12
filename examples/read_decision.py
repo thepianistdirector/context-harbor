@@ -31,8 +31,9 @@ def answer(data, expected, language):
 if __name__ == "__main__":
     try:
         _, checksum, locale = sys.argv
-        value, summary = answer(sys.stdin.buffer.read(2**20 + 1), checksum, locale)
-        print(summary, file=sys.stderr)
-        print(json.dumps(value, indent=2, ensure_ascii=False))
+        data = sys.stdin.buffer.read(2**20 + 1)
+        _, summary = answer(data, checksum, locale)
+        sys.stderr.buffer.write((summary + "\n").encode("utf-8"))
+        sys.stdout.buffer.write(data)
     except (ValueError, KeyError, TypeError, IndexError, RecursionError):
         sys.exit("Invalid pack, digest or requested language.")

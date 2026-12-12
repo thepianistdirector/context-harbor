@@ -67,3 +67,24 @@ test("keeping the other source cannot widen a narrow client selection", () => {
     question: "What did we decide about offline sync?", language: "en",
   }), { status: "insufficient_evidence" });
 });
+
+test("resolve a disputed trigger without retiring agreeing or unrelated evidence", () => {
+  const book = conflict();
+  const hold = book.decisions[0]!;
+  const other = book.decisions.at(-1)!;
+  other.record = { ...other.record, claim: hold.record.claim, originalClaim: hold.record.claim };
+  other.reason = hold.reason;
+  other.reopenWhen = "One review.";
+  const same = structuredClone(hold);
+  same.record = { ...same.record, id: "same" };
+  book.decisions.push(same);
+  const raw = JSON.stringify(book);
+  const diff = compareChoices(raw, choice, now);
+  assert.deepEqual(diff.retire, ["restart"]);
+  const resolved = readNotebook(resolveConflict(raw, choice, now, diff.approval));
+  assert.equal(resolved.decisions.at(-1)?.standing, "current");
+  assert.equal(resolved.decisions.find(d => d.record.id === "restart")?.reopenWhen, "One review.");
+  assert.deepEqual(resolved.decisions[2], book.decisions[2]);
+  const v = preview(resolved, "editor", now);
+  assert.deepEqual(openPack(v.json, v.digest).conflicts, []);
+});

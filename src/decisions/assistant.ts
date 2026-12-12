@@ -46,9 +46,14 @@ export function ask(pack: ReturnType<typeof openPack>, question: string, languag
     const terms = features(d.subject);
     return terms.length && terms.every(word => words.includes(word));
   });
-  if (!candidates.length || new Set(candidates.map(d => d.subject)).size !== 1) return abstain();
+  if (!candidates.length || new Set(candidates.map(d => JSON.stringify([d.scope, d.subject]))).size !== 1) return abstain();
   const subject = features(candidates[0]!.subject);
-  const intent = classify(words.filter(w => !subject.includes(w)));
+  const questionWords = words.filter(w => !subject.includes(w));
+  const intent = classify(questionWords);
+  // Refuse unsupported state changes rather than quoting evidence for the opposite action.
+  const actions = new Set(["enable", "disable", "start", "restart", "resume", "cancel", "adopt"]);
+  if (intent === "reason" && questionWords.some(w => actions.has(w) &&
+      candidates.some(d => !features(d.claim).includes(w)))) return abstain();
   if (!intent) return abstain();
   const answers = [];
   for (const d of candidates) {
@@ -57,7 +62,8 @@ export function ask(pack: ReturnType<typeof openPack>, question: string, languag
     answers.push({ id: d.id, quote: wording[intent], source: d.source,
       ...(d.amendment && { amendment: d.amendment }) });
   }
-  const unresolved = new Set(candidates.map(d => d.claim)).size > 1 ||
+  const disputed = new Set(pack.conflicts.flatMap(group => group.ids));
+  const unresolved = candidates.some(d => disputed.has(d.id)) ||
     new Set(answers.map(a => a.quote)).size > 1;
   return { status: unresolved ? "unresolved" : "quoted", intent, language, answers } as const;
 }
