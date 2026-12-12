@@ -36,6 +36,10 @@ export interface Decision {
 }
 
 export interface Notebook {
+  resolutions?: Array<{
+    at: string; actor: string; scope: string; subject: string;
+    keep: string; reason: string; retire: string[];
+  }>;
   version: 1;
   decisions: Decision[];
   access: { grant: SharingGrant; selected: string[]; canPropose?: boolean }[];
@@ -121,6 +125,16 @@ export function readNotebook(json: string): Notebook {
     return { standing: d.standing, id: r.id, subject: r.subject, scope: r.scopes[0]!,
       ...(d.supersedes !== undefined && { supersedes: d.supersedes }) };
   }));
+  if (book.resolutions !== undefined) {
+    requireValid(Array.isArray(book.resolutions));
+    for (const event of book.resolutions) {
+      requireValid(event.actor === "owner" && isText(event.at) && new Date(event.at).toISOString() === event.at);
+      requireValid([event.scope, event.subject, event.reason].every(isText));
+      checkId(event.keep);
+      requireValid(Array.isArray(event.retire) && event.retire.length > 0);
+      event.retire.forEach(checkId);
+    }
+  }
   const clients = new Set<string>();
   const grants = new Set<string>();
   for (const { grant, selected, canPropose } of book.access) {

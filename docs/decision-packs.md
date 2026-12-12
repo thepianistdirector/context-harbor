@@ -84,3 +84,26 @@ const answer = ask("memory.query", { language: "en", terms: "offline sync" })
 - `context.preview` returns exactly the JSON, its digest and the Markdown view.
 - `decision.propose` takes a base digest, visible ID, field and text. Only a client with explicit proposal permission may queue a change. A reader can still send an unsolicited file outside this system. Treat it as untrusted.
 - The owner can inspect `service.pending()` and pass a returned proposal through review. The queue holds at most 20 requests per client per session. `service.receipts()` records successful previews and searches with only time, client, operation and delivered IDs. Both lists live in memory and disappear on restart.
+
+## Resolve a disagreement only in Kite
+
+One lab note says to restart sync after a single trial. A second source requires two reviewers. The editor can see both. The reader can see only the original decision. Compare the claims before choosing.
+
+```sh
+cli=dist/src/decisions/cli.js
+book=fixtures/decisions/contested.json
+why="A single trial cannot establish that both reviewers found no losses."
+node "$cli" ask "$book" editor en "What did we decide about offline sync?"
+node "$cli" compare "$book" kite "offline sync" hold "$why"
+```
+
+Expect `unresolved` first. Inspect each source and every ID in `retire`. The comparison is an owner operation. Never send the comparison or the approval to a client. To proceed, use the approval printed above.
+
+```sh
+approval=PASTE_COMPARISON_APPROVAL
+out=$(mktemp -d)
+node "$cli" resolve "$book" kite "offline sync" hold "$why" "$approval" "$out/chosen.json"
+node "$cli" ask "$out/chosen.json" editor en "What did we decide about offline sync?"
+```
+
+Only the exact scope and subject are affected. Other current sources with the same claim remain current. The owner's resolution log keeps the reason for choosing between sources. The selected decision's own reason and reopening condition can travel. A client whose only visible decision is retired gets no current answer. It cannot infer the identity or text of the replacement from the response.
