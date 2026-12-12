@@ -21,7 +21,7 @@
       "maxLines": 1500,
       "title": "A crash-safe archive in one folder on your computer",
       "objective": "Your context lives in one folder on your own computer, in the normal place for app data on macOS, Linux and Windows, and nothing can leave it half-written: not a crash, a full disk, two programs writing at once, or a newer version of the format. When a record is rejected you read a plain sentence saying what is wrong and where.",
-      "firstStep": "Hash an archive, reject a mixed batch and reopen it. Keep the original bytes.",
+      "firstStep": "Reopen a synthetic decision record after a failed batch. Check its source and the unchanged archive hash.",
       "dependsOn": [],
       "reviewPrerequisites": [],
       "scopePaths": [
@@ -128,7 +128,7 @@
       "maxLines": 700,
       "title": "Pin down conflicts, deletion and revocation with fixtures and realistic synthetic archives",
       "objective": "You can trust that conflicts stay visible, revoked access stays revoked and deletion is described honestly, because every rule is pinned by fixtures and checked against realistic synthetic archives at any size, never anyone's private data.",
-      "firstStep": "Hide one side of a contradiction. Compare the entire payload with a run without that side.",
+      "firstStep": "Add a private contradiction to two visible choices. Compare serialized bytes and keep owner reasons local.",
       "dependsOn": [],
       "reviewPrerequisites": [],
       "scopePaths": [
@@ -457,7 +457,7 @@
       "maxLines": 700,
       "title": "Correct a record without losing the original, and see its full history",
       "objective": "When an assistant learned something wrong you fix it in one command, and you can always see the full story of a record: what was first imported, every correction, when it was made and why.",
-      "firstStep": "Apply two corrections. Assert the second starts from the first and the source survives.",
+      "firstStep": "Correct a decision twice. Verify the original, source and ordered amendments survive.",
       "dependsOn": [
         "CH-Q73",
         "CH-Q66"
@@ -542,7 +542,7 @@
       "maxLines": 1200,
       "title": "See where your sources disagree or have changed",
       "objective": "Before an assistant acts on a contradiction or an outdated fact, you can list every place your sources disagree, with both claims and where each came from, and every record whose source file changed or disappeared; the tool never picks a winner for you.",
-      "firstStep": "Change only one source in a conflicting pair. Show both claims without ranking.",
+      "firstStep": "Change one note behind a disputed decision. Show both sources without picking a winner.",
       "dependsOn": [
         "CH-Q68",
         "CH-Q73",
@@ -825,7 +825,7 @@
       "maxLines": 700,
       "title": "Preview exactly what an assistant would receive, and why a record is hidden",
       "objective": "Before connecting an assistant you see the exact records it will get, and when it does not see something you expected, the same command tells you why: out of scope, expired, revoked or forgotten.",
-      "firstStep": "Compare preview bytes with a permitted read. Keep exclusion reasons local.",
+      "firstStep": "Compare the permitted decision IDs with the preview. Keep the explanation for a hidden source local.",
       "dependsOn": [
         "CH-Q68",
         "CH-Q77",
@@ -1317,7 +1317,7 @@
       "maxLines": 600,
       "title": "Let assistants propose new context, held for your approval",
       "objective": "Assistants can suggest what they learned about you instead of keeping it in their own memory: a proposal arrives as an uncertain inference in a pending queue, is never served to anyone until you approve it, and records which assistant proposed it.",
-      "firstStep": "Submit a proposal and immediately read as the proposer. Pending text stays hidden.",
+      "firstStep": "Propose a weaker condition from an assistant. Prove the pending text stays out of every client view.",
       "dependsOn": [
         "CH-Q81",
         "CH-Q82"
@@ -1586,7 +1586,7 @@
       "maxLines": 700,
       "title": "Prove the 0.1 promise end to end with two assistants",
       "objective": "You can rely on the whole 0.1 journey working as promised: one test walks it through the real built command, and two different assistants, one over MCP and one over HTTP, see exactly the same permitted context until one is revoked and refused everywhere while the other keeps working.",
-      "firstStep": "Read A and B on both transports, revoke A and repeat without restarting.",
+      "firstStep": "Match the selected IDs and claims on both transports. Keep A’s old response, revoke A and retry A and B without restarting.",
       "dependsOn": [
         "CH-Q81",
         "CH-Q82",
@@ -1716,7 +1716,7 @@
       "maxLines": 600,
       "title": "Approve, edit or reject what assistants proposed",
       "objective": "You stay the only one who decides what becomes part of your context: `harbor review` walks you through each pending proposal, and you approve, edit or reject it, with the proposing assistant kept in the record's lineage.",
-      "firstStep": "Edit a pending suggestion. Verify its original wording survives approval.",
+      "firstStep": "Correct a proposed condition before approval. Keep the original wording in owner history and test rejection.",
       "dependsOn": [
         "CH-Q97",
         "CH-Q74"

@@ -1,64 +1,66 @@
-# From one rule to two assistants
+# Carry decisions across assistants
 
-**Today** · [Run the validator](README.md). The [merged baseline](PROGRESS.md) includes records and grants. Everything below is a target. No setup time, latency or user benefit has been measured here.
+**Current baseline** · [The validators are on main](PROGRESS.md). The notebook is a draft. These dates, adoption goals and performance figures are targets. No provider certification or benchmark result is claimed.
 
 ## 12-month vision
 
-Move one project convention between coding assistants without handing over your conversations. Inspect the source, compare conflicting advice and preview every field before sharing. Keep the archive local. Revocation stops future reads through Harbor. Copies already exported can remain.
+Keep years of decisions useful when you switch assistants, languages or jobs. Carry the evidence and the conditions for reconsideration. Leave excluded work behind. Trace what was shared and stop future access without promising to recall copies.
 
-## Six demos and one continuing safety review
+A newcomer can recover a five-year decision without pasting a transcript. Demonstrate an independent reader and matching conflict and refusal decisions in TypeScript, Python and Rust. Target setup under 60 seconds and local projection p95 below 50 ms at 50,000 records. Measure both separately.
 
-On 11 December 2026, Tanduna listed **47 active quests** across seven wave IDs. Six scheduled waves contain 46. The earlier foundation wave keeps CH-Q12 and its own ID. Apply its threat table throughout. No active quest was complete. The 57 cancelled predecessors map to their replacements in the [quarter plan](tanduna/quarter-plan.json).
+## Six two-week rehearsals
 
-Window | Rehearsal | Evidence to show
+The 11 December 2026 public snapshot has 47 active quests in seven wave IDs. Six scheduled waves contain 46. The earlier foundation wave keeps CH-Q12 as a safety review across all six. No active quest was complete. The [quarter plan](tanduna/quarter-plan.json) maps 57 cancelled predecessors without changing their history. These demonstrations group the existing work. They do not change a published quest.
+
+Window | Rehearsal | Evidence
 ---|---|---
-W1 · 12-08 to 12-21 | Recover the local project | Interrupt a write and reopen the same records. Add a hidden contradiction and compare client bytes.
-W2 · 12-22 to 01-04 | Choose a source | Preview one rule from a named file. Reject a broken batch and prove the archive did not change.
-W3 · 01-05 to 01-18 | Resolve a disagreement | Show two sourced claims side by side. Correct one, inspect the original and forget the other.
-W4 · 01-19 to 02-01 | Rehearse the handoff | Compare the exact preview with the chosen scope. Restore a separate owner backup in a clean folder.
-W5 · 02-02 to 02-15 | Switch assistants | Read the same rule via HTTP and MCP. Revoke A, retry both transports and keep B working.
-W6 · 02-16 to 03-01 | Repeat from a clean checkout | Run the two-client journey from the package, verify the logs and round-trip a signed project pack.
+W1 · 2026-12-08 to 2026-12-21 | Keep the reason | Store a decision with its source and reopening condition. Interrupt a write, reopen the same evidence and check that a hidden note changes no client bytes.
+W2 · 2026-12-22 to 2027-01-04 | Import a contradiction | Preview a conflicting note from a named file. Skip its neighbour. A malformed batch must leave the archive unchanged.
+W3 · 2027-01-05 to 2027-01-18 | Choose within a context | Compare competing sources. Record a choice for one project. Keep the rejected evidence and verify that a different context is unchanged.
+W4 · 2027-01-19 to 2027-02-01 | Preview each disclosure | Inspect the exact bytes per client. Keep owner explanations private and restore the full backup separately.
+W5 · 2027-02-02 to 2027-02-15 | Switch assistants | Ask why over MCP and HTTP. Revoke A and retry both channels without restarting. B still reads. Pending suggestions stay out of answers.
+W6 · 2027-02-16 to 2027-03-01 | Resume on a fresh client | CH-Q84 checks selected records, refusal and delivery logs. Compare a retained copy separately. Reject a stale proposal and test signed project packs under CH-Q109.
 
-Use the [quest index](docs/quests.md) for first checks and review holds. Dates use month-day and cross from 2026 into 2027. They are rehearsal windows. The [published queue](https://tanduna.com/projects/context-harbor) also includes extensions such as sync and SDKs. Their presence in a wave does not certify readiness.
+[Quest checks](docs/quests.md) · [Agent operations and evidence](docs/decision-workflow.md) · [Public queue](https://tanduna.com/projects/context-harbor)
 
-The shortest useful experiment starts with CH-Q68 in memory. CH-Q66 gives it durable storage. Imports and the CLI feed grants, preview and delivery logging. CH-Q80 supplies one engine for both transports. CH-Q84 proves parity and refusal. CH-Q85 is an owner backup. CH-Q109 is a separate signed pack. A scoped client export must never substitute a whole backup or give a recipient a reusable grant.
+## Q1 · Dec 2026–Feb 2027 · Recover one decision with a second assistant
 
-## Q1 · Dec 2026–Feb 2027 · Carry one rule into a second assistant
+By March 1, rehearse a handoff from a selected source to two independently bound clients.
 
-Aim for a v0.1 rehearsal by March 1. Use two separate grants on a synthetic project.
+- Compare contradictory notes, preserve original evidence and reject a wrong or stale suggestion.
+- Match preview and delivery on HTTP and MCP. Revoke A without restarting. B must still read. Show the retained copy separately.
+- Restore a full owner backup in a clean folder and reject a tampered bundle. Never use it as the client export.
 
-- Select a named file, inspect its provenance and correct a conflict without destroying the original.
-- Compare preview and received records over local HTTP and MCP. Revoke A and retry A and B on both transports.
-- Restore an owner bundle separately. Reject tampering and check that no tokens travel.
+## Q2 · Mar–May 2027 · Resolve contradictions across selected work
 
-## Q2 · Mar–May 2027 · Switch tools during everyday work
+Use the same operations from a notebook, CLI, module, local API and compatible agent tools.
 
-Move between Claude Code, Codex and Cursor with explicit setup and review.
+- Compare a note, a repository decision and a scoped preference. Correct only one context. Prove an unselected neighbour was never read.
+- Try Codex, Claude Code, Antigravity and T3 Code through supported routes. Publish compatibility evidence per client, including refusals and unavailable features.
+- Target an installed CLI to first correct read in under 60 seconds. Target search p95 below 50 ms on 10,000 records. Count failed attempts.
 
-- Time an installed CLI through the first correct scoped read. Target under 60 seconds and report failed attempts.
-- Change an approved source and verify its neighbour stays unread. Review proposed inferences before sharing.
-- Search 10,000 records with lineage. Target p95 below 50 ms and compare hidden-only queries with empty results.
+## Q3 · Jun–Aug 2027 · Switch agents midway and offboard safely
 
-## Q3 · Jun–Aug 2027 · Leave a team without leaving access behind
+Resume work offline, then reconcile an edit and a departure when connectivity returns.
 
-Separate personal and team data across devices under user-held keys.
+- Take a selective Markdown and JSON pack to another agent. Return a proposal and reject it if a manual edit intervened.
+- Separate team and personal scopes, revoke a contractor and distinguish a correction acknowledgement from an earlier disclosed copy.
+- Recover encrypted backups, reject a wrong key and converge offline edits without silently choosing a winner. Run importer and bridge conformance checks in CI.
 
-- Remove a teammate and replay cached access. Compare team-only output with and without a personal archive.
-- Restore an encrypted backup, reject a wrong key and converge two offline edits without silently resolving a conflict.
-- Run the Adapter Conformance Kit in importer and bridge CI. Deliberately broken adapters must fail by name.
+## Q4 · Sep–Nov 2027 · Prove Standard v1.0 independently
 
-## Q4 · Sep–Nov 2027 · Make Standard v1.0 independently testable
+Invite an independent contributor to extend a reader using the public specification alone.
 
-Freeze records, grants, projections, receipts and bundles only after interoperability checks.
-
-- Round-trip one corpus across TypeScript, Python and Rust. Require matching refusals, unresolved conflicts and source history.
-- Target local p95 below 50 ms over 50,000 records. Publish the fixture seed, hardware, runtime, warmup, sample count and distribution with any result.
-- Compare repeated explanations, wrong advice and maintenance time in consented paired trials. Report failures and sample size.
+- Round-trip the same corpus in TypeScript, Python and Rust. Match source history, unresolved conflicts, withdrawals and refusals before freezing the format.
+- Test local projection p95 below 50 ms over 50,000 records and onboarding under 60 seconds. Report hardware, runtime, seed, warmup, sample count, failures and distribution.
+- Run consented paired trials. Publish continuity, stale decisions reused, unintended disclosures and time spent correcting context.
 
 ## Beyond year one
 
-**3 years** · Teams can carry project conventions across tools they operate themselves. Three independent implementations pass an open suite governed by a working group. Reopen a project pack on another device and verify departure blocks the next read. Repeat a consented annual study of repeated explanations and stale advice.
+**3 years** · By 2029, independent assistants can exchange and inspect decisions without the original provider. Three independent implementations pass an openly governed suite for decisions, grants, refusals and corrections. A contributor can add a profession-specific importer, preference vocabulary or reader without a hosted account.
 
-**12 months** · A developer can switch providers and audit the whole handoff. Replay a migration across independent implementations with no unselected records. Trace a past disclosure to its grant and verify refusal after offboarding.
+**5 years** · By 2031, carry a decade of work across providers while keeping professional and personal identities separate. Trace a correction to consenting recipients and distinguish acknowledgements from unknown delivery. Repeat an annual consented study of stale decisions, repeated explanations and time spent maintaining context.
 
-Year one excludes hosted multi-tenant storage, whole-device ingestion, silent watchers and retrieval without verifiable sources. A recipient may retain an earlier copy.
+**2036** · People and institutions can retain the reasons behind their work across careers, tools and languages. Recover an abandoned personal design in another language without producing any employer-only evidence. Show the owner what a former contractor received, then prove new reads fail while retained copies are still possible.
+
+Year one excludes hosted multi-tenant storage, whole-device ingestion, silent watching and retrieval without verifiable sources. A recipient may retain an earlier copy.

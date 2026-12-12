@@ -15,6 +15,15 @@ These PRs are independent GitHub proposals. None reserves or completes a quest. 
 - [#23 · CH-Q66](https://github.com/thepianistdirector/context-harbor/pull/23) tests local persistence, locking, format checks and validation errors.
 - [#24 · CH-Q12](https://github.com/thepianistdirector/context-harbor/pull/24) proposes the threat table from its earlier pinned base.
 
+## Research notebook drafts
+
+[Start the walkthrough](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/notebook.md) on the dedicated draft branch. The work builds on #21. These tests exercise synthetic data and local clients. They do not complete a published quest.
+
+- [#25](https://github.com/thepianistdirector/context-harbor/pull/25) and [#26](https://github.com/thepianistdirector/context-harbor/pull/26) carry source, reason and reopening conditions through an offline reader.
+- [#27](https://github.com/thepianistdirector/context-harbor/pull/27) and [#28](https://github.com/thepianistdirector/context-harbor/pull/28) separate suggestions from owner changes and preserve manual edits.
+- [#29](https://github.com/thepianistdirector/context-harbor/pull/29) compares live local HTTP and MCP sessions through revocation.
+- [#30](https://github.com/thepianistdirector/context-harbor/pull/30) and [#31](https://github.com/thepianistdirector/context-harbor/pull/31) quote evidence locally and let the owner resolve just one disagreement.
+
 ## Historical notes
 
 The following entries record earlier publications. Their availability statements are historical. [Original contracts](TASKS.md), [machine-readable contracts](task-contracts.json) and [launch plan](project-plan.json) predate the current queue.

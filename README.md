@@ -1,12 +1,29 @@
 # Context Harbor
 
-Switch coding assistants without pasting a private conversation. Take one project rule with you, see who wrote it and decide which assistant can read it next.
+**Take your reasoning with you.** Switch coding assistants without handing over a private conversation. Keep the source of a decision, why you made it and what would change your mind.
 
-**Try today** · Validate a synthetic record on your machine. The TypeScript model and validators are on main. The local archive, command-line tool and assistant connections are planned. No account, chat export or API key is needed for this example.
+In this fictional case, a team paused offline sync five years ago after a merge lost edits. One lab note now recommends restarting. Can a different assistant explain when to try again in Spanish without seeing a private notebook?
 
-**Try the draft** · [Run the two-client demo](https://github.com/thepianistdirector/context-harbor/blob/f767ab3c09536b33273a49789b3531b7e9a95135/docs/handoff.md) on the [demo branch](https://github.com/thepianistdirector/context-harbor/tree/feat/one-rule-handoff). Select two or four spaces, inspect the exact export, then revoke one client. Both clients are local test programs.
+**On main** · The TypeScript library validates records and grants. [Try one rule below](#try-one-convention).
 
-**First contribution** · Review [the CH-Q12 threat table](https://github.com/thepianistdirector/context-harbor/pull/24). Try to find a case where a cached copy could be mistaken for a fresh read. Suggest a check that tells them apart. [Check the brief and claim before coding](CONTRIBUTING.md).
+**In the [research notebook draft](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/notebook.md)** · Compare sources, preview the exact export, send it through an independent Python reader and correct a bad suggestion. Revoke one client and see why an earlier copy still exists.
+
+**First contribution** · Try a question that should receive no answer. For example, ask why an unrelated project was cancelled. Record the exact response and check that it reveals no hidden IDs. See the [test index](docs/quests.md) and [contribution rules](CONTRIBUTING.md) before claiming work.
+
+## Try the five-year switch
+
+Use a fresh folder with Node 22+, npm and Python 3.11+. This checks out the draft branch. Use the synthetic notebook only. No model account or private files are needed.
+
+```sh
+git clone --single-branch --branch feat/notebook-walkthrough https://github.com/thepianistdirector/context-harbor.git harbor-demo
+cd harbor-demo
+npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+npm run notebook
+```
+
+Type `hold` to choose the more cautious decision. Review the JSON. Type `send` to transfer just that selection locally. When the editor proposes a single review, type `reject` or enter a stronger condition. Check the new preview before typing `accept`. The reader stays connected when the editor loses access. All edits in this rehearsal are temporary.
+
+The assistant classifies a narrow range of English questions and quotes existing wording. A person supplied the translation. The wrong suggestion is scripted. [Keep an editable version](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/decision-packs.md) or [test MCP and local HTTP](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/decision-transports.md) separately. No named provider integration has been certified.
 
 ## Try one convention
 
@@ -39,13 +56,10 @@ JS
 
 Expect `true`, then `provenance`. Remove the source and the record fails validation. A valid record says where a claim came from. Validation alone cannot prove the claim is true or grant permission to share it.
 
-## The handoff we are building
+## What should travel?
 
-1. Select the Kite rule above. Leave the rest of the notebook local. If another source says four spaces, see both claims and their sources before deciding.
-2. Preview the entire outgoing view, including source references and any correction history. A file name itself can be sensitive. Cancel if any field is wrong.
-3. Export only the selected view. Reopen it in a second local client and compare the rule and its source. A full owner backup would contain much more.
-4. Revoke the first grant and retry both clients. Only the second should receive a fresh view. An already exported file or provider copy can survive revocation.
+The decision, evidence and reopening condition you inspected. A reference can reveal a filename or author, so check every field. Keep owner history and unrelated work local. A scoped export can be read offline after revocation. It carries no authority to request another copy or change your notebook.
 
-[Data model](docs/spec/context-model.md) · [Demo milestones](ROADMAP.md) · [Quest checks](docs/quests.md) · [Merged work](PROGRESS.md) · [Tanduna](https://tanduna.com/projects/context-harbor) · [AGPL-3.0](LICENSE)
+[Data model](docs/spec/context-model.md) · [Roadmap](ROADMAP.md) · [Agent workflow](docs/decision-workflow.md) · [Progress](PROGRESS.md) · [Tanduna](https://tanduna.com/projects/context-harbor) · [AGPL-3.0](LICENSE)
 
 ![Illustration of separate gates controlling which cargo leaves a harbor](docs/assets/tanduna/cover.jpg)

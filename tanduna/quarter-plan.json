@@ -9,8 +9,8 @@
       "wave": 1,
       "start": "2026-12-08",
       "end": "2026-12-21",
-      "name": "Recover the local project",
-      "outcome": "Interrupt a write and reopen the same records. Add a hidden contradiction and compare client bytes.",
+      "name": "Keep the reason",
+      "outcome": "Store a decision with its source and reopening condition. Interrupt a write, reopen the same evidence and check that a hidden note changes no client bytes.",
       "quests": [
         "CH-Q66",
         "CH-Q67",
@@ -23,8 +23,8 @@
       "wave": 2,
       "start": "2026-12-22",
       "end": "2027-01-04",
-      "name": "Choose a source",
-      "outcome": "Preview one rule from a named file. Reject a broken batch and prove the archive did not change.",
+      "name": "Import a contradiction",
+      "outcome": "Preview a conflicting note from a named file. Skip its neighbour. A malformed batch must leave the archive unchanged.",
       "quests": [
         "CH-Q70",
         "CH-Q71",
@@ -35,8 +35,8 @@
       "wave": 3,
       "start": "2027-01-05",
       "end": "2027-01-18",
-      "name": "Resolve a disagreement",
-      "outcome": "Show two sourced claims side by side. Correct one, inspect the original and forget the other.",
+      "name": "Choose within a context",
+      "outcome": "Compare competing sources. Record a choice for one project. Keep the rejected evidence and verify that a different context is unchanged.",
       "quests": [
         "CH-Q73",
         "CH-Q74",
@@ -52,8 +52,8 @@
       "wave": 4,
       "start": "2027-01-19",
       "end": "2027-02-01",
-      "name": "Rehearse the handoff",
-      "outcome": "Compare the exact preview with the chosen scope. Restore a separate owner backup in a clean folder.",
+      "name": "Preview each disclosure",
+      "outcome": "Inspect the exact bytes per client. Keep owner explanations private and restore the full backup separately.",
       "quests": [
         "CH-Q77",
         "CH-Q78",
@@ -68,7 +68,7 @@
       "start": "2027-02-02",
       "end": "2027-02-15",
       "name": "Switch assistants",
-      "outcome": "Read the same rule via HTTP and MCP. Revoke A, retry both transports and keep B working.",
+      "outcome": "Ask why over MCP and HTTP. Revoke A and retry both channels without restarting. B still reads. Pending suggestions stay out of answers.",
       "quests": [
         "CH-Q80",
         "CH-Q81",
@@ -87,8 +87,8 @@
       "wave": 6,
       "start": "2027-02-16",
       "end": "2027-03-01",
-      "name": "Repeat from a clean checkout",
-      "outcome": "Run the two-client journey from the package, verify the logs and round-trip a signed project pack.",
+      "name": "Resume on a fresh client",
+      "outcome": "CH-Q84 checks selected records, refusal and delivery logs. Compare a retained copy separately. Reject a stale proposal and test signed project packs under CH-Q109.",
       "quests": [
         "CH-Q83",
         "CH-Q84",

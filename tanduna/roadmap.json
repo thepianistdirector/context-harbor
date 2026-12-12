@@ -1,30 +1,36 @@
 {
-  "vision": "Move one project convention between coding assistants without handing over your conversations. Inspect the source, compare conflicting advice and preview every field before sharing. Keep the archive local. Revocation stops future reads through Harbor. Copies already exported can remain.",
+  "vision": "Keep years of decisions useful when you switch assistants, languages or jobs. Carry the evidence and the conditions for reconsideration. Leave excluded work behind. Trace what was shared and stop future access without promising to recall copies.",
   "horizons": [
     {
       "label": "12 months",
-      "summary": "A developer can switch providers and audit the whole handoff.",
+      "summary": "A newcomer can recover a five-year decision without pasting a transcript.",
       "goals": [
-        "Replay a migration across independent implementations with no unselected records.",
-        "Trace a past disclosure to its grant and verify refusal after offboarding."
+        "Demonstrate an independent reader and matching conflict and refusal decisions in TypeScript, Python and Rust.",
+        "Target setup under 60 seconds and local projection p95 below 50 ms at 50,000 records. Measure both separately."
       ]
     },
     {
       "label": "3 years",
-      "summary": "Teams can carry project conventions across tools they operate themselves.",
+      "summary": "By 2029, independent assistants can exchange and inspect decisions without the original provider.",
       "goals": [
-        "Three independent implementations pass an open suite governed by a working group.",
-        "Reopen a project pack on another device and verify departure blocks the next read.",
-        "Repeat a consented annual study of repeated explanations and stale advice."
+        "Three independent implementations pass an openly governed suite for decisions, grants, refusals and corrections.",
+        "A contributor can add a profession-specific importer, preference vocabulary or reader without a hosted account."
       ]
     },
     {
       "label": "5 years",
-      "summary": "Target a portable standard with verifiable permissions.",
+      "summary": "By 2031, carry a decade of work across providers while keeping professional and personal identities separate.",
       "goals": [
-        "Set up a second assistant in under 60 seconds from an installed CLI.",
-        "Target local projection p95 below 50 ms on 50,000 records.",
-        "Run the same refusal, conflict and restore cases in TypeScript, Python and Rust."
+        "Trace a correction to consenting recipients and distinguish acknowledgements from unknown delivery.",
+        "Repeat an annual consented study of stale decisions, repeated explanations and time spent maintaining context."
+      ]
+    },
+    {
+      "label": "2036",
+      "summary": "People and institutions can retain the reasons behind their work across careers, tools and languages.",
+      "goals": [
+        "Recover an abandoned personal design in another language without producing any employer-only evidence.",
+        "Show the owner what a former contractor received, then prove new reads fail while retained copies are still possible."
       ]
     }
   ],
@@ -32,45 +38,45 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "Carry one rule into a second assistant",
-      "summary": "Aim for a v0.1 rehearsal by March 1. Use two separate grants on a synthetic project.",
+      "theme": "Recover one decision with a second assistant",
+      "summary": "By March 1, rehearse a handoff from a selected source to two independently bound clients.",
       "goals": [
-        "Select a named file, inspect its provenance and correct a conflict without destroying the original.",
-        "Compare preview and received records over local HTTP and MCP. Revoke A and retry A and B on both transports.",
-        "Restore an owner bundle separately. Reject tampering and check that no tokens travel."
+        "Compare contradictory notes, preserve original evidence and reject a wrong or stale suggestion.",
+        "Match preview and delivery on HTTP and MCP. Revoke A without restarting. B must still read. Show the retained copy separately.",
+        "Restore a full owner backup in a clean folder and reject a tampered bundle. Never use it as the client export."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "Switch tools during everyday work",
-      "summary": "Move between Claude Code, Codex and Cursor with explicit setup and review.",
+      "theme": "Resolve contradictions across selected work",
+      "summary": "Use the same operations from a notebook, CLI, module, local API and compatible agent tools.",
       "goals": [
-        "Time an installed CLI through the first correct scoped read. Target under 60 seconds and report failed attempts.",
-        "Change an approved source and verify its neighbour stays unread. Review proposed inferences before sharing.",
-        "Search 10,000 records with lineage. Target p95 below 50 ms and compare hidden-only queries with empty results."
+        "Compare a note, a repository decision and a scoped preference. Correct only one context. Prove an unselected neighbour was never read.",
+        "Try Codex, Claude Code, Antigravity and T3 Code through supported routes. Publish compatibility evidence per client, including refusals and unavailable features.",
+        "Target an installed CLI to first correct read in under 60 seconds. Target search p95 below 50 ms on 10,000 records. Count failed attempts."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Leave a team without leaving access behind",
-      "summary": "Separate personal and team data across devices under user-held keys.",
+      "theme": "Switch agents midway and offboard safely",
+      "summary": "Resume work offline, then reconcile an edit and a departure when connectivity returns.",
       "goals": [
-        "Remove a teammate and replay cached access. Compare team-only output with and without a personal archive.",
-        "Restore an encrypted backup, reject a wrong key and converge two offline edits without silently resolving a conflict.",
-        "Run the Adapter Conformance Kit in importer and bridge CI. Deliberately broken adapters must fail by name."
+        "Take a selective Markdown and JSON pack to another agent. Return a proposal and reject it if a manual edit intervened.",
+        "Separate team and personal scopes, revoke a contractor and distinguish a correction acknowledgement from an earlier disclosed copy.",
+        "Recover encrypted backups, reject a wrong key and converge offline edits without silently choosing a winner. Run importer and bridge conformance checks in CI."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "Make Standard v1.0 independently testable",
-      "summary": "Freeze records, grants, projections, receipts and bundles only after interoperability checks.",
+      "theme": "Prove Standard v1.0 independently",
+      "summary": "Invite an independent contributor to extend a reader using the public specification alone.",
       "goals": [
-        "Round-trip one corpus across TypeScript, Python and Rust. Require matching refusals, unresolved conflicts and source history.",
-        "Target local p95 below 50 ms over 50,000 records. Publish the fixture seed, hardware, runtime, warmup, sample count and distribution with any result.",
-        "Compare repeated explanations, wrong advice and maintenance time in consented paired trials. Report failures and sample size."
+        "Round-trip the same corpus in TypeScript, Python and Rust. Match source history, unresolved conflicts, withdrawals and refusals before freezing the format.",
+        "Test local projection p95 below 50 ms over 50,000 records and onboarding under 60 seconds. Report hardware, runtime, seed, warmup, sample count, failures and distribution.",
+        "Run consented paired trials. Publish continuity, stale decisions reused, unintended disclosures and time spent correcting context."
       ]
     }
   ]
