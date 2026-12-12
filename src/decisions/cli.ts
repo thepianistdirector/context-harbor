@@ -1,4 +1,5 @@
 import { digest, openPack, preview, readNotebook, requireValid } from "./pack.js";
+import { approve, propose, review } from "./review.js";
 import { readText, saveNew } from "./files.js";
 import { CorrectedClaimError } from "./pack.js";
 
@@ -6,6 +7,9 @@ const help = `Decision notebook
   preview NOTEBOOK CLIENT json|md
   export NOTEBOOK CLIENT json|md SHA256 NEW_FILE
   reopen JSON_FILE SHA256
+  propose JSON_FILE CLIENT SHA256 ID reason|reopenWhen TEXT
+  review NOTEBOOK CLIENT PROPOSAL [OWNER_TEXT]
+  approve NOTEBOOK CLIENT PROPOSAL APPROVAL NEW_NOTEBOOK [OWNER_TEXT]
 
 Preview writes the complete selection to stdout and its digest to stderr.
 Inspect it before export. Use a new local filename in a trusted folder.
@@ -27,6 +31,23 @@ function execute(args: string[]) {
   if (args.length === 0 || args[0] === "--help") return console.log(help);
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);
+  if (op === "propose") {
+    const [, , , base, id, field, text] = args;
+    requireValid(args.length === 7 && base && id && text && (field === "reason" || field === "reopenWhen"));
+    return console.log(JSON.stringify(propose(readText(file), base, id, field, text, client), null, 2));
+  }
+  if (op === "review" || op === "approve") {
+    requireValid(format);
+    const body = readText(file);
+    const input: unknown = JSON.parse(readText(format));
+    const now = new Date().toISOString();
+    if (op === "review") {
+      requireValid(args.length === 4 || args.length === 5);
+      return console.log(JSON.stringify(review(body, client, input, now, expected), null, 2));
+    }
+    requireValid(output && expected && (args.length === 6 || args.length === 7));
+    return saveNew(output, approve(body, client, input, now, expected, args[6]));
+  }
   if (op === "reopen" && args.length === 3) {
     const bytes = readText(file);
     openPack(bytes, client);
@@ -48,7 +69,11 @@ function execute(args: string[]) {
 
 try {
   run(process.argv.slice(2));
-} catch {
-  console.error("Request refused. Check the file, access, preview digest and unused output path.");
+} catch (error) {
+  if (error instanceof Error && error.message === "Stale proposal") {
+    console.error("Stale proposal. Create a fresh preview and request a new proposal.");
+  } else if (error instanceof Error && error.message === "Review again") {
+    console.error("The notebook or proposed edit changed. Review again before approval.");
+  } else console.error("Request refused. Check the file, access, preview digest and unused output path.");
   process.exitCode = 1;
 }

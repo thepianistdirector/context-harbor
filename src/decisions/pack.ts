@@ -12,7 +12,20 @@ export interface Wording {
 
 type Standing = "current" | "retired";
 
+interface Amendment {
+  actor: "owner";
+  at: string;
+  field: "reason" | "reopenWhen";
+}
+
+function amendment({ actor, at, field }: Amendment): Amendment {
+  requireValid(actor === "owner" && isText(at) && new Date(at).toISOString() === at &&
+    (field === "reason" || field === "reopenWhen"));
+  return { actor, at, field };
+}
+
 export interface Decision {
+  history?: Array<Amendment & { before: string; proposed: string; after: string; client: string; manualEditFrom?: string }>;
   standing: Standing;
   record: ContextRecord;
   language: string;
@@ -29,6 +42,7 @@ export interface Notebook {
 }
 
 export interface PortableDecision extends Wording {
+  amendment?: Amendment;
   standing: Standing;
   id: string;
   subject: string;
@@ -108,6 +122,18 @@ export function readNotebook(json: string): Notebook {
     requireValid(validateContextRecord(r).ok && r.kind === "sourced_fact" && r.scopes.length === 1);
     checkId(r.id);
     original(d);
+    if (d.history !== undefined) {
+      requireValid(Array.isArray(d.history));
+      const latest = new Map<Amendment["field"], string>();
+      for (const entry of d.history) {
+        amendment(entry);
+        const prior = latest.get(entry.field);
+        if (prior !== undefined && prior !== entry.before) requireValid(entry.manualEditFrom === prior);
+        else requireValid(entry.manualEditFrom === undefined);
+        latest.set(entry.field, entry.after);
+        requireValid([entry.before, entry.proposed, entry.after, entry.client].every(isText));
+      }
+    }
     if (d.translation !== undefined) {
       wording(d.translation);
       requireValid(isText(d.translation.originalDigest));
@@ -159,6 +185,7 @@ function portable(d: PortableDecision): PortableDecision {
     id, subject, scope, kind: d.kind, standing: d.standing, ...wording(d),
     source: { sourceType, sourceRef, capturedAt, actor, ...(contentSha256 && { contentSha256 }) },
     ...(supersedes !== undefined && { supersedes }),
+    ...(d.amendment !== undefined && { amendment: amendment(d.amendment) }),
     ...(translation !== undefined && { translation: wording(translation) }),
   };
 }
@@ -185,6 +212,7 @@ function markdown(pack: ReturnType<typeof assemble>) {
         "    Why: " + w.reason, "    Reopen when: " + w.reopenWhen);
     }
     lines.push("    Source: " + JSON.stringify(d.source));
+    if (d.amendment) lines.push("    Latest owner edit: " + JSON.stringify(d.amendment));
     if (d.supersedes) lines.push("    Supersedes: " + d.supersedes);
     lines.push("");
   }
@@ -206,10 +234,14 @@ export function preview(book: Notebook, clientId: string, now: string) {
     // Refuse only if the affected decision is actually in this client's selection.
     requireOriginalClaim(d.record);
     const text = original(d);
+    // A hand edit leaves earlier approvals intact but is not itself an approval.
+    const last = d.history?.at(-1);
+    const lastEdit = last && d[last.field] === last.after ? last : undefined;
     const translated = d.translation?.originalDigest === digest(JSON.stringify(text));
     return portable({
       id, subject, scope: scopes[0]!, standing: d.standing, kind: "sourced_fact", ...text, source: provenance,
       ...(d.supersedes && visible.has(d.supersedes) && { supersedes: d.supersedes }),
+      ...(lastEdit && { amendment: lastEdit }),
       ...(translated && d.translation && { translation: d.translation }),
     });
   });
