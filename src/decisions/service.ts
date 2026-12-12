@@ -50,13 +50,13 @@ export function decisionService(load: () => string, clock = () => new Date().toI
   }
 
   // Bind identity on the owner side. Request bodies never supply a client ID.
-  function bind(client: string) {
+  function bind(client: string, { readOnly = false } = {}) {
     return (name: string, args: unknown) => {
       try {
         const book = readNotebook(load());
         const at = clock();
         const access = book.access.find(a => a.grant.clientId === client)!;
-        const canPropose = access.canPropose === true;
+        const canPropose = !readOnly && access.canPropose === true;
         switch (name) {
           case "grant.inspect": {
             exact(args, []);
