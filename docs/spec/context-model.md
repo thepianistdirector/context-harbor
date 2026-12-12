@@ -1,6 +1,6 @@
-# Context Harbor Data Model & Two-Assistant Projection Walkthrough (W1-T1)
+# Records, sources and grants
 
-This specification defines Context Harbor's core epistemic record model, provenance contract, non-destructive correction history, and sharing grant projections implemented in [`src/schema/types.ts`](../../src/schema/types.ts) and [`src/schema/validate.ts`](../../src/schema/validate.ts).
+The [types](../../src/schema/types.ts) and [validators](../../src/schema/validate.ts) describe local data. The walkthrough below specifies intended policy. It does not demonstrate live access control.
 
 ## 1. Epistemic Kinds (Never Collapsed Into a Truth Score)
 
@@ -45,7 +45,9 @@ Alex creates two scoped grants:
   - `allowedKinds`: `["stated_preference", "sourced_fact", "uncertain_inference"]`
   - Active until `2026-12-15T14:20:00Z`
 
-### Record-by-Record Projection Results
+### Expected results
+
+This example treats scopes as alternative labels. A matching label makes the record eligible. Restrict outgoing labels to the permitted intersection and check every nested field before delivery. Group disagreements only after filtering. Owner decisions, including the exclusions below, stay local.
 
 | Record ID | Assistant A (`claude-code`) | Why (A) | Assistant B (`codex`) | Why (B) |
 |---|---|---|---|---|
@@ -55,4 +57,6 @@ Alex creates two scoped grants:
 | `rec_fact_exp` | **Excluded** (hidden) | `expiresAt` is in the past relative to `2026-12-08T15:00:00Z`. | **Excluded** (hidden) | Outside scope and expired. |
 | `rec_priv_01` | **Excluded** (hidden) | `personal:health` is outside Grant A; zero count or ID leaked. | **Excluded** (hidden) | `personal:health` is outside Grant B; zero count or ID leaked. |
 
-If Alex later revokes `grant_claude_01`, every subsequent request from `assistant:claude-code` returns `status: "revoked"` with `records: []` and the `thirdPartyCopyNotice` reminding Alex that prior transcripts delivered to that provider are outside Context Harbor's control.
+If Alex later revokes `grant_claude_01`, the local owner preview returns `status: "revoked"` with `records: []` and the `thirdPartyCopyNotice` reminding Alex that prior transcripts delivered to that provider are outside Context Harbor's control.
+
+A remote client should receive the same refusal as an unknown client. Keep detailed reasons in the owner view. A tombstone alone does not scrub stored content.

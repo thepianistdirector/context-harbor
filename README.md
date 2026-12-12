@@ -1,57 +1,65 @@
 # Context Harbor
 
-**Your AI context, on your computer, shared only on your terms.** Context Harbor is being built to keep the preferences, facts and decisions your AI assistants need in an archive on your own machine that you can read. Every item will say where it came from, and you will choose exactly what each assistant may see: Claude Code, Codex, Cursor or a local model. The goal: connect a new assistant in under a minute, and cut any of them off at once. It is open source (AGPL-3.0): a TypeScript/Node command-line tool, a local MCP/HTTP server and an open format.
+**Take your reasoning with you.** Switch coding assistants without handing over a private conversation. Keep the source of a decision, why you made it and what would change your mind.
 
-![A small harbor at dusk: a lit warehouse holds the user's crates of context, and each boat receives only the crates its pier gate allows (illustration)](docs/assets/tanduna/cover.jpg)
+In this fictional case, a team paused offline sync five years ago after a merge lost edits. One lab note now recommends restarting. Can a different assistant explain when to try again in Spanish without seeing a private notebook?
 
-## Status
+**On main** · The TypeScript library validates records and grants. [Try one rule below](#try-one-convention).
 
-**What works today:** the typed context model on strict TypeScript/Node 22. It has three kinds of record (stated preference, sourced fact, uncertain inference), mandatory provenance, correction history that keeps the original, sharing grants, runtime validators and CI.
+**In the [research notebook draft](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/notebook.md)** · Compare sources, preview the exact export, send it through an independent Python reader and correct a bad suggestion. Revoke one client and see why an earlier copy still exists.
 
-**What does not exist yet:** the `harbor` command, the importers, and the MCP and HTTP servers. The next three months (December 8 to March 1) are planned as 6 two-week waves and 58 quests that end in **version 0.1**: import the files you choose, correct what was learned, and connect two different assistants to the same permissioned context, and revoke either one instantly. See [`ROADMAP.md`](ROADMAP.md) for the waves, the 12-month plan and where the project is heading over 3 and 5 years, and [`PROGRESS.md`](PROGRESS.md) for what has landed.
+**First contribution** · Try a question that should receive no answer. For example, ask why an unrelated project was cancelled. Record the exact response and check that it reveals no hidden IDs. See the [test index](docs/quests.md) and [contribution rules](CONTRIBUTING.md) before claiming work.
 
-## What Context Harbor changes
+## Try the five-year switch
 
-- **Switch assistants without starting over.** One context layer that you own works across Claude, Codex, Cursor, ChatGPT and local models.
-- **Know where every fact came from.** Each record is a stated preference, a sourced fact or an uncertain inference, linked to its source. Conflicts stay visible, and corrections keep the original evidence.
-- **Share sharply, revoke honestly.** Each assistant sees only its grant. Revoking blocks future reads immediately, and the tool says plainly that copies already sent to a provider cannot be erased.
-- **Clear year-1 boundaries.** No hosted multi-tenant cloud, no whole-device scanning, and no opaque retrieval without source lineage.
+Use a fresh folder with Node 22+, npm and Python 3.11+. This checks out the draft branch. Use the synthetic notebook only. No model account or private files are needed.
 
-## How to Run
+```sh
+git clone --single-branch --branch feat/notebook-walkthrough https://github.com/thepianistdirector/context-harbor.git harbor-demo
+cd harbor-demo
+npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+npm run notebook
+```
 
-Requires **Node.js 22+**.
+Type `hold` to choose the more cautious decision. Review the JSON. Type `send` to transfer just that selection locally. When the editor proposes a single review, type `reject` or enter a stronger condition. Check the new preview before typing `accept`. The reader stays connected when the editor loses access. All edits in this rehearsal are temporary.
+
+The assistant classifies a narrow range of English questions and quotes existing wording. A person supplied the translation. The wrong suggestion is scripted. [Keep an editable version](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/decision-packs.md) or [test MCP and local HTTP](https://github.com/thepianistdirector/context-harbor/blob/4f7da1f34be54361afe453d32203fd86a4b80e72/docs/decision-transports.md) separately. No named provider integration has been certified.
+
+## Try one convention
+
+Use Node.js 22+ and npm. From a new checkout, install development dependencies and build the library.
 
 ```sh
 git clone https://github.com/thepianistdirector/context-harbor.git
 cd context-harbor
-
-npm install
-node scripts/validate-repo.mjs   # repository and quest validation
-npm run typecheck
-npm test
+npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+npm run build
 ```
 
-## How to Contribute
+Paste this into a POSIX shell in the repository. It reads no project files beyond the built library.
 
-Context Harbor welcomes human contributors and agent-assisted pull requests, through **Tanduna** or directly on **GitHub**:
+```sh
+node --input-type=module <<'JS'
+import { validateContextRecord } from './dist/src/index.js'
+const claim = 'Use two spaces for indentation.'
+const createdAt = '2026-12-11T10:00:00Z'
+const rule = {
+  id: 'indent', subject: 'indentation', kind: 'stated_preference',
+  scopes: ['project:kite'], claim, originalClaim: claim, corrections: [], createdAt,
+  provenance: { sourceType: 'local_file', sourceRef: 'kite.md#L3',
+    actor: 'demo-author', capturedAt: createdAt }
+}
+console.log(validateContextRecord(rule).ok)
+console.log(validateContextRecord({ ...rule, provenance: undefined }).issues[0].path)
+JS
+```
 
-1. **Pick a quest.** Quests are claimable on [Tanduna](https://tanduna.com/p/context-harbor) once their plan is published, and the source of truth is [`tanduna/quests.json`](tanduna/quests.json). Each quest has a goal, concrete steps, allowed paths, required commands and acceptance criteria. Start with a quest whose dependencies are merged.
-2. **Claim it.** Claim it on Tanduna, or comment on (or open) a GitHub issue titled with the quest ID. Then follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md): failing test first, synthetic data only, one focused pull request.
-3. **Ready right now:**
-   - `CH-Q02`: conflict, staleness, revocation and deletion fixtures with a projection evaluator.
-   - `CH-Q03`: JSON Schema definitions for records, grants and exports.
-   - `CH-Q11` (`good first issue`): setup guides and config templates for several assistants.
-   - `CH-Q12` (`good first issue`): threat model and the boundary for third-party copies.
-   - `CH-Q13`: the atomic local archive, which unlocks waves 2 to 7.
-   - `CH-Q16` and `CH-Q17` (`good first issue`): stable record fingerprints and a seeded synthetic data generator.
+Expect `true`, then `provenance`. Remove the source and the record fails validation. A valid record says where a claim came from. Validation alone cannot prove the claim is true or grant permission to share it.
 
-## Related Work
+## What should travel?
 
-- [Mem0](https://github.com/mem0ai/mem0)
-- [Solid](https://solidproject.org/about)
+The decision, evidence and reopening condition you inspected. A reference can reveal a filename or author, so check every field. Keep owner history and unrelated work local. A scoped export can be read offline after revocation. It carries no authority to request another copy or change your notebook.
 
-These are related open references, not partners or endorsements. Dependencies and licenses are evaluated before adoption.
+[Data model](docs/spec/context-model.md) · [Roadmap](ROADMAP.md) · [Agent workflow](docs/decision-workflow.md) · [Progress](PROGRESS.md) · [Tanduna](https://tanduna.com/projects/context-harbor) · [AGPL-3.0](LICENSE)
 
-## License
-
-Published under [GNU AGPL-3.0](LICENSE). Image prompts and provenance: [`docs/assets/tanduna/IMAGES.md`](docs/assets/tanduna/IMAGES.md) and [`assets/README.md`](assets/README.md).
+![Illustration of separate gates controlling which cargo leaves a harbor](docs/assets/tanduna/cover.jpg)

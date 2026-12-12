@@ -1,37 +1,36 @@
 {
-  "vision": "Every AI assistant keeps its own memory of you, locked inside its vendor's product, so switching means starting over or handing private context to a black box. Context Harbor keeps that context on your own computer in an archive you can read. Every item says where it came from and whether it is a stated preference, a sourced fact or an uncertain inference. You decide which slice each assistant may see, see exactly what it received, and cut it off with one command. Within 12 months anyone who works with several assistants can connect a new one to their own sourced, permissioned context in under 60 seconds, with answers in under 50 ms and no vendor lock-in. Context should belong to the people and teams who created it: portable like Git for code, and under your own key like SSH for identity.",
+  "vision": "Keep years of decisions useful when you switch assistants, languages or jobs. Carry the evidence and the conditions for reconsideration. Leave excluded work behind. Trace what was shared and stop future access without promising to recall copies.",
   "horizons": [
     {
-      "label": "5 years",
-      "summary": "Switching AI provider is as uneventful as switching web browser: nothing is lost, and nothing goes along that you did not choose. Every person and team holds an auditable record of what each AI system was told about them, when and why, which makes privacy rights practical. Organisations bring a new colleague's agents up to speed in minutes and offboard them cleanly. Model providers compete on how well they reason, because no one is held hostage by their memory. Context Harbor's records, grants and receipts are the open, boring infrastructure underneath.",
+      "label": "12 months",
+      "summary": "A newcomer can recover a five-year decision without pasting a transcript.",
       "goals": [
-        "Switching AI provider loses nothing and carries nothing you did not choose to share.",
-        "Every person can show what each AI system was told about them, revoke it and prove the revocation.",
-        "Teams onboard and offboard a colleague's agents in minutes with one scoped grant.",
-        "The record, grant and receipt formats are governed as an open standard with several independent implementations."
+        "Demonstrate an independent reader and matching conflict and refusal decisions in TypeScript, Python and Rust.",
+        "Target setup under 60 seconds and local projection p95 below 50 ms at 50,000 records. Measure both separately."
       ]
     },
     {
       "label": "3 years",
-      "summary": "Context Harbor is the ordinary way AI assistants receive personal and team context, much as Git is the ordinary way code moves between people. Major assistants and agent frameworks ship conformant connectors, proven by the conformance kit rather than by our word. People carry one archive across tools, devices and jobs, synced end to end between their own devices. Projects and companies publish context packs that a contributor's agent loads under a scoped grant on day one and loses on the day they leave.",
+      "summary": "By 2029, independent assistants can exchange and inspect decisions without the original provider.",
       "goals": [
-        "Major assistants and agent frameworks ship connectors that pass the Adapter Conformance Kit.",
-        "People carry one archive across tools, devices and jobs, synced end to end with no hosted service.",
-        "Open-source projects publish context packs that contributors' agents load under scoped grants.",
-        "At least three independent implementations exist and an open working group governs the standard.",
-        "Yearly published benchmarks measure how much repeated explanation and stale-memory error it removes."
+        "Three independent implementations pass an openly governed suite for decisions, grants, refusals and corrections.",
+        "A contributor can add a profession-specific importer, preference vocabulary or reader without a hosted account."
       ]
     },
     {
-      "label": "12 months",
-      "summary": "Anyone who works with several AI assistants connects a new one to their own sourced, permissioned context in under 60 seconds, sees what it received and revokes it with one command. Records keep preferences, sourced facts and uncertain inferences apart; conflicts stay visible; changed sources are flagged. Open JSON Schemas, an open archive format and an Adapter Conformance Kit let anyone build importers and bridges, and Context Harbor Standard v1.0 ships with SDKs in three languages and public benchmarks.",
+      "label": "5 years",
+      "summary": "By 2031, carry a decade of work across providers while keeping professional and personal identities separate.",
       "goals": [
-        "Connect Claude Code, Codex, Cursor or any MCP or HTTP client to your context in under 60 seconds.",
-        "Serve scoped context in under 50 ms over 50,000 local records, measured by a public benchmark.",
-        "Keep stated preferences, sourced facts and uncertain inferences apart, with every conflict visible.",
-        "Ship the Adapter Conformance Kit so third-party importers and bridges prove they are safe in their own CI.",
-        "Share team context with every teammate's agents while personal context stays private, and offboard in one command.",
-        "Freeze Context Harbor Standard v1.0 with SDKs for TypeScript, Python and Rust that pass one conformance suite."
+        "Trace a correction to consenting recipients and distinguish acknowledgements from unknown delivery.",
+        "Repeat an annual consented study of stale decisions, repeated explanations and time spent maintaining context."
+      ]
+    },
+    {
+      "label": "2036",
+      "summary": "People and institutions can retain the reasons behind their work across careers, tools and languages.",
+      "goals": [
+        "Recover an abandoned personal design in another language without producing any employer-only evidence.",
+        "Show the owner what a former contractor received, then prove new reads fail while retained copies are still possible."
       ]
     }
   ],
@@ -39,53 +38,45 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "Version 0.1: two assistants, one context you control",
-      "summary": "Six two-week waves from December 8 to March 1 take Context Harbor from a typed model to version 0.1. Your context gets a safe home in one folder on your computer; you import only the files you name, with every record pointing to its exact source; the harbor command lets you inspect, correct without losing the original, compare conflicts and forget honestly. Then you give each assistant its own grant, preview and explain what it would receive, and serve the same permitted context over MCP and local HTTP. Revoking one assistant cuts it off everywhere while the other keeps working.",
+      "theme": "Recover one decision with a second assistant",
+      "summary": "By March 1, rehearse a handoff from a selected source to two independently bound clients.",
       "goals": [
-        "Store context safely in one local folder with atomic writes, stable IDs and a damage check.",
-        "Import only the Markdown, JSON, text, agent-instruction and Cursor rule files you name, all or nothing.",
-        "Inspect, correct, forget and compare conflicting records from the harbor command, keeping every original.",
-        "Give each assistant its own grant with preview, explanations, expiry, revocation and a delivery log.",
-        "Serve identical context over MCP and local HTTP, and prove revoking one assistant cuts it off everywhere.",
-        "Ship version 0.1.0 with export and restore, a 60-second quickstart and a measured latency benchmark."
+        "Compare contradictory notes, preserve original evidence and reject a wrong or stale suggestion.",
+        "Match preview and delivery on HTTP and MCP. Revoke A without restarting. B must still read. Show the retained copy separately.",
+        "Restore a full owner backup in a clean folder and reject a tampered bundle. Never use it as the client export."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "A daily driver for people who switch assistants",
-      "summary": "Ready-made 60-second setups for Claude Code, Codex, Cursor and other MCP or HTTP clients. Opt-in importers for Git history and decision records, Markdown vaults, issue trackers and exported chat archives. Automatic detection when source files drift, fast local search that keeps the lineage of every result, a local review queue where you approve or reject inferences a model proposes, and per-session audit views. You can switch your main coding agent mid-week without re-explaining anything and catch stale assumptions when your repository changes.",
+      "theme": "Resolve contradictions across selected work",
+      "summary": "Use the same operations from a notebook, CLI, module, local API and compatible agent tools.",
       "goals": [
-        "One-command setups for Claude Code, Codex, Cursor and generic MCP or HTTP clients.",
-        "Opt-in importers for Git history, decision records, Markdown vaults, issue trackers and chat exports.",
-        "Flag records automatically when their source files drift, without reading anything not imported.",
-        "Local search whose every result keeps its lineage, answering in under 50 ms on 10,000 records.",
-        "A review queue to approve or reject model-proposed inferences, and per-session audit views."
+        "Compare a note, a repository decision and a scoped preference. Correct only one context. Prove an unselected neighbour was never read.",
+        "Try Codex, Claude Code, Antigravity and T3 Code through supported routes. Publish compatibility evidence per client, including refusals and unavailable features.",
+        "Target an installed CLI to first correct read in under 60 seconds. Target search p95 below 50 ms on 10,000 records. Count failed attempts."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Teams without leaks, and adapters you can trust",
-      "summary": "Personal and team archives with clear ownership, offboarding a person or a tool in one command, and deterministic handling of concurrent edits. The public Adapter Conformance Kit lets community importers and bridges prove in their own CI that they keep lineage and never read beyond their grant. End-to-end encrypted backup with recovery bundles, sync through Git or peer to peer with no hosted service, and signed grants with verifiable revocation receipts.",
+      "theme": "Switch agents midway and offboard safely",
+      "summary": "Resume work offline, then reconcile an edit and a departure when connectivity returns.",
       "goals": [
-        "Personal and team archives with clear ownership and one-command offboarding of a person or a tool.",
-        "Publish the Adapter Conformance Kit and run it in the CI of community importers and bridges.",
-        "End-to-end encrypted backup and recovery bundles that keep grants and lineage intact.",
-        "Sync between your own devices through Git or peer to peer, with no hosted service.",
-        "Signed grants and verifiable revocation receipts."
+        "Take a selective Markdown and JSON pack to another agent. Return a proposal and reject it if a manual edit intervened.",
+        "Separate team and personal scopes, revoke a contractor and distinguish a correction acknowledgement from an earlier disclosed copy.",
+        "Recover encrypted backups, reject a wrong key and converge offline edits without silently choosing a winner. Run importer and bridge conformance checks in CI."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "Context Harbor Standard v1.0, with proof",
-      "summary": "Context Harbor Standard v1.0 freezes the record format, the projection protocol, grant and revocation semantics and the archive bundle. SDKs for TypeScript, Python and Rust pass the same conformance suite, a public benchmark suite runs at 50,000+ records, and consented pilot studies measure how much less time people spend repeating and correcting context. AI assistants become interchangeable tools plugged into one permanent, auditable, encrypted memory you own.",
+      "theme": "Prove Standard v1.0 independently",
+      "summary": "Invite an independent contributor to extend a reader using the public specification alone.",
       "goals": [
-        "Freeze Context Harbor Standard v1.0: records, projection protocol, grants, revocation and bundles.",
-        "SDKs for TypeScript, Python and Rust that pass one shared conformance suite.",
-        "A public benchmark suite at 50,000+ records with sub-50 ms projections.",
-        "Consented pilot studies that publish how much repeated and corrected context it saves."
+        "Round-trip the same corpus in TypeScript, Python and Rust. Match source history, unresolved conflicts, withdrawals and refusals before freezing the format.",
+        "Test local projection p95 below 50 ms over 50,000 records and onboarding under 60 seconds. Report hardware, runtime, seed, warmup, sample count, failures and distribution.",
+        "Run consented paired trials. Publish continuity, stale decisions reused, unintended disclosures and time spent correcting context."
       ]
     }
   ]
