@@ -62,3 +62,25 @@ node "$cli" review "$out/revised.json" reader "$out/change.json"
 Expect the last command to refuse the stale suggestion with exit 1. Request a new preview. The owner's earlier notebook is still available for comparison. For recovery, review the prior wording and propose a corrective edit against the latest version. Never restore old permissions by reverting a whole notebook.
 
 Only reasons and reopening conditions are editable through this path. A revision records the proposed and accepted words locally and exposes the latest edit's actor, field and time. Old translations disappear from the view when their source wording changes. These commands assume an owner-controlled workspace. Arguments can appear in shell history. Use synthetic data for the rehearsal.
+
+## Ask the same question from a program
+
+```sh
+node "$cli" inspect "$notebook" reader
+node "$cli" query "$notebook" reader es "fusion cambios"
+```
+
+The query returns a cited decision, why it was made and what would reopen it. This local extractor matches every requested word against the current subject or wording, ignoring accents and case. Missing translations and private-only terms yield no matches. A disputed match keeps resolution `unknown` even if the other claim did not match the search. It does not generate evidence.
+
+An owner application can import `decisionService` from `dist/src/decisions/service.js`. Supply a function that returns the latest owner JSON on every call. Keep the service private. Give a client only its bound operation function.
+
+```js
+const service = decisionService(loadLatestNotebook)
+const ask = service.bind("reader")
+const answer = ask("memory.query", { language: "en", terms: "offline sync" })
+```
+
+- `grant.inspect` reveals the current read and proposal permissions plus expiry. No client can approve a write.
+- `context.preview` returns exactly the JSON, its digest and the Markdown view.
+- `decision.propose` takes a base digest, visible ID, field and text. Only a client with explicit proposal permission may queue a change. A reader can still send an unsolicited file outside this system. Treat it as untrusted.
+- The owner can inspect `service.pending()` and pass a returned proposal through review. The queue holds at most 20 requests per client per session. `service.receipts()` records successful previews and searches with only time, client, operation and delivered IDs. Both lists live in memory and disappear on restart.

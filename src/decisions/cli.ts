@@ -1,8 +1,11 @@
+import { decisionService } from "./service.js";
 import { digest, openPack, preview, readNotebook, requireValid } from "./pack.js";
 import { approve, propose, review } from "./review.js";
 import { readText, saveNew } from "./files.js";
 
 const help = `Decision notebook
+  query NOTEBOOK CLIENT LANGUAGE TERMS
+  inspect NOTEBOOK CLIENT
   preview NOTEBOOK CLIENT json|md
   export NOTEBOOK CLIENT json|md SHA256 NEW_FILE
   reopen JSON_FILE SHA256
@@ -18,6 +21,14 @@ function run(args: string[]) {
   if (args.length === 0 || args[0] === "--help") return console.log(help);
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);
+  if (op === "query" || op === "inspect") {
+    requireValid(args.length === (op === "query" ? 5 : 3));
+    const call = decisionService(() => readText(file)).bind(client);
+    const result = op === "query"
+      ? call("memory.query", { language: format, terms: expected }) : call("grant.inspect", {});
+    requireValid(!("error" in result));
+    return console.log(JSON.stringify(result, null, 2));
+  }
   if (op === "propose") {
     requireValid(args.length === 6 && format && output && (expected === "reason" || expected === "reopenWhen"));
     return console.log(JSON.stringify(propose(readText(file), client, format, expected, output), null, 2));

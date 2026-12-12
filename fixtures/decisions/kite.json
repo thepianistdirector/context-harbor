@@ -87,6 +87,7 @@
   ],
   "access": [
     {
+      "canPropose": true,
       "grant": {
         "grantId": "permit-editor",
         "clientId": "editor",
