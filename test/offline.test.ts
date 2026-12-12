@@ -66,3 +66,20 @@ test("malformed, linked and unknown inputs never produce a partial disclosure", 
   }
   assert.equal(run("preview", book, "editor", "zip").status, 1);
 });
+
+test("the owner can identify the selected correction that version one cannot export", t => {
+  const dir = mkdtempSync(join(tmpdir(), "kite-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const path = join(dir, "corrected.json");
+  const fixture = JSON.parse(readFileSync(book, "utf8"));
+  const row = fixture.decisions[0].record;
+  row.originalClaim = "original private claim";
+  row.corrections = [{ correctionId: "change", correctedAt: row.createdAt, actor: "owner",
+    previousValue: row.originalClaim, amendedValue: row.claim, reason: "private-marker", preservesOriginalEvidence: true }];
+  writeFileSync(path, JSON.stringify(fixture));
+  const result = run("preview", path, "editor", "json");
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, /hold.*corrected claim/i);
+  assert.doesNotMatch(result.stderr, /private-marker|original private claim/);
+});

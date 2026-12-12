@@ -53,7 +53,10 @@ export function ask(pack: ReturnType<typeof openPack>, question: string, languag
   // Refuse unsupported state changes rather than quoting evidence for the opposite action.
   const actions = new Set(["enable", "disable", "start", "restart", "resume", "cancel", "adopt"]);
   if (intent === "reason" && questionWords.some(w => actions.has(w) &&
-      candidates.some(d => !features(d.claim).includes(w)))) return abstain();
+      candidates.some(d => {
+        const claim = features(d.claim);
+        return !claim.includes(w) || claim.some(token => ["no", "not", "never", "t", "cannot"].includes(token));
+      }))) return abstain();
   if (!intent) return abstain();
   const answers = [];
   for (const d of candidates) {

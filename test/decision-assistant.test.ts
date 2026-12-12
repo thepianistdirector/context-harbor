@@ -89,3 +89,18 @@ test("an identical quote cannot hide conflicting conditions", () => {
   const answer = ask("What did we decide about offline sync?", "en", data);
   assert.ok("answers" in answer && answer.status === "unresolved");
 });
+
+test("the action in a why question must be affirmed by the source", () => {
+  for (const verb of ["enable", "restart"]) {
+    const data = book();
+    const row = data.decisions[0]!;
+    const question = "Why did we " + verb + " offline sync?";
+    for (const prefix of ["Do not ", "Never ", "Don't ", ""]) {
+      const claim = prefix + verb + " offline sync.";
+      row.record = { ...row.record, claim, originalClaim: claim };
+      const result = ask(question, "en", data);
+      if (prefix) assert.deepEqual(result, { status: "insufficient_evidence" });
+      else assert.ok("answers" in result && result.answers[0]?.quote === row.reason);
+    }
+  }
+});
