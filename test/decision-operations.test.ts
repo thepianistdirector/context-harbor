@@ -88,3 +88,40 @@ test("malformed input and malformed notebook return no data", () => {
   book.decisions.push(book.decisions[0]!);
   assert.deepEqual(a("context.preview", {}), { error: "not_authorized" });
 });
+
+test("grant inspection survives an empty or expired selection but cannot promise a pack", () => {
+  const { book, a } = setup();
+  const expected = a("grant.inspect", {});
+  assert.ok("read" in expected);
+  const first = book.decisions[0]!;
+  first.record = { ...first.record, expiresAt: now };
+  assert.deepEqual(a("grant.inspect", {}), expected);
+  book.access[0]!.selected = [];
+  assert.deepEqual(a("grant.inspect", {}), expected);
+  assert.deepEqual(a("context.preview", {}), { error: "not_authorized" });
+});
+test("search identifies scope and receipts include every disclosed predecessor", () => {
+  const { book, a, service } = setup();
+  book.access[0]!.selected.push("abandoned");
+  const r = a("memory.query", { terms: "sync", language: "en" });
+  assert.ok("matches" in r && r.matches[0]?.supersedes === "abandoned");
+  assert.deepEqual(service.receipts()[0]?.ids, ["hold", "abandoned"]);
+  assert.match(JSON.stringify(r), /"scope":"kite"/);
+});
+test("owner receipts retain only the latest 256 deliveries", () => {
+  const { a, b, service } = setup();
+  a("context.preview", {});
+  for (let i = 0; i < 256; i++) b("memory.query", { terms: "sync", language: "en" });
+  assert.equal(service.receipts().length, 256);
+  assert.ok(service.receipts().every(r => r.client === "reader"));
+});
+test("search marks disputed conditions even with identical claims", () => {
+  const { book, a } = setup();
+  const alt = structuredClone(book.decisions[0]!);
+  alt.record = { ...alt.record, id: "second" };
+  alt.reopenWhen = "One review.";
+  book.decisions.push(alt);
+  book.access[0]!.selected.push("second");
+  const r = a("memory.query", { terms: "sync", language: "en" });
+  assert.ok("matches" in r && r.matches.length === 2 && r.matches.every(x => x.resolution === "unknown"));
+});
