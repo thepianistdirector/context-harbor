@@ -1,6 +1,7 @@
 import { digest, openPack, preview, readNotebook, requireValid } from "./pack.js";
 import { approve, propose, review } from "./review.js";
 import { readText, saveNew } from "./files.js";
+import { CorrectedClaimError } from "./pack.js";
 
 const help = `Decision notebook
   preview NOTEBOOK CLIENT json|md
@@ -14,7 +15,19 @@ Preview writes the complete selection to stdout and its digest to stderr.
 Inspect it before export. Use a new local filename in a trusted folder.
 Revocation cannot recall an earlier copy.`;
 
+// Only the owner CLI can identify an unexportable selection. Keep the
+// transport's generic refusal and never print arbitrary exception details.
 function run(args: string[]) {
+  try {
+    return execute(args);
+  } catch (error) {
+    if (!(error instanceof CorrectedClaimError)) throw error;
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
+
+function execute(args: string[]) {
   if (args.length === 0 || args[0] === "--help") return console.log(help);
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);

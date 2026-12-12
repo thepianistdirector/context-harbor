@@ -109,7 +109,17 @@ test("manual changes cannot inherit stale amendment attribution", () => {
   const book = readNotebook(raw);
   const row = book.decisions[0]!;
   row.reopenWhen = "Manual change.";
-  assert.throws(() => readNotebook(JSON.stringify(book)));
+  const manual = JSON.stringify(book);
+  const view = preview(readNotebook(manual), "editor", now);
+  assert.doesNotMatch(view.json, /"amendment"|"translation"/);
+  assert.match(view.json, /Manual change/);
+  const follow = propose(view.json, view.digest, "hold", "reopenWhen", correction, "editor");
+  const diff = review(manual, "editor", follow, now);
+  const approved = approve(manual, "editor", follow, now, diff.approval);
+  const edits = readNotebook(approved).decisions[0]!.history!;
+  assert.deepEqual(edits[0], row.history![0]);
+  assert.equal(edits[1]?.before, "Manual change.");
+  assert.equal(edits[1]?.after, correction);
   row.history!.push({ ...row.history![0]!, before: "unrelated", after: row.reopenWhen });
   assert.throws(() => readNotebook(JSON.stringify(book)));
 });

@@ -63,4 +63,6 @@ node "$cli" review "$out/revised.json" reader "$out/change.json"
 
 Expect the last command to refuse the stale suggestion with exit 1. Request a new preview. The owner's earlier notebook is still available for comparison. For recovery, review the prior wording and propose a corrective edit against the latest version. Never restore old permissions by reverting a whole notebook.
 
+If you edit an approved field by hand, keep its history. The preview withdraws the stale attribution. Review the next proposal against a fresh export. Approval records the intervening manual change in owner history.
+
 Only reasons and reopening conditions are editable through this path. A revision records the proposed and accepted words locally and exposes the latest edit's actor, field and time. Old translations disappear from the view when their source wording changes. These commands assume an owner-controlled workspace. Arguments can appear in shell history. Use synthetic data for the rehearsal.
