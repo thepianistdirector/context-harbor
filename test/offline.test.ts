@@ -41,7 +41,7 @@ test("the offline reader in a separate runtime can answer from the pack alone", 
   const json = run("preview", book, "editor", "json").stdout;
   const read = (input: string, hash: string, lang: string) => spawnSync("python3",
     [join(process.cwd(), "examples/read_decision.py"), hash, lang],
-    { cwd: dir, env: {}, input, encoding: "utf8" });
+    { cwd: dir, env: { PATH: process.env.PATH, PYTHONIOENCODING: "ascii" }, input, encoding: "utf8" });
   const result = read(json, digest(json), "es");
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout, json);

@@ -18,7 +18,7 @@ export async function localApi(call: DecisionClient) {
       res.end('{"error":"not_authorized"}');
     };
     if (req.method !== "POST" || req.url !== "/v1/call" ||
-        req.headers["content-type"] !== "application/json" || req.headers.origin) {
+        req.headers["content-type"]?.split(";", 1)[0]?.trim().toLowerCase() !== "application/json" || req.headers.origin) {
       req.resume();
       return refuse();
     }

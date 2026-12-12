@@ -1,7 +1,9 @@
 import { test, type TestContext } from "node:test";
 import * as assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { PassThrough, Readable } from "node:stream";
+import { serveMcp } from "../src/decisions/mcp.js";
+import { spawn, spawnSync } from "node:child_process";
+import { symlinkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { request } from "node:http";
@@ -10,10 +12,10 @@ import { decisionService } from "../src/decisions/service.js";
 import { localApi } from "../src/decisions/http.js";
 import { readNotebook } from "../src/decisions/pack.js";
 
-function post(socketPath: string, method: string, args: unknown, path = "/v1/call") {
+function post(socketPath: string, method: string, args: unknown, path = "/v1/call", type = "application/json") {
   return new Promise<{ status: number; body: string }>((resolve, reject) => {
     const req = request({ socketPath, path, method: "POST", agent: false,
-      headers: { "content-type": "application/json" } }, res => {
+      headers: { "content-type": type } }, res => {
       let body = "";
       res.setEncoding("utf8");
       res.on("data", chunk => { body += chunk; });
@@ -114,4 +116,57 @@ test("HTTP never accepts a client override, unknown route or oversized request",
     await post(api.path, "memory.query", { terms: "abc".repeat(10000), language: "en" }),
   ]) assert.deepEqual(res, { status: 403, body: '{"error":"not_authorized"}' });
   assert.equal(service.receipts().length, 0);
+});
+
+test("a symlinked MCP entry still answers a ping", t => {
+  const dir = mkdtempSync(join(tmpdir(), "harbor-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const alias = join(dir, "server.js");
+  symlinkSync(join(process.cwd(), "dist/src/decisions/mcp.js"), alias);
+  const run = spawnSync(process.execPath, [alias, "fixtures/decisions/kite.json", "reader"], {
+    input: '{"jsonrpc":"2.0","id":1,"method":"ping"}\n', encoding: "utf8", timeout: 5000, env: {},
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout).result, {});
+});
+
+test("malformed bytes produce no MCP receipt and a split valid frame still works", async () => {
+  const service = decisionService(() => readFileSync("fixtures/decisions/kite.json", "utf8"));
+  const line = (data: object) => Buffer.from(JSON.stringify({ jsonrpc: "2.0", ...data }) + "\n");
+  const valid = line({ method: "tools/call", id: 2, params: { name: "memory.query",
+    arguments: { terms: "fusión", language: "es" } } });
+  const at = valid.indexOf("ó");
+  const bad = Buffer.from(valid);
+  bad[at] = 0xff;
+  const stream = Readable.from([
+    line({ method: "initialize", id: 1, params: { protocolVersion: "2025-06-18" } }),
+    line({ method: "notifications/initialized" }), bad, valid.subarray(0, at + 1), valid.subarray(at + 1),
+  ]);
+  const out = new PassThrough();
+  let response = "";
+  out.on("data", data => { response += data; });
+  await serveMcp(service.bind("reader"), stream, out);
+  const frames = response.trim().split("\n").map(s => JSON.parse(s));
+  assert.equal(frames[1].error?.code, -32700);
+  assert.equal(frames[2].result.isError, false);
+  assert.deepEqual(service.receipts().map(r => r.ids), [["hold"]]);
+});
+
+test("HTTP accepts JSON with a charset and rejects other media types", async t => {
+  const service = decisionService(() => readFileSync("fixtures/decisions/kite.json", "utf8"));
+  const api = await localApi(service.bind("reader"));
+  t.after(api.close);
+  const read = (type: string) => post(api.path, "context.preview", {}, "/v1/call", type);
+  assert.equal((await read("Application/JSON; charset=utf-8")).status, 200);
+  assert.equal((await read("application/jsonp")).status, 403);
+  assert.equal(service.receipts().length, 1);
+});
+
+test("stdin-based owners can import the MCP module without starting a server", () => {
+  const run = spawnSync(process.execPath, ["--input-type=module", "-"], {
+    input: 'import { serveMcp } from "./dist/src/decisions/mcp.js"; console.log(typeof serveMcp)',
+    encoding: "utf8", timeout: 5000, env: {},
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.trim(), "function");
 });
