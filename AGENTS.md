@@ -39,4 +39,6 @@ Every change touching schemas, storage, importers, projections, or servers must 
 - Keep `PROGRESS.md` current when milestones move; record owner-only blockers in `BLOCKERS.md`.
 - Never commit secrets, personal data, or unconsented user files; use synthetic fixtures.
 - Cross-family PR review is tracked via `.github/review-models.json` and the `review-bound` workflow. A same-repo branch could post a forged `review-bound` status from its own workflow, so before merging the maintainer reads the `<!-- review-bound v1 -->` verdict comments on the PR and confirms two cross-family APPROVE records for the current head sha; the status alone is not proof.
+- Use exactly one standalone `Built-by: <model-slug>` line. When the target branch recognizes `gpt-6.3-astra` and enforces effort, that exact author also needs one `Built-by-effort: high` or `Built-by-effort: xhigh` line. A reviewer using that model must supply the actual `reviewer_effort` (`high` or `xhigh`) in the review record. Each approval must come from a different family outside the author's family. Keep historical attributions. Leave unknown model or effort unverified.
+- A draft policy cannot authorize its own integration. Check the target's active workflow and mapping separately from independent current-head approvals.
 - License is GNU AGPL-3.0 (`LICENSE`). Do not relicense or alter the license text.
