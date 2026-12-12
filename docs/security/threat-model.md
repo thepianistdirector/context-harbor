@@ -6,8 +6,8 @@ The current model can represent grants, expiry, revocation and local deletion. T
 
 ## Three separate outcomes
 
-- **Local removal.** Forgetting should remove the claim, original and correction text from the working archive. Keep only the minimum marker needed to prevent accidental reimport. Source files, earlier backups and disk remnants may still exist.
-- **Future access.** Revoking the first assistant should block its next read through Harbor, even in an open session. A second valid grant can still read the rule. Forgetting the rule should stop both from receiving it again.
+- **Local removal.** Forgetting should remove the claim, original and correction text from the working archive. A forgotten record must stay absent on reopen. A deliberate new import of the same source creates a new record. Check that it does not restore the old correction history or remove identical words from a different source (CH-Q75). Source files, earlier backups and disk remnants may still exist.
+- **Future access.** Revoking the first assistant should block its next read through Harbor, even in an open session. A second valid grant can still read the rule. Forgetting should stop both from reading that record again. A new import is evaluated under the grants in force at the time of the next read.
 - **Already delivered.** Harbor cannot erase third-party copies already delivered to external model providers. A transcript, downloaded view or cached answer can outlive every grant. A refusal proves only that a new request was refused.
 
 ## Where permission ends
