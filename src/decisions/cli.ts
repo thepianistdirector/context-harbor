@@ -1,3 +1,4 @@
+import { compareChoices, resolveConflict } from "./resolve.js";
 import { decisionService } from "./service.js";
 import { digest, openPack, preview, readNotebook, requireValid } from "./pack.js";
 import { approve, propose, review } from "./review.js";
@@ -5,6 +6,8 @@ import { readText, saveNew } from "./files.js";
 import { CorrectedClaimError } from "./pack.js";
 
 const help = `Decision notebook
+  compare NOTEBOOK SCOPE SUBJECT KEEP REASON
+  resolve NOTEBOOK SCOPE SUBJECT KEEP REASON APPROVAL NEW_NOTEBOOK
   ask NOTEBOOK CLIENT LANGUAGE QUESTION
   query NOTEBOOK CLIENT LANGUAGE TERMS
   inspect NOTEBOOK CLIENT
@@ -35,6 +38,18 @@ function execute(args: string[]) {
   if (args.length === 0 || args[0] === "--help") return console.log(help);
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);
+  if (op === "compare" || op === "resolve") {
+    const [, , scope, subject, keep, reason, approval, next] = args;
+    requireValid(scope && subject && keep && reason);
+    const choice = { scope, subject, keep, reason };
+    const raw = readText(file);
+    const now = new Date().toISOString();
+    if (op === "compare" && args.length === 6) {
+      return console.log(JSON.stringify(compareChoices(raw, choice, now), null, 2));
+    }
+    requireValid(op === "resolve" && args.length === 8 && approval && next);
+    return saveNew(next, resolveConflict(raw, choice, now, approval));
+  }
   if (op === "ask" || op === "query" || op === "inspect") {
     requireValid(args.length === (op === "inspect" ? 3 : 5));
     const call = decisionService(() => readText(file)).bind(client);

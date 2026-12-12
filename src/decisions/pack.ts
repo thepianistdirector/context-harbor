@@ -36,6 +36,10 @@ export interface Decision {
 }
 
 export interface Notebook {
+  resolutions?: Array<{
+    at: string; actor: string; scope: string; subject: string;
+    keep: string; reason: string; retire: string[];
+  }>;
   version: 1;
   decisions: Decision[];
   access: { grant: SharingGrant; selected: string[]; canPropose?: boolean }[];
@@ -141,6 +145,28 @@ export function readNotebook(json: string): Notebook {
     return { standing: d.standing, id: r.id, subject: r.subject, scope: r.scopes[0]!,
       ...(d.supersedes !== undefined && { supersedes: d.supersedes }) };
   }));
+  if (book.resolutions !== undefined) {
+    requireValid(Array.isArray(book.resolutions));
+    const evidence = new Map(book.decisions.map(d => [d.record.id, d]));
+    const retired = new Set<string>();
+    for (const event of book.resolutions) {
+      requireValid(event.actor === "owner" && isText(event.at) && new Date(event.at).toISOString() === event.at);
+      requireValid([event.scope, event.subject, event.reason].every(isText));
+      checkId(event.keep);
+      requireValid(Array.isArray(event.retire) && event.retire.length > 0);
+      for (const id of [event.keep, ...event.retire]) {
+        checkId(id);
+        const row = evidence.get(id);
+        requireValid(row && row.record.subject === event.subject && row.record.scopes[0] === event.scope);
+        requireValid(!retired.has(id));
+      }
+      // A winner can itself be superseded later. A retired alternative cannot win again.
+      for (const id of event.retire) {
+        requireValid(id !== event.keep && !retired.has(id) && evidence.get(id)?.standing === "retired");
+        retired.add(id);
+      }
+    }
+  }
   const clients = new Set<string>();
   const grants = new Set<string>();
   for (const { grant, selected, canPropose } of book.access) {

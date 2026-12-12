@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "record": {
+        "id": "hold",
+        "scopeNote": "original-marker",
+        "subject": "offline sync",
+        "scopes": [
+          "kite"
+        ],
+        "kind": "sourced_fact",
+        "claim": "Keep edits local.",
+        "originalClaim": "Keep edits local.",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "corrections": [],
+        "provenance": {
+          "sourceRef": "kite.md#L7",
+          "sourceType": "local_file",
+          "capturedAt": "2026-12-11T10:00:00Z",
+          "actor": "kite-editor"
+        }
+      },
+      "language": "en",
+      "reason": "The merge trial lost edits.",
+      "reopenWhen": "Repeat the merge trial with two independent reviewers and zero lost edits.",
+      "supersedes": "abandoned",
+      "translation": {
+        "language": "es",
+        "claim": "Conservar las ediciones localmente.",
+        "reason": "La prueba de fusión perdió cambios.",
+        "reopenWhen": "Repetir la prueba con dos revisores independientes y sin perder cambios.",
+        "originalDigest": "60a74923b6a327e1e3d0a86385c52169a952b55648fc6e747cc152c0cae304f2"
+      },
+      "standing": "current"
+    },
+    {
+      "record": {
+        "id": "abandoned",
+        "scopeNote": "original-marker",
+        "subject": "offline sync",
+        "scopes": [
+          "kite"
+        ],
+        "kind": "sourced_fact",
+        "claim": "Enable sync.",
+        "originalClaim": "Enable sync.",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "corrections": [],
+        "provenance": {
+          "sourceRef": "kite.md#L3",
+          "sourceType": "local_file",
+          "capturedAt": "2026-12-11T10:00:00Z",
+          "actor": "kite-editor"
+        }
+      },
+      "language": "en",
+      "reason": "Initial pilot.",
+      "reopenWhen": "Review after a failed merge.",
+      "standing": "retired"
+    },
+    {
+      "record": {
+        "id": "hidden-id",
+        "scopeNote": "original-marker",
+        "subject": "offline sync",
+        "scopes": [
+          "private"
+        ],
+        "kind": "sourced_fact",
+        "claim": "private-marker",
+        "originalClaim": "private-marker",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "corrections": [],
+        "provenance": {
+          "sourceRef": "kite.md#L9",
+          "sourceType": "local_file",
+          "capturedAt": "2026-12-11T10:00:00Z",
+          "actor": "kite-editor"
+        }
+      },
+      "language": "en",
+      "reason": "Owner only.",
+      "reopenWhen": "Never publish.",
+      "standing": "current"
+    },
+    {
+      "record": {
+        "id": "restart",
+        "scopeNote": "original-marker",
+        "subject": "offline sync",
+        "scopes": [
+          "kite"
+        ],
+        "kind": "sourced_fact",
+        "claim": "Restart sync.",
+        "originalClaim": "Restart sync.",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "corrections": [],
+        "provenance": {
+          "sourceRef": "lab.md#L6",
+          "sourceType": "local_file",
+          "capturedAt": "2026-12-11T10:00:00Z",
+          "actor": "kite-editor"
+        }
+      },
+      "language": "en",
+      "reason": "One trial succeeded.",
+      "reopenWhen": "Stop on first data loss.",
+      "standing": "current"
+    }
+  ],
+  "access": [
+    {
+      "canPropose": true,
+      "grant": {
+        "grantId": "permit-editor",
+        "clientId": "editor",
+        "clientLabel": "editor",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "expiresAt": "2032-01-01T00:00:00Z",
+        "allowedScopes": [
+          "kite"
+        ],
+        "allowedKinds": [
+          "sourced_fact"
+        ],
+        "thirdPartyCopyNotice": "A delivered copy can remain."
+      },
+      "selected": [
+        "hold",
+        "hidden-id",
+        "restart"
+      ]
+    },
+    {
+      "grant": {
+        "grantId": "permit-reader",
+        "clientId": "reader",
+        "clientLabel": "reader",
+        "createdAt": "2026-12-11T10:00:00Z",
+        "expiresAt": "2032-01-01T00:00:00Z",
+        "allowedScopes": [
+          "kite"
+        ],
+        "allowedKinds": [
+          "sourced_fact"
+        ],
+        "thirdPartyCopyNotice": "A delivered copy can remain."
+      },
+      "selected": [
+        "hold",
+        "hidden-id"
+      ]
+    }
+  ]
+}
