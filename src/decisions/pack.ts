@@ -47,7 +47,22 @@ export function requireValid(ok: unknown): asserts ok {
 }
 
 export function isText(v: unknown): v is string {
-  return typeof v === "string" && v.length <= 4096 && v.trim() !== "" && !/[\p{Cc}\p{Cf}]/u.test(v.replace(/[\u00ad\u200c\u200d]/gu, ""));
+  if (typeof v !== "string" || v.length > 4096 || v.trim() === "") return false;
+  // Unicode mode treats valid surrogate pairs as single scalars. Permit natural
+  // joiners, direction marks and emoji tags, never bidi overrides or isolates.
+  const checked = v.replace(/[\u00ad\u200c-\u200f\u2060\u{e0020}-\u{e007f}]/gu, "");
+  return !/\p{Cs}/u.test(v) && !/[\p{Cc}\p{Cf}]/u.test(checked);
+}
+
+export class CorrectedClaimError extends Error {
+  constructor(id: string) {
+    super("Invalid decision " + id + ". Version 1 cannot attribute a corrected claim. Review the selection.");
+  }
+}
+
+export function requireOriginalClaim(record: ContextRecord) {
+  checkId(record.id);
+  if (record.claim !== record.originalClaim || record.corrections.length) throw new CorrectedClaimError(record.id);
 }
 
 function checkId(id: string) {
@@ -189,7 +204,7 @@ export function preview(book: Notebook, clientId: string, now: string) {
     const { id, subject, scopes, provenance } = d.record;
     // Version 1 cannot attribute a corrected claim without exposing private history.
     // Refuse only if the affected decision is actually in this client's selection.
-    requireValid(d.record.claim === d.record.originalClaim && d.record.corrections.length === 0);
+    requireOriginalClaim(d.record);
     const text = original(d);
     const translated = d.translation?.originalDigest === digest(JSON.stringify(text));
     return portable({
