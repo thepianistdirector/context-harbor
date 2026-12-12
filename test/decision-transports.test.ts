@@ -41,7 +41,7 @@ async function mcp(t: TestContext, file: string, client: string) {
   child.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
   const tools = (await rpc("tools/list", {})).result.tools;
   assert.deepEqual(tools.map((tool: { name: string }) => tool.name),
-    ["memory.query", "context.preview", "grant.inspect", "decision.propose"]);
+    ["memory.query", "context.preview", "grant.inspect", "decision.propose", "decision.ask"]);
   child.stdin.write("x".repeat(17000) + "\n");
   assert.equal(JSON.parse((await lines.next()).value!).error.code, -32600);
   child.stdin.write("{bad\n");
@@ -80,6 +80,10 @@ test("two independent MCP processes and two HTTP endpoints agree before and afte
     const input = { language: "es", terms: "fusion" };
     assert.deepEqual(await b.call("memory.query", input),
       JSON.parse((await post(a.path, "memory.query", input)).body));
+    const question = { language: "es", question: "Why did we pause offline sync?" };
+    const answer = await b.call("decision.ask", question);
+    assert.equal(answer.status, "quoted");
+    assert.deepEqual(answer, JSON.parse((await post(a.path, "decision.ask", question)).body));
     const change = { id: "hold", base: saved.digest, field: "reason", text: "Proposal" };
     // Standalone stdio has no owner inbox and must not acknowledge a lost suggestion.
     assert.equal((await a.call("grant.inspect")).propose, false);
@@ -96,7 +100,7 @@ test("two independent MCP processes and two HTTP endpoints agree before and afte
     });
     assert.deepEqual(await b.call("context.preview"), saved);
     assert.deepEqual(JSON.parse((await post(b.path, "context.preview", {})).body), saved);
-    assert.equal(service.receipts().length, 4);
+    assert.equal(service.receipts().length, 5);
     assert.equal(JSON.parse(saved.json).decisions[0].id, "hold");
   });
 

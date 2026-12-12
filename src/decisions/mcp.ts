@@ -9,6 +9,7 @@ const definitions = [
   ["Read the selected JSON and Markdown views and the JSON digest.", []],
   ["Inspect this client's current read and suggestion permissions.", []],
   ["Queue a suggestion for owner review. No direct write.", ["base", "id", "field", "text"]],
+  ["Quote the decision, its reason or reopening condition using a local classifier.", ["question", "language"]],
 ] as const;
 
 const tools = operations.map((name, i) => {

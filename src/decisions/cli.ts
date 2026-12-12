@@ -4,6 +4,7 @@ import { approve, propose, review } from "./review.js";
 import { readText, saveNew } from "./files.js";
 
 const help = `Decision notebook
+  ask NOTEBOOK CLIENT LANGUAGE QUESTION
   query NOTEBOOK CLIENT LANGUAGE TERMS
   inspect NOTEBOOK CLIENT
   preview NOTEBOOK CLIENT json|md
@@ -21,10 +22,12 @@ function run(args: string[]) {
   if (args.length === 0 || args[0] === "--help") return console.log(help);
   const [op, file, client, format, expected, output] = args;
   requireValid(file && client);
-  if (op === "query" || op === "inspect") {
-    requireValid(args.length === (op === "query" ? 5 : 3));
+  if (op === "ask" || op === "query" || op === "inspect") {
+    requireValid(args.length === (op === "inspect" ? 3 : 5));
     const call = decisionService(() => readText(file)).bind(client);
-    const result = op === "query"
+    const result = op === "ask"
+      ? call("decision.ask", { language: format, question: expected })
+      : op === "query"
       ? call("memory.query", { language: format, terms: expected }) : call("grant.inspect", {});
     requireValid(!("error" in result));
     return console.log(JSON.stringify(result, null, 2));

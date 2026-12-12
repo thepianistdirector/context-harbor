@@ -51,3 +51,13 @@ node --test dist/test/decision-transports.test.js
 ```
 
 The test runs two fresh MCP processes and two HTTP endpoints. It compares the selected view, changes the synthetic owner's decision about future access and retries both clients on both transports without restarting. A's earlier copy remains readable. A's next calls fail. B still reads the identical selection. This is a compatibility rehearsal with test clients. It does not certify a named assistant integration.
+
+## Ask why without an inference account
+
+```sh
+node dist/src/decisions/cli.js ask fixtures/decisions/kite.json reader es "When should we reconsider offline sync?"
+```
+
+The embedded assistant runs a small nearest-neighbour classifier on the device. It compares the English question with a fixed set of example questions and selects a field to quote. Include the subject, such as "offline sync", in the question. The response language selects existing author-supplied wording. The assistant never translates on its own or contacts a model provider. Use `decision.ask` with `question` and `language` from the module, HTTP or MCP to ask the same question.
+
+A quoted response includes the source. An unresolved response returns the competing evidence. An unsupported intent, ambiguous subject or missing translation may yield `insufficient_evidence`. The classifier is a limited aid for retrieval. It can select the wrong field or miss a premise. Inspect the exact source before acting. A similarity score is never a truth score. No question, model output or edit is saved as a new decision by this operation.

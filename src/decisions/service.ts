@@ -1,7 +1,8 @@
+import { ask } from "./assistant.js";
 import { isText, openPack, preview, readNotebook, requireValid } from "./pack.js";
 import { parseProposal, propose, type Proposal } from "./review.js";
 
-export const operations = ["memory.query", "context.preview", "grant.inspect", "decision.propose"] as const;
+export const operations = ["memory.query", "context.preview", "grant.inspect", "decision.propose", "decision.ask"] as const;
 type Operation = typeof operations[number];
 type Pack = ReturnType<typeof openPack>;
 type Receipt = { client: string; at: string; operation: Operation; ids: string[] };
@@ -63,6 +64,14 @@ export function decisionService(load: () => string, clock = () => new Date().toI
             const ids = openPack(view.json, view.digest).decisions.map(d => d.id);
             receipts.push({ client, at, operation: name, ids });
             return view;
+          }
+          case "decision.ask": {
+            exact(args, ["question", "language"]);
+            requireValid(isText(args.question) && isText(args.language));
+            const result = ask(openPack(view.json, view.digest), args.question, args.language);
+            const ids = "answers" in result ? result.answers.map(d => d.id) : [];
+            receipts.push({ client, at, operation: name, ids });
+            return result;
           }
           case "memory.query": {
             exact(args, ["terms", "language"]);
