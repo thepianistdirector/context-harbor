@@ -90,6 +90,19 @@ jobs:
               return;
             }
 
+            // Only the current Astra slug requires explicit high or extra-high effort.
+            // Never infer effort or translate historical slugs into a new attribution.
+            const astra = "gpt-6.3-astra";
+            const eligibleEffort = effort => effort === "high" || effort === "xhigh";
+            if (authorModel === astra) {
+              const declarations = (pr.body || "").split(/\r?\n/).filter(line => line.startsWith("Built-by-effort:"));
+              const effort = declarations[0]?.slice("Built-by-effort:".length).trim();
+              if (declarations.length !== 1 || !eligibleEffort(effort)) {
+                await postStatus("failure", "Declare Built-by-effort: high or xhigh for the current Astra author.");
+                return;
+              }
+            }
+
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner,
               repo,
@@ -117,7 +130,8 @@ jobs:
               if (rec.author_model !== authorModel) continue;
               const revFamily = familyOf(rec.reviewer_model);
               if (!revFamily || revFamily === authorFamily) continue;
-              latestByFamily.set(revFamily, rec.verdict);
+              const eligible = rec.reviewer_model !== astra || eligibleEffort(rec.reviewer_effort);
+              latestByFamily.set(revFamily, eligible ? rec.verdict : "MISSING_EFFORT");
             }
             const approvedFamilies = [...latestByFamily].filter(([, v]) => v === "APPROVE");
 
