@@ -1,23 +1,13 @@
 name: review-bound
 
-# pull_request_target runs this file from the base branch and never checks out
-# PR code, so a PR cannot change how this job evaluates verdicts.
-# Known limit: a branch pushed to this repo can add its own pull_request
-# workflow with statuses: write and post a forged `review-bound` status. Until
-# the status is posted by a GitHub App limited to main, the maintainer does not
-# trust the status alone: before merging they read the verdict records on the
-# PR and confirm two cross-family APPROVE records for the current head sha.
+# Both events run the workflow from the default branch. No pull request
+# checkout, artifact, build output or cache is used in this job.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
-
-# One evaluation per PR at a time, so an older run cannot overwrite a newer
-# verdict; a queued run reads the PR and its comments only once it starts.
-concurrency:
-  group: review-bound-${{ github.event.pull_request.number || github.event.issue.number }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -25,133 +15,28 @@ permissions:
   issues: read
   statuses: write
 
+concurrency:
+  group: review-bound-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
-  # The job name differs from the `review-bound` commit status it writes, so
-  # branch protection can require the status alone.
   evaluate:
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event.issue.pull_request ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.path == '.github/workflows/ci.yml'))
     runs-on: ubuntu-latest
     steps:
-      - name: Check cross-family review-bound verdicts
-        uses: actions/github-script@v7
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const prNumber = context.eventName === "pull_request_target"
-              ? context.payload.pull_request.number
-              : context.payload.issue.number;
-
-            const { data: pr } = await github.rest.pulls.get({
-              owner,
-              repo,
-              pull_number: prNumber,
-            });
-
-            const headSha = pr.head.sha;
-            const baseRef = pr.base.ref;
-
-            async function postStatus(state, description) {
-              await github.rest.repos.createCommitStatus({
-                owner,
-                repo,
-                sha: headSha,
-                state,
-                context: "review-bound",
-                description: description.slice(0, 140),
-              });
-            }
-
-            const lines = (pr.body || "").split(/\r?\n/);
-            const authors = lines.filter(line => /^\s*Built-by\s*:/i.test(line));
-            const builtByMatch = authors.length === 1 && authors[0].match(/^Built-by:[ \t]*([A-Za-z0-9._-]+)[ \t]*$/);
-            if (!builtByMatch) {
-              await postStatus("failure", "Require exactly one 'Built-by: <model-slug>' line in PR body.");
-              return;
-            }
-            const authorModel = builtByMatch[1];
-
-            let allowlist;
-            try {
-              const { data: file } = await github.rest.repos.getContent({
-                owner,
-                repo,
-                path: ".github/review-models.json",
-                ref: baseRef,
-              });
-              allowlist = JSON.parse(Buffer.from(file.content, "base64").toString("utf8")).models || {};
-            } catch (err) {
-              await postStatus("failure", `Unable to load .github/review-models.json from ${baseRef}: ${err.message}`);
-              return;
-            }
-
-            const astra = "gpt-6.3-astra";
-            const familyOf = (slug) => {
-              if (typeof slug !== "string" || !Object.hasOwn(allowlist, slug)) return;
-              const family = allowlist[slug];
-              if (slug === astra || family === "openai") {
-                return slug === astra && family === "openai" ? family : undefined;
-              }
-              return family;
-            };
-            const authorFamily = familyOf(authorModel);
-            if (!authorFamily) {
-              await postStatus("failure", `Author model '${authorModel}' not in base .github/review-models.json.`);
-              return;
-            }
-
-            // Only the current Astra slug requires explicit high or extra-high effort.
-            // Never infer effort or translate historical slugs into a new attribution.
-            const eligibleEffort = effort => effort === "high" || effort === "xhigh";
-            if (authorModel === astra) {
-              const declarations = lines.filter(line => /^\s*Built-by-effort\s*:/i.test(line));
-              const effort = declarations[0]?.match(/^Built-by-effort:[ \t]*(high|xhigh)[ \t]*$/)?.[1];
-              if (declarations.length !== 1 || !eligibleEffort(effort)) {
-                await postStatus("failure", "Declare Built-by-effort: high or xhigh for the current Astra author.");
-                return;
-              }
-            }
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number: prNumber,
-              per_page: 100,
-            });
-
-            // Each family's latest record for this head counts, so a later
-            // CHANGES cancels an earlier APPROVE from the same family.
-            const latestByFamily = new Map();
-            for (const c of comments) {
-              if (!c.user || c.user.login !== owner) continue;
-              const body = (c.body || "").trim();
-              if (!body.startsWith("<!-- review-bound v1 -->")) continue;
-              const match = body.match(/```json\s*([\s\S]*?)```/);
-              if (!match) continue;
-              let rec;
-              try {
-                rec = JSON.parse(match[1]);
-              } catch {
-                continue;
-              }
-              if (rec.head_sha !== headSha) continue;
-              if (typeof rec.round !== "number" || rec.round < 1) continue;
-              if (rec.author_model !== authorModel) continue;
-              const revFamily = familyOf(rec.reviewer_model);
-              if (!revFamily || revFamily === authorFamily) continue;
-              const eligible = rec.reviewer_model !== astra || eligibleEffort(rec.reviewer_effort);
-              latestByFamily.set(revFamily, eligible ? rec.verdict : "MISSING_EFFORT");
-            }
-            const approvedFamilies = [...latestByFamily].filter(([, v]) => v === "APPROVE");
-
-            if (approvedFamilies.length < 2) {
-              await postStatus(
-                "failure",
-                `Need 2 cross-family APPROVE records for ${headSha.slice(0, 7)} (found ${approvedFamilies.length}).`
-              );
-              return;
-            }
-
-            await postStatus(
-              "success",
-              `Bound to ${headSha.slice(0, 7)} with ${approvedFamilies.length} cross-family approvals.`
-            );
+            const { evaluate } = require("./scripts/review-bound.cjs");
+            await evaluate({ github, context });
