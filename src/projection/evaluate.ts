@@ -4,6 +4,7 @@ import type {
 import { validateContextRecord, validateSharingGrant } from "../schema/validate.js";
 
 interface Conflict {
+  scope: string;
   subject: string;
   claims: { id: string; claim: string }[];
   resolution: "unknown";
@@ -11,7 +12,7 @@ interface Conflict {
 
 interface OwnerDecision extends ProjectionDecision {
   deletion: {
-    localRemoval: boolean;
+    deletionMarked: boolean;
     futureAccessBlocked: boolean;
     thirdPartyCopies: "unknown_cannot_erase";
   };
@@ -24,16 +25,17 @@ function policy(grant: SharingGrant, evaluatedAt: string) {
       !Number.isFinite(now) || now < Date.parse(grant.createdAt)) {
     throw new Error("Invalid grant or evaluation time");
   }
+  // Revocation is a recorded event, never a scheduled reactivation under clock skew.
   const status: ContextProjection["status"] = grant.revokedAt ? "revoked"
     : grant.expiresAt && Date.parse(grant.expiresAt) <= now ? "expired" : "active";
   const scopes = new Set(grant.allowedScopes);
 
   function reason(record: ContextRecord) {
     if (status !== "active") return status;
+    if (!validateContextRecord(record).ok) return "invalid";
     if (record.deletedLocallyAt) return "forgotten";
     if (!record.scopes.some(scope => scopes.has(scope))) return "scope";
     if (!grant.allowedKinds.includes(record.kind)) return "kind";
-    if (!validateContextRecord(record).ok) return "invalid";
     if (record.expiresAt && Date.parse(record.expiresAt) <= now) return "expired";
     if (Date.parse(record.createdAt) > now) return "future";
     return "visible";
@@ -49,9 +51,9 @@ export function auditProjection(
   return records.map(record => {
     const reason = access.reason(record);
     return {
-      recordId: record.id, reason, included: reason === "visible",
+      recordId: record?.id ?? "", reason, included: reason === "visible",
       deletion: {
-        localRemoval: !!record.deletedLocallyAt,
+        deletionMarked: !!record?.deletedLocallyAt,
         futureAccessBlocked: reason !== "visible",
         thirdPartyCopies: "unknown_cannot_erase",
       },
@@ -80,10 +82,13 @@ function toClient(r: ContextRecord, allowed: ReadonlySet<string>): ContextRecord
 // Group only permitted evidence. No inferred winner or hidden conflict count.
 function conflicts(records: ContextRecord[]): Conflict[] {
   const groups = new Map<string, Conflict>();
-  for (const { subject, id, claim } of records) {
-    const group: Conflict = groups.get(subject) ?? { subject, claims: [], resolution: "unknown" };
-    group.claims.push({ id, claim });
-    groups.set(subject, group);
+  for (const { subject, scopes, id, claim } of records) {
+    for (const scope of new Set(scopes)) {
+      const key = JSON.stringify([scope, subject]);
+      const group: Conflict = groups.get(key) ?? { subject, scope, claims: [], resolution: "unknown" };
+      group.claims.push({ id, claim });
+      groups.set(key, group);
+    }
   }
   return [...groups.values()].filter(g => g.claims.some(c => c.claim !== g.claims[0]!.claim));
 }

@@ -47,7 +47,7 @@ export function requireValid(ok: unknown): asserts ok {
 }
 
 export function isText(v: unknown): v is string {
-  return typeof v === "string" && v.length <= 4096 && v.trim() !== "" && !/[\p{Cc}\p{Cf}]/u.test(v);
+  return typeof v === "string" && v.length <= 4096 && v.trim() !== "" && !/[\p{Cc}\p{Cf}]/u.test(v.replace(/[\u00ad\u200c\u200d]/gu, ""));
 }
 
 function checkId(id: string) {
@@ -112,6 +112,11 @@ export function readNotebook(json: string): Notebook {
   return book;
 }
 
+// Compare the whole active guidance within one subject and scope.
+export function guidanceKey(d: Wording) {
+  return JSON.stringify([d.language, d.claim, d.reason, d.reopenWhen]);
+}
+
 function assemble(decisions: PortableDecision[]) {
   checkLinks(decisions);
   const groups = new Map<string, PortableDecision[]>();
@@ -122,7 +127,7 @@ function assemble(decisions: PortableDecision[]) {
     groups.get(key)!.push(d);
   }
   const conflicts = [...groups.values()]
-    .filter(group => new Set(group.map(d => d.claim)).size > 1)
+    .filter(group => new Set(group.map(guidanceKey)).size > 1)
     .map(group => ({ ids: group.map(d => d.id), resolution: "unknown" }));
   return { format: "harbor.decision/1", decisions, conflicts, notice };
 }
@@ -182,6 +187,9 @@ export function preview(book: Notebook, clientId: string, now: string) {
   const visible = new Set(projection.records.map(r => r.id));
   const rows = candidates.filter(d => visible.has(d.record.id)).map(d => {
     const { id, subject, scopes, provenance } = d.record;
+    // Version 1 cannot attribute a corrected claim without exposing private history.
+    // Refuse only if the affected decision is actually in this client's selection.
+    requireValid(d.record.claim === d.record.originalClaim && d.record.corrections.length === 0);
     const text = original(d);
     const translated = d.translation?.originalDigest === digest(JSON.stringify(text));
     return portable({
