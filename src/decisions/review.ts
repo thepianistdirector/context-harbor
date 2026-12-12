@@ -57,7 +57,11 @@ export function approve(raw: string, client: string, input: unknown, now: string
   const book = readNotebook(raw);
   const decision = book.decisions.find(d => d.record.id === diff.id)!;
   const { before, proposed, after, field } = diff;
-  const change = { at: new Date(now).toISOString(), actor: "owner" as const, field, before, proposed, after, client };
+  const prior = decision.history?.findLast(entry => entry.field === field)?.after;
+  const change = {
+    at: new Date(now).toISOString(), actor: "owner" as const, field, before, proposed, after, client,
+    ...(prior !== undefined && prior !== before && { manualEditFrom: prior }),
+  };
   decision.history = [...(decision.history ?? []), change];
   decision[field] = after;
   const next = JSON.stringify(book, null, 2) + "\n";
